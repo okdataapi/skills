@@ -43,10 +43,14 @@ const tagline = (md) => md.match(/^> (.+)$/m)?.[1]?.trim() ?? '';
 /** The H1 title without the brand suffix. */
 const title = (md) => (md.match(/^# (.+)$/m)?.[1] ?? '').replace(/ with okdata$/, '').trim();
 
-/** Where a skill's own page is: task skills have one under /skills/, platform skills use the platform's API page. */
-function landing(skill, lang) {
+/** Where a skill's own page is. A task skill names its page on its "More:" line, because its name (the job as
+ *  people search for it, okdata-viral-post-breakdown) can differ from the page (/skills/viral/); platform
+ *  skills use the platform's API page. */
+function landing(skill, md, lang) {
   const prefix = lang === 'zh' ? '/zh' : '';
   const src = `?src=skill-${skill.name}`;
+  const more = skill.kind === 'task' ? md.match(/^More: (\S+) · 中文：(\S+)$/m) : null;
+  if (more) return lang === 'zh' ? more[2] : more[1];
   if (skill.kind === 'task') return `${SITE}${prefix}/skills/${skill.name.replace(/^okdata-/, '')}/${src}`;
   if (skill.kind === 'platform') return `${SITE}${prefix}/apis/${skill.name.replace(/^okdata-/, '').replace(/-/g, '_')}/${src}`;
   return `${SITE}${prefix}/skills/${src}`;
@@ -63,7 +67,7 @@ function tables(skills, docs) {
       ? (zhPart ?? (s.kind === 'base' ? '接入 okdata：查接口、看价格、调用，所有平台都能用' : tagline(md)))
       : tagline(md).replace(/\s*\([^()]+\)\s*$/, '');
     const platform = s.kind === 'platform' ? `**${title(md).replace(/ data$/, '')}**: ` : '';
-    return `| [\`${s.name}\`](skills/${s.name}/SKILL.md) | ${cell(platform + (what || title(md)))} | [${lang === 'zh' ? '介绍页' : 'page'}](${landing(s, lang)}) |`;
+    return `| [\`${s.name}\`](skills/${s.name}/SKILL.md) | ${cell(platform + (what || title(md)))} | [${lang === 'zh' ? '介绍页' : 'page'}](${landing(s, md, lang)}) |`;
   };
   // English readers mostly work on these platforms, so the English table lists them first (the site does the same).
   const GLOBAL = ['tiktok', 'youtube', 'instagram', 'x', 'reddit', 'amazon', 'aliexpress', 'meta', 'google', 'telegram'];
