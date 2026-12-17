@@ -179,7 +179,7 @@ Instagram、Reddit、亚马逊等 77 个平台的公开数据（580 多个接口
 | 盯同行：这周发了什么、哪条起量了 | [`okdata-competitor-monitoring`](skills/okdata-competitor-monitoring/SKILL.md) | 竞品账号监控、对标账号、同行最近发了什么 |
 | 评论导出成表格 | [`okdata-comments-export`](skills/okdata-comments-export/SKILL.md) | 抖音评论导出、小红书评论采集、B站评论导出、视频号评论导出 |
 | 评论口碑分析 | [`okdata-comment-analysis`](skills/okdata-comment-analysis/SKILL.md) | 评论区分析、用户痛点、差评汇总 |
-| 一个号的视频全部转文字 | [`okdata-account-videos-to-text`](skills/okdata-account-videos-to-text/SKILL.md) | 抖音博主文案批量提取、视频批量转文字 |
+| 一个号最近的视频批量转文字 | [`okdata-account-videos-to-text`](skills/okdata-account-videos-to-text/SKILL.md) | 抖音博主文案批量提取、视频批量转文字 |
 | 一条视频转文字 | [`okdata-video-transcripts`](skills/okdata-video-transcripts/SKILL.md) | 抖音视频转文字、B站字幕提取、YouTube 字幕下载 |
 | 达人报告：报价、粉丝画像、近期数据 | [`okdata-creator-report`](skills/okdata-creator-report/SKILL.md) | 星图达人报价、蒲公英博主报价、达人粉丝画像 |
 | 找达人 | [`okdata-influencer-search`](skills/okdata-influencer-search/SKILL.md) | 找博主合作、达人筛选、KOL 搜索 |

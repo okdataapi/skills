@@ -24,7 +24,7 @@ Runs on 12 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 ## Run it
 
 1. **Plan and say the cost.** List each call from the table below for the platform asked, add up the most it can cost and tell the person before the first paid call. A run of more than 25 calls needs their go-ahead.
-2. Call the account's video list with its id, handle or profile link, page by page with `cursor`, until you have `videos` videos or reach `since`. Keep videos only: skip image and text posts.
+2. Call the account's video list with its id, handle or profile link, page by page with `cursor`, until you have `videos` videos, reach `since` or there is no next page. Keep videos only: skip image and text posts. Some lists stop at an account's newest posts; say how many videos you got.
 3. For each video kept, call the transcript endpoint once with its id or link. Save each as a Markdown file (the title as the heading, then the date, the link and the text), and all of them in one combined file.
 4. **Lay it out as one table** with the columns: Posted, Title, Link, Language, Text, Markdown file. Leave a cell empty when the platform does not give that figure; never guess one.
 5. **Answer the question** from the table, then say what was charged (the sum of `meta.billing.amount`) and where the data came from.
