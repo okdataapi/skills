@@ -1,6 +1,6 @@
 ---
 name: okdata-product-research
-description: "What sells, and what do buyers say about it? Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it. Use when the user asks this about Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, G2, Google Play, Etsy. 什么卖得好，买家怎么评价？按关键词搜一页商品，再给排在前面的几个各读一页评价，排成一张表：每条评价一行，旁边带商品标题、价格和销量。"
+description: "What sells, and what do buyers say about it? Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it. Use when the user asks this about Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy. 什么卖得好，买家怎么评价？按关键词搜一页商品，再给排在前面的几个各读一页评价，排成一张表：每条评价一行，旁边带商品标题、价格和销量。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it.
 
-Runs on 11 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, G2, Google Play, Etsy. Example: 4 calls on TikTok, at most $0.02.
+Runs on 12 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy. Example: 4 calls on TikTok, at most $0.02.
 
 ## Inputs
 
@@ -48,6 +48,8 @@ Runs on 11 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress,
 | 1688 | reviews | `alibaba_1688.products.reviews.list` | $0.035 per call · about 10 reviews per page | `id` |
 | Douyin Shop | productSearch | `douyin_shop.products.search` | $0.095 per call · about 30 products per page | `query` |
 | Douyin Shop | reviews | `douyin_shop.products.reviews.list` | $0.06 per call · about 20 reviews per page | `id` |
+| Pinduoduo (拼多多) | productSearch | `pinduoduo.search.products` | $0.012 per call · about 20 products per page | `query` |
+| Pinduoduo (拼多多) | reviews | `pinduoduo.list.product_reviews` | $0.035 per call · about 10 reviews per page | `id` |
 | G2 | productSearch | `g2.products.search` | $0.0035 per call · about 10 products per page | `query` |
 | G2 | reviews | `g2.products.reviews.list` | $0.0035 per call · about 20 reviews per page | `url` |
 | Google Play | productSearch | `google_play.apps.search` | $0.0035 per call · about 20 products per page | `query` |
@@ -100,4 +102,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/products/?src=skill-okdata-product-research · 中文：https://okdata.online/zh/skills/products/?src=skill-okdata-product-research
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

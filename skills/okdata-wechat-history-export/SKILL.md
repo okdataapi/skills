@@ -80,4 +80,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/wechat-history-export/?src=skill-okdata-wechat-history-export · 中文：https://okdata.online/zh/skills/wechat-history-export/?src=skill-okdata-wechat-history-export
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

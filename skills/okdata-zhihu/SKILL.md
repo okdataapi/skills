@@ -1,6 +1,6 @@
 ---
 name: okdata-zhihu
-description: "Public Zhihu data through okdata: posts, questions, answers, comment replies, articles, columns, pins, trending board, accounts, topics, keywords. 19 endpoints, $0.0025–$0.022 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、评论回复、文章、columns、pins、热榜、账号、topics、keywords。19 个接口，每次 $0.0025–$0.022。"
+description: "Public Zhihu data through okdata: posts, questions, answers, comment replies, articles, columns, pins, trending board, accounts, topics, keywords, collections. 23 endpoints, $0.0025–$0.06 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、评论回复、文章、columns、pins、热榜、账号、topics、keywords、collections。23 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Questions and answers, articles, columns, people and the hot list. (知乎：问题和回答、文章、专栏、用户和热榜。)
 
-19 endpoints, $0.0025–$0.022 a call. Nothing here needs a Zhihu account, cookie or QR login.
+23 endpoints, $0.0025–$0.06 a call. Nothing here needs a Zhihu account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -33,6 +33,10 @@ license: MIT
 | Coming soon, not callable yet: Zhihu user pins (知乎用户想法): The pins (short posts, 想法) a person posted, by their handle, 20 a page, newest first: text, pictures, likes, comments, saves, reposts and time posted. | `zhihu.list.user_pins` | `username` | $0.0025 per call · about 20 posts per page |
 | Zhihu topic search (知乎话题搜索): Find Zhihu topics by keyword, about 20 a page: topic ID, name, introduction, views, followers, questions and top answers. | `zhihu.search.topics` | `query` | $0.0025 per call · about 20 results per page |
 | Zhihu search suggestions (知乎搜索联想词): What Zhihu's search box suggests as a keyword is typed, in its order, about 10 at a time. Words and places only, no index. | `zhihu.related.keywords` | `keyword` | $0.022 per call · about 10 results per page |
+| Zhihu user questions (知乎用户提问): The questions a person has asked on Zhihu, by their handle, 20 a page, usually newest first: the question (as title), link and time asked; ext has the answer count, followers and last update. A question's detail and answers come from zhihu.get.question and zhihu.list.question_answers. | `zhihu.list.user_questions` | `username` | $0.06 per call · about 20 posts per page |
+| Zhihu user columns (知乎用户专栏): The columns a person runs or writes for, by their handle, 20 a page: name, description, cover and last update; ext has the link, article count, followers and likes. Give the id to zhihu.list.column_articles for the articles. | `zhihu.list.user_columns` | `username` | $0.06 per call · about 20 results per page |
+| Zhihu user collections (知乎用户收藏夹): The public collections a person has made, by their handle, 20 a page: name, description and last update; ext has the link, how many items and answers it holds, followers, likes and views. Give the id to zhihu.list.collection_items for what is in it. | `zhihu.list.user_collections` | `username` | $0.06 per call · about 20 results per page |
+| Zhihu collection items (知乎收藏夹内容): What one public Zhihu collection holds, 20 a page in the collection's order: answers and articles (an answer has its question as title), pins and videos, each with its text or opening, author, upvotes, comments and posting time; ext has the kind, thanks and when it was added. Answers often come with their opening only: zhihu.get.answer has the full text. | `zhihu.list.collection_items` | `id` | $0.06 per call · about 20 posts per page |
 
 ## How to call it
 
@@ -86,4 +90,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Zhihu endpoint with its full contract: https://okdata.online/apis/zhihu/?src=skill-okdata-zhihu
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

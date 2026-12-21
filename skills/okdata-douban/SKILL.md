@@ -1,6 +1,6 @@
 ---
 name: okdata-douban
-description: "Public Douban Movie data through okdata: movies, tv, titles, reviews. 6 endpoints, $0.035 a call. Use when a task needs Douban Movie data. 通过 okdata 取豆瓣电影公开数据：movies、tv、titles、reviews。6 个接口，每次 $0.035。"
+description: "Public Douban Movie data through okdata: movies, tv, titles, reviews, charts, groups. 9 endpoints, $0.0025–$0.06 a call. Use when a task needs Douban Movie data. 通过 okdata 取豆瓣电影公开数据：movies、tv、titles、reviews、charts、groups。9 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Films and series as Chinese audiences rate them: titles, ratings, reviews, short comments and the hot lists. (豆瓣电影：中国观众怎么评价影视：条目、评分、影评、短评和近期热门。)
 
-6 endpoints, $0.035 a call. Nothing here needs a Douban Movie account, cookie or QR login.
+9 endpoints, $0.0025–$0.06 a call. Nothing here needs a Douban Movie account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -20,6 +20,9 @@ license: MIT
 | Douban long reviews (豆瓣影评): Long-form reviews of a Douban film or series: title and excerpt, stars, time and likes, newest or most popular first. Reviewers are not named. | `douban.titles.reviews.list` | `id` | $0.035 per call · about 20 reviews per page |
 | Douban review full text (豆瓣影评全文): One Douban long-form review in full by review ID, with stars, time and likes. The reviewer is not named. | `douban.reviews.get` | `id` | $0.035 per call |
 | Douban short comments (豆瓣短评): Short comments on a Douban film or series: text, stars, time and likes, newest first or by the latest ratings. Commenters are not named. | `douban.titles.comments.list` | `id` | $0.035 per call · about 20 reviews per page |
+| Douban official charts (豆瓣官方榜单): One of Douban's official charts or lists, 20 a page in list order: the Top 250 films, films in cinemas now, popular films and TV, bestselling books and more. Each entry has its rank, title, rating out of 10, rating count, cover and one-line blurb; films and TV add the year, countries, genres, directors and cast. | `douban.list.chart_titles` | `id` | $0.016 per call · about 20 results per page |
+| Douban group profile (豆瓣小组资料): One Douban group by its number or link: name, description, avatar, member count and when it was created; ext has the slogan, post count, what members are called and the group's tags. | `douban.get.group` | `id` | $0.0025 per call |
+| Douban group topics (豆瓣小组帖子): Topics in one Douban group, 20 a page, latest activity first with pinned topics at the top of the first page: title, link, poster, posting time, replies and likes; ext has the cover and whether it is an elite topic. | `douban.list.group_topics` | `id` | $0.06 per call · about 20 posts per page |
 
 ## How to call it
 
@@ -64,4 +67,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Douban Movie endpoint with its full contract: https://okdata.online/apis/douban/?src=skill-okdata-douban
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

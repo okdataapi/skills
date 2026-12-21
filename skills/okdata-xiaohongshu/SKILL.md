@@ -113,4 +113,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Xiaohongshu (RedNote) endpoint with its full contract: https://okdata.online/apis/xiaohongshu/?src=skill-okdata-xiaohongshu
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

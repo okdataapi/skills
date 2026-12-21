@@ -1,6 +1,6 @@
 ---
 name: okdata-brand-mentions
-description: "What are people saying about this brand or keyword on each platform? Searches one page of posts for a keyword on each platform you pick and lays them out as one table with a platform column: text, author, time and engagement. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Xigua Video, Youku, Pipixia (皮皮虾), iQiyi, Dongchedi (懂车帝), Yiche (易车), Baijiahao (百家号), Dailymotion, Naver. 这个品牌或关键词，在各平台上大家在说什么？在你选的每个平台上按关键词搜一页内容，排成一张带平台列的表：正文、作者、时间和互动数据。"
+description: "What are people saying about this brand or keyword on each platform? Searches one page of posts for a keyword on each platform you pick and lays them out as one table with a platform column: text, author, time and engagement. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Xigua Video, Youku, Pipixia (皮皮虾), iQiyi, Dongchedi (懂车帝), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Discourse forums. 这个品牌或关键词，在各平台上大家在说什么？在你选的每个平台上按关键词搜一页内容，排成一张带平台列的表：正文、作者、时间和互动数据。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Searches one page of posts for a keyword on each platform you pick and lays them out as one table with a platform column: text, author, time and engagement.
 
-Runs on 24 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Xigua Video, Youku, Pipixia (皮皮虾), iQiyi, Dongchedi (懂车帝), Yiche (易车), Baijiahao (百家号), Dailymotion, Naver. Example: 3 calls on Douyin, Weibo, Bilibili, at most $0.027.
+Runs on 26 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Xigua Video, Youku, Pipixia (皮皮虾), iQiyi, Dongchedi (懂车帝), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Discourse forums. Example: 3 calls on Douyin, Weibo, Bilibili, at most $0.027.
 
 ## Inputs
 
@@ -54,7 +54,9 @@ Runs on 24 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 | Yiche (易车) | postSearch | `yiche.posts.search` | $0.15 per call · about 5 posts per page | `query` |
 | Baijiahao (百家号) | postSearch | `baijiahao.posts.search` | $0.028 per call · about 10 posts per page | `query` |
 | Dailymotion | postSearch | `dailymotion.videos.search` | $0.0035 per call · about 10 videos per page | `query` |
+| Substack | postSearch | `substack.search.posts` | $0.005 per call · about 12 posts per page | `query` |
 | Naver | postSearch | `naver.posts.search` | $0.0035 per call · about 10 posts per page | `query` |
+| Discourse forums | postSearch | `discourse.search.posts` | $0.022 per call · about 50 posts per page | `query` |
 
 ## How to call it
 
@@ -101,4 +103,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/mentions/?src=skill-okdata-brand-mentions · 中文：https://okdata.online/zh/skills/mentions/?src=skill-okdata-brand-mentions
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

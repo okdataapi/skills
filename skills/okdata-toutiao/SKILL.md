@@ -1,6 +1,6 @@
 ---
 name: okdata-toutiao
-description: "Public Toutiao data through okdata: articles, videos, posts, accounts, trending board. 6 endpoints, $0.0025–$0.06 a call. Use when a task needs Toutiao data. 通过 okdata 取今日头条公开数据：文章、视频、帖子、账号、热榜。6 个接口，每次 $0.0025–$0.06。"
+description: "Public Toutiao data through okdata: articles, videos, posts, accounts, trending board, comment replies. 7 endpoints, $0.0025–$0.06 a call. Use when a task needs Toutiao data. 通过 okdata 取今日头条公开数据：文章、视频、帖子、账号、热榜、评论回复。7 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > China’s news-feed app: full article text, videos, comments and creator accounts. (今日头条：头条文章全文、视频、评论和头条号资料。)
 
-6 endpoints, $0.0025–$0.06 a call. Nothing here needs a Toutiao account, cookie or QR login.
+7 endpoints, $0.0025–$0.06 a call. Nothing here needs a Toutiao account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -20,6 +20,7 @@ license: MIT
 | Toutiao account profile (头条号资料): A Toutiao account by user ID or profile link: name, bio, avatar, verification, followers as Toutiao shows them and total likes. ext splits the followers into Toutiao and Xigua Video, and adds the video count and the province the account posts from. | `toutiao.users.get` | `id` or `url` | $0.0025 per call |
 | Toutiao hot board (头条热榜): The Toutiao hot board: the 50 news events read most right now, with rank and heat. | `toutiao.trends.list` | nothing | $0.0025 per call · about 50 board entries per page |
 | Toutiao video transcript (今日头条视频转文字): What is said in a Toutiao video, by video ID or link: the whole text and timed segments, transcribed from the video's sound by speech recognition. Videos up to 30 minutes; longer ones are refused before anything is charged for recognition. Asking again for the same video returns the transcript already made. | `toutiao.videos.transcript.get` | `id` or `url` | $0.06 per call |
+| Toutiao comment replies (头条评论回复): The replies under one top-level Toutiao comment, 20 a page: text, replier, likes, which comment or reply each answers (parent_id), time and IP location; ext has dislikes and whether the post's author wrote or liked it. | `toutiao.list.comment_replies` | `id` | $0.035 per call · about 20 comments per page |
 
 ## How to call it
 
@@ -74,4 +75,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Toutiao endpoint with its full contract: https://okdata.online/apis/toutiao/?src=skill-okdata-toutiao
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

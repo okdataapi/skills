@@ -1,6 +1,6 @@
 ---
 name: okdata-google
-description: "Public Google data through okdata: advertisers, search, news, images, shopping, maps, trending board, suggestions, videos, scholar, patents, jobs, ads. 16 endpoints, $0.0035–$0.012 a call. Use when a task needs Google data. 通过 okdata 取Google公开数据：广告主、search、news、images、shopping、maps、热榜、suggestions、视频、scholar、patents、jobs、广告。16 个接口，每次 $0.0035–$0.012。"
+description: "Public Google data through okdata: advertisers, search, news, images, shopping, maps, trending board, suggestions, videos, scholar, patents, jobs, ads. 21 endpoints, $0.0035–$0.19 a call. Use when a task needs Google data. 通过 okdata 取Google公开数据：广告主、search、news、images、shopping、maps、热榜、suggestions、视频、scholar、patents、jobs、广告。21 个接口，每次 $0.0035–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Web search results, News, Images, Shopping and Maps places, and advertisers and their ads in the Ads Transparency Center. (Google：网页搜索结果、新闻、图片、购物和地图商户，以及广告透明中心里的广告主和广告。)
 
-16 endpoints, $0.0035–$0.012 a call. Nothing here needs a Google account, cookie or QR login.
+21 endpoints, $0.0035–$0.19 a call. Nothing here needs a Google account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -30,6 +30,11 @@ license: MIT
 | Google Maps place detail (Google 地图地点详情): One business on Google Maps: name, categories, address, phone, website, rating, review count, coordinates, opening hours by weekday, description and photos; ext has the city, postal code, country and whether it has closed. | `google.maps.places.get` | `url` | $0.0035 per call |
 | Google Maps reviews (Google 地图评论): The reviews of one business on Google Maps, about 20 a page, newest or most relevant first: stars, text, publish time, likes, the reviewer name as Google shows it, and pictures; ext has per-aspect ratings (food, service…). product_id is the place ID. | `google.maps.places.reviews.list` | `url` | $0.0035 per call · about 20 reviews per page |
 | Google ad detail (Google 广告详情): One ad in the Google Ads Transparency Center: format, every variation's headline, text, images or video and landing page, the regions it ran in, and the last time it was shown. | `google.get.ad` | `id` or `url` | $0.005 per call |
+| Google removed ads (Google 下架广告): Ads Google took down for breaking its ad policies, newest first, 100 a page: when each ran and was removed, and every policy it broke (name, link, whether the decision was automated or made by a reviewer, and the countries concerned). The Transparency Center shows neither the advertiser nor the ad itself. | `google.list.removed_ads` | nothing | $0.19 per call · about 100 ads per page |
+| Google removed ad detail (Google 下架广告详情): One removed ad by ID or link: when it ran and came down, the policies it broke, the regions it ran in with first and last dates, and how it was targeted (demographics, location, interests, customer lists). | `google.get.removed_ad` | `id` or `url` | $0.035 per call |
+| Google election ads (Google 选举广告): Election ads shown in a country or region (US, EU, GB, IN, BR, AU and others), 100 a page, latest shown first or by impressions or spend: advertiser, format, first and last day shown, days shown, impression and spend ranges with the currency, and a preview link. Filter by advertiser, words in its name, format or dates. | `google.list.political_ads` | `region` | $0.016 per call · about 100 ads per page |
+| Google top election advertisers (Google 选举广告主排行): The 100 advertisers that spent the most on election ads in a country or region, with each one's share of the spend; every row also carries the region's total spend and number of ads. Optionally for a date range. | `google.list.political_advertisers` | `region` | $0.012 per call · about 100 advertisers per page |
+| Google advertiser profile (Google 广告主资料): One advertiser in the Google Ads Transparency Center by ID or link: verified name, country, whether it is verified and runs election ads, its estimated number of ads and impressions over the last year, trademark, D-U-N-S number, and the other advertisers under the same company number. | `google.get.advertiser` | `id` or `url` | $0.0035 per call |
 
 ## How to call it
 
@@ -81,4 +86,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Google endpoint with its full contract: https://okdata.online/apis/google/?src=skill-okdata-google
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.

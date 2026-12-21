@@ -1,6 +1,6 @@
 ---
 name: okdata-bilibili
-description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live. 22 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live。22 个接口，每次 $0.0025–$0.075。"
+description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live, collections. 28 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live、collections。28 个接口，每次 $0.0025–$0.075。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Videos, comments, live rooms and the popular board. (B站：视频、评论、直播和热门榜。)
 
-22 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
+28 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -36,6 +36,12 @@ license: MIT
 | Bilibili video speech to text (B站视频语音转文字): What is said in a Bilibili video, by BV ID or share link (b23.tv), for videos without subtitles (bilibili.videos.transcript.get reads subtitles for less): the whole text and timed segments, transcribed from the video's sound by speech recognition. Videos up to 30 minutes; longer ones are refused before anything is charged for recognition. Asking again for the same video returns the transcript already made. | `bilibili.videos.asr.get` | `id` or `url` | $0.06 per call |
 | Bilibili account search (B站用户搜索): Find Bilibili accounts (UP主) by keyword, about 20 a page: user ID (mid), name, avatar and followers. The profile has the rest. | `bilibili.search.users` | `query` | $0.0025 per call · about 20 accounts per page |
 | Bilibili video and audio tracks (B站视频音频流地址): Where a Bilibili video can be downloaded, by BV ID or share link: its DASH tracks, video (each quality a signed-out viewer gets, in each codec, with its bitrate) and audio separately, to be joined after download, with the cover and length. Bilibili's hosts refuse requests without https://www.bilibili.com/ as Referer (given in referer). The first part of a multi-part video. The links expire, mostly within hours: download soon after asking. | `bilibili.get.video_media` | `id` or `url` | $0.005 per call |
+| Bilibili related videos (B站相关推荐视频): The videos Bilibili recommends next to one video, up to 40 in one answer: title, description, uploader, views, likes, coins, saves, shares, danmaku, length, section and posting time; ext has the av number, IP location and whether it is original. | `bilibili.related.videos` | `id` or `url` | $0.06 per call · about 40 posts per page |
+| Bilibili weekly must-watch (B站每周必看): One issue of Bilibili's weekly must-watch list, the latest unless an issue is given, about 50 videos in one answer: title, uploader, views, likes, coins, saves, danmaku, length and why it was picked; ext has the issue number, its name and the week it covers. | `bilibili.list.weekly_videos` | nothing | $0.06 per call · about 50 posts per page |
+| Bilibili must-see classics (B站入站必刷): Bilibili's must-see classics list, about 100 all-time favourite videos in one answer: title, uploader, views, likes, coins, saves, danmaku, length, posting time and why each is on the list. | `bilibili.list.classic_videos` | nothing | $0.06 per call · about 100 posts per page |
+| Bilibili account collections (B站 UP 主合集): The collections and series lists one Bilibili account has made, 20 a page: name, description, cover, number of videos and last update; ext has the link, the type (season for a collection, series for a series list) and the latest video IDs. Give the id and type to bilibili.list.collection_videos for the videos. | `bilibili.list.user_collections` | `id` | $0.06 per call · about 20 results per page |
+| Bilibili collection videos (B站合集视频): The videos in one Bilibili collection or series list, newest or oldest first, 30 a page: title, description, views, danmaku, length and posting time, with likes, coins and saves when the list gives them; ext has the collection's name and video count. | `bilibili.list.collection_videos` | `id`, `user_id` | $0.06 per call · about 30 videos per page |
+| Bilibili dynamic comment replies (B站动态评论回复): The replies under one comment on a Bilibili dynamic, 20 a page: text, replier, likes, which comment or reply each answers (parent_id), time and IP location. | `bilibili.list.dynamic_comment_replies` | `id`, `post_id` | $0.035 per call · about 20 comments per page |
 
 ## How to call it
 
@@ -96,4 +102,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Bilibili endpoint with its full contract: https://okdata.online/apis/bilibili/?src=skill-okdata-bilibili
 
-Generated from okdata catalog fdcca9fa405aa33c, price book 5197ac121284f070.
+Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
