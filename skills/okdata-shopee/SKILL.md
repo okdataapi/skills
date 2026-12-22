@@ -1,6 +1,6 @@
 ---
 name: okdata-shopee
-description: "Public Shopee data through okdata: products, shops, trending board. 6 endpoints, $0.0025–$0.035 a call. Use when a task needs Shopee data. 通过 okdata 取Shopee 虾皮公开数据：products、shops、热榜。6 个接口，每次 $0.0025–$0.035。"
+description: "Public Shopee data through okdata: trending board. 1 endpoints, $0.0025 a call. Use when a task needs Shopee data. 通过 okdata 取Shopee 虾皮公开数据：热榜。1 个接口，每次 $0.0025。"
 license: MIT
 ---
 
@@ -8,17 +8,12 @@ license: MIT
 
 > The leading marketplace of Southeast Asia, Taiwan and Latin America: product search and details, buyer reviews, shops and trending searches. (Shopee 虾皮：东南亚、台湾和拉美的主流电商平台：商品搜索和详情、买家评价、店铺和热门搜索。)
 
-6 endpoints, $0.0025–$0.035 a call. Nothing here needs a Shopee account, cookie or QR login.
+1 endpoints, $0.0025 a call. Nothing here needs a Shopee account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
-| Coming soon, not callable yet: Shopee product search (Shopee 商品搜索): Search a Shopee market by keyword, as shoppers see it in Southeast Asia, Taiwan or Latin America: title, price and original price, units sold, rating, photo and shop. By relevance, sales, newest or price. | `shopee.products.search` | `query` | $0.016 per call · about 20 products per page |
-| Coming soon, not callable yet: Shopee product details (Shopee 商品详情): One Shopee product by its link: title, price range, units sold, rating and number of ratings, all photos, the shop, and the variants on offer. | `shopee.products.get` | `url` | $0.0035 per call |
-| Coming soon, not callable yet: Shopee product reviews (Shopee 商品评价): Buyers' ratings of a Shopee product: stars, text, date, the variant bought and photos, all stars or one star rating at a time. | `shopee.products.reviews.list` | `url` | $0.035 per call · about 20 reviews per page |
-| Coming soon, not callable yet: Shopee shop profile (Shopee 店铺资料): A Shopee shop: name, logo, location, followers, rating, response rate, number of products and whether it is an official or preferred shop. | `shopee.shops.get` | `shop` | $0.0025 per call |
-| Coming soon, not callable yet: Shopee shop products (Shopee 店铺商品): The products a Shopee shop sells: title, price, units sold, rating and photo. | `shopee.shops.products.list` | `shop` | $0.0035 per call · about 20 products per page |
 | Shopee trending searches (Shopee 热门搜索): What shoppers search for on Shopee Singapore right now, in Shopee's own order. | `shopee.trends.list` | nothing | $0.0025 per call · about 35 board entries per page |
 
 ## How to call it
@@ -68,4 +63,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Shopee endpoint with its full contract: https://okdata.online/apis/shopee/?src=skill-okdata-shopee
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

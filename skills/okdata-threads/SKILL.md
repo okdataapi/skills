@@ -1,6 +1,6 @@
 ---
 name: okdata-threads
-description: "Public Threads data through okdata: posts, accounts, trending board, topics. 8 endpoints, $0.0025–$0.005 a call. Use when a task needs Threads data. 通过 okdata 取Threads公开数据：帖子、账号、热榜、topics。8 个接口，每次 $0.0025–$0.005。"
+description: "Public Threads data through okdata: posts, accounts, trending board, topics. 9 endpoints, $0.0025–$0.005 a call. Use when a task needs Threads data. 通过 okdata 取Threads公开数据：帖子、账号、热榜、topics。9 个接口，每次 $0.0025–$0.005。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Top posts by keyword, single posts, an account's latest posts and the replies under a post. (Threads：按关键词搜热门帖子、单条帖子、账号最新帖子和帖子下的回复。)
 
-8 endpoints, $0.0025–$0.005 a call. Nothing here needs a Threads account, cookie or QR login.
+9 endpoints, $0.0025–$0.005 a call. Nothing here needs a Threads account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -22,6 +22,7 @@ license: MIT
 | Threads account search (Threads 账号搜索): Threads accounts matching a keyword, about 20: handle, name, avatar and badge. | `threads.search.users` | `query` | $0.005 per call · about 20 accounts per page |
 | Threads trending now (Threads 热门话题): What is trending on Threads now, about 15 in rank order: the headline, and as heat the post count; ext has the keyword, a one-line summary and a picture. | `threads.trends.list` | nothing | $0.0025 per call · about 15 board entries per page |
 | Threads topic posts (Threads 话题帖子): The posts in a Threads topic (tag or community), 10 a page, top or newest: text, likes, replies, reposts, quotes, publish time and the author with their badge; ext has the topic and its member count. | `threads.topics.posts.list` | `name` | $0.0025 per call · about 10 posts per page |
+| Threads account engagement (Threads 账号互动数据): How a public Threads account's latest posts perform, by handle or profile link: its name, followers and badge, and under ext the posts counted and the span they cover, posts a week, average and median likes, average replies, reposts, quotes and shares, average interactions per post, the engagement rate (interactions as a percent of followers), the mix of text, image, video and carousel posts, when it posts (by UTC hour and weekday) and its top posts. | `threads.metrics.user` | `username` | $0.0025 per call |
 
 ## How to call it
 
@@ -79,4 +80,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Threads endpoint with its full contract: https://okdata.online/apis/threads/?src=skill-okdata-threads
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

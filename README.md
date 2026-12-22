@@ -14,7 +14,7 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 <!-- skills-en:start -->
 | Skill | The job | |
 |---|---|---|
-| [`okdata`](skills/okdata/SKILL.md) | 772 endpoints on 100 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
+| [`okdata`](skills/okdata/SKILL.md) | 915 endpoints on 98 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
 | [`okdata-comment-analysis`](skills/okdata-comment-analysis/SKILL.md) | What are people praising and complaining about under this post? | [page](https://okdata.online/skills/comments/?src=skill-okdata-comment-analysis) |
 | [`okdata-competitor-monitoring`](skills/okdata-competitor-monitoring/SKILL.md) | What did competitors post lately, and which post took off? | [page](https://okdata.online/skills/competitors/?src=skill-okdata-competitor-monitoring) |
 | [`okdata-brand-mentions`](skills/okdata-brand-mentions/SKILL.md) | What are people saying about this brand or keyword on each platform? | [page](https://okdata.online/skills/mentions/?src=skill-okdata-brand-mentions) |
@@ -103,7 +103,6 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 | [`okdata-ebay`](skills/okdata-ebay/SKILL.md) | **eBay**: Live listings, listing details, what items actually sold for, and sellers' listings. | [page](https://okdata.online/apis/ebay/?src=skill-okdata-ebay) |
 | [`okdata-trustpilot`](skills/okdata-trustpilot/SKILL.md) | **Trustpilot**: How customers rate a business by its website: TrustScore, star breakdown and the reviews themselves. | [page](https://okdata.online/apis/trustpilot/?src=skill-okdata-trustpilot) |
 | [`okdata-g2`](skills/okdata-g2/SKILL.md) | **G2**: Business software as its users rate it: search, product profiles, ratings and reviews with pros and cons. | [page](https://okdata.online/apis/g2/?src=skill-okdata-g2) |
-| [`okdata-capterra`](skills/okdata-capterra/SKILL.md) | **Capterra**: User reviews of business software. | [page](https://okdata.online/apis/capterra/?src=skill-okdata-capterra) |
 | [`okdata-yelp`](skills/okdata-yelp/SKILL.md) | **Yelp**: Local businesses in the US and beyond: search by keyword and city, ratings, price level and customers' reviews. | [page](https://okdata.online/apis/yelp/?src=skill-okdata-yelp) |
 | [`okdata-tripadvisor`](skills/okdata-tripadvisor/SKILL.md) | **Tripadvisor**: Hotels, restaurants and attractions worldwide: ratings, city rankings, details and travellers' reviews. | [page](https://okdata.online/apis/tripadvisor/?src=skill-okdata-tripadvisor) |
 | [`okdata-google-play`](skills/okdata-google-play/SKILL.md) | **Google Play**: Android apps in any country's store: search, app details with installs and star breakdown, and users' reviews. | [page](https://okdata.online/apis/google_play/?src=skill-okdata-google-play) |
@@ -123,7 +122,6 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 | [`okdata-indeed`](skills/okdata-indeed/SKILL.md) | **Indeed**: The largest job site: job search with pay, and employees' ratings of companies. Company data only, never people. | [page](https://okdata.online/apis/indeed/?src=skill-okdata-indeed) |
 | [`okdata-airbnb`](skills/okdata-airbnb/SKILL.md) | **Airbnb**: Short-term stays worldwide: listing details with rating, capacity and amenities, and guests' reviews. No host or guest details. | [page](https://okdata.online/apis/airbnb/?src=skill-okdata-airbnb) |
 | [`okdata-producthunt`](skills/okdata-producthunt/SKILL.md) | **Product Hunt**: Where new tech products launch: the top launches of the day, week or month. | [page](https://okdata.online/apis/producthunt/?src=skill-okdata-producthunt) |
-| [`okdata-quora`](skills/okdata-quora/SKILL.md) | **Quora**: The English-language Q&A site: question and answer search. | [page](https://okdata.online/apis/quora/?src=skill-okdata-quora) |
 | [`okdata-huggingface`](skills/okdata-huggingface/SKILL.md) | **Hugging Face**: The hub of open AI models: model, dataset and Spaces search with downloads and likes, model and dataset details, and the papers on Daily Papers. | [page](https://okdata.online/apis/huggingface/?src=skill-okdata-huggingface) |
 | [`okdata-arxiv`](skills/okdata-arxiv/SKILL.md) | **arXiv**: The open preprint server for research papers: paper search, paper details with the abstract, authors and categories, and the newest papers in a subject category. | [page](https://okdata.online/apis/arxiv/?src=skill-okdata-arxiv) |
 | [`okdata-hackernews`](skills/okdata-hackernews/SKILL.md) | **Hacker News**: Y Combinator's tech news community: the front page, Ask HN and Show HN, story search with points and comment counts, and a story's comment thread. | [page](https://okdata.online/apis/hackernews/?src=skill-okdata-hackernews) |
@@ -312,7 +310,6 @@ Instagram、Reddit、亚马逊等 100 个平台的公开数据（770 多个接�
 | [`okdata-ebay`](skills/okdata-ebay/SKILL.md) | **eBay**: eBay：在售商品、商品详情、商品的真实成交价，以及卖家的在售商品。 | [介绍页](https://okdata.online/zh/apis/ebay/?src=skill-okdata-ebay) |
 | [`okdata-trustpilot`](skills/okdata-trustpilot/SKILL.md) | **Trustpilot**: Trustpilot：客户如何评价一家企业（按网站域名）：TrustScore、各星级分布和评论正文。 | [介绍页](https://okdata.online/zh/apis/trustpilot/?src=skill-okdata-trustpilot) |
 | [`okdata-g2`](skills/okdata-g2/SKILL.md) | **G2**: G2：企业软件的用户评分：软件搜索、产品详情、评分，以及带优缺点的用户评论。 | [介绍页](https://okdata.online/zh/apis/g2/?src=skill-okdata-g2) |
-| [`okdata-capterra`](skills/okdata-capterra/SKILL.md) | **Capterra**: Capterra：企业软件的用户评论。 | [介绍页](https://okdata.online/zh/apis/capterra/?src=skill-okdata-capterra) |
 | [`okdata-yelp`](skills/okdata-yelp/SKILL.md) | **Yelp**: Yelp：美国等地的本地商家：按关键词和城市搜索，评分、价位和顾客评论。 | [介绍页](https://okdata.online/zh/apis/yelp/?src=skill-okdata-yelp) |
 | [`okdata-tripadvisor`](skills/okdata-tripadvisor/SKILL.md) | **Tripadvisor**: Tripadvisor 猫途鹰：全球的酒店、餐厅和景点：评分、城市排名、详情和旅客评论。 | [介绍页](https://okdata.online/zh/apis/tripadvisor/?src=skill-okdata-tripadvisor) |
 | [`okdata-google-play`](skills/okdata-google-play/SKILL.md) | **Google Play**: Google Play：各国家/地区 Google Play 里的安卓应用：应用搜索、带安装量和各星级分布的应用详情，以及用户评论。 | [介绍页](https://okdata.online/zh/apis/google_play/?src=skill-okdata-google-play) |
@@ -332,7 +329,6 @@ Instagram、Reddit、亚马逊等 100 个平台的公开数据（770 多个接�
 | [`okdata-indeed`](skills/okdata-indeed/SKILL.md) | **Indeed**: Indeed：全球最大的招聘网站：带薪资的职位搜索，以及员工对企业的评分。只有企业数据，不含个人信息。 | [介绍页](https://okdata.online/zh/apis/indeed/?src=skill-okdata-indeed) |
 | [`okdata-airbnb`](skills/okdata-airbnb/SKILL.md) | **Airbnb**: Airbnb 爱彼迎：全球短租住宿：带评分、可住人数和设施的房源详情，以及房客评价。不含房东和房客个人信息。 | [介绍页](https://okdata.online/zh/apis/airbnb/?src=skill-okdata-airbnb) |
 | [`okdata-producthunt`](skills/okdata-producthunt/SKILL.md) | **Product Hunt**: Product Hunt：科技新品的发布平台：当日、本周或本月的热门新品榜。 | [介绍页](https://okdata.online/zh/apis/producthunt/?src=skill-okdata-producthunt) |
-| [`okdata-quora`](skills/okdata-quora/SKILL.md) | **Quora**: Quora：英文问答社区：问题和回答搜索。 | [介绍页](https://okdata.online/zh/apis/quora/?src=skill-okdata-quora) |
 | [`okdata-huggingface`](skills/okdata-huggingface/SKILL.md) | **Hugging Face**: Hugging Face：AI 开源模型社区：模型、数据集和 Spaces 应用搜索（带下载量和点赞数）、模型和数据集详情，以及每日论文榜。 | [介绍页](https://okdata.online/zh/apis/huggingface/?src=skill-okdata-huggingface) |
 | [`okdata-arxiv`](skills/okdata-arxiv/SKILL.md) | **arXiv**: arXiv：学术论文预印本平台：论文搜索、论文详情（摘要、作者和学科分类）和学科分类下的最新论文。 | [介绍页](https://okdata.online/zh/apis/arxiv/?src=skill-okdata-arxiv) |
 | [`okdata-hackernews`](skills/okdata-hackernews/SKILL.md) | **Hacker News**: Hacker News：Y Combinator 旗下的科技资讯社区：首页热门、Ask HN、Show HN、帖子搜索（带得分和评论数）和帖子的评论串。 | [介绍页](https://okdata.online/zh/apis/hackernews/?src=skill-okdata-hackernews) |

@@ -1,6 +1,6 @@
 ---
 name: okdata-bilibili
-description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live, collections. 28 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live、collections。28 个接口，每次 $0.0025–$0.075。"
+description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live, collections, bangumi, games. 39 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live、collections、bangumi、games。39 个接口，每次 $0.0025–$0.075。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Videos, comments, live rooms and the popular board. (B站：视频、评论、直播和热门榜。)
 
-28 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
+39 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -42,6 +42,17 @@ license: MIT
 | Bilibili account collections (B站 UP 主合集): The collections and series lists one Bilibili account has made, 20 a page: name, description, cover, number of videos and last update; ext has the link, the type (season for a collection, series for a series list) and the latest video IDs. Give the id and type to bilibili.list.collection_videos for the videos. | `bilibili.list.user_collections` | `id` | $0.06 per call · about 20 results per page |
 | Bilibili collection videos (B站合集视频): The videos in one Bilibili collection or series list, newest or oldest first, 30 a page: title, description, views, danmaku, length and posting time, with likes, coins and saves when the list gives them; ext has the collection's name and video count. | `bilibili.list.collection_videos` | `id`, `user_id` | $0.06 per call · about 30 videos per page |
 | Bilibili dynamic comment replies (B站动态评论回复): The replies under one comment on a Bilibili dynamic, 20 a page: text, replier, likes, which comment or reply each answers (parent_id), time and IP location. | `bilibili.list.dynamic_comment_replies` | `id`, `post_id` | $0.035 per call · about 20 comments per page |
+| Bilibili anime or series (B 站番剧和剧集详情): A Bilibili anime, film, documentary or TV series (番剧/影视) by season ID (ss…) or episode ID (ep…; an episode gives its whole season): title, type, year, rating out of 10 and how many rated it, genres, region, cover, synopsis, director and voice cast, and under ext the season's views, likes, coins, saves, danmaku, comments, follows, whether it has finished, every episode (ID, number, title, video BV ID, air time, length) and the other seasons. | `bilibili.get.bangumi` | `id` | $0.0025 per call |
+| Bilibili episode comments (B 站番剧分集评论): The comments under one episode of a Bilibili anime or series, by episode ID (ep…), most liked first or newest first: text, time, commenter, likes, reply count and IP location. post_id is the episode (ep…). | `bilibili.list.episode_comments` | `id` | $0.0025 per call · about 20 comments per page |
+| Bilibili account dynamics (B 站 UP 主动态): What a Bilibili account posted to its feed (动态), newest first, by UID: video, image, text and repost dynamics, each with its text, pictures or video (BV ID, title, length), time, likes, comments and reposts. About 12 a page; a short page is not the end. | `bilibili.list.user_dynamics` | `id` | $0.0025 per call · about 12 posts per page |
+| Bilibili game page (B 站游戏详情): A game's page in Bilibili's game center (biligame) by game ID: name, screenshots, and under ext its description, the developer's update notes and its tags. The rating and review counts are bilibili.get.game_review_summary. | `bilibili.get.game` | `id` | $0.0025 per call |
+| Bilibili game rating (B 站游戏评分): A game's rating in Bilibili's game center by game ID: the rating as stars out of 5, how many reviews it has and how many gave each of 1 to 5 stars (score_counts); under ext the game center's own score out of 10 and how many reviews count towards it. | `bilibili.get.game_review_summary` | `id` | $0.0025 per call |
+| Bilibili game reviews (B 站游戏评价): Players' reviews of a game in Bilibili's game center by game ID: the stars each gave (out of 5; the 10-point score under ext), text, time, the reviewer's name, likes and dislikes, reply count, the device and, where shown, how long they have played. Default order, most helpful or newest; 10 a page. | `bilibili.list.game_reviews` | `id` | $0.0025 per call · about 10 reviews per page |
+| Bilibili game review replies (B 站游戏评价的回复): The replies under one player review in Bilibili's game center, by the review's ID (CM…) and the game's ID (post_id): text, time, replier, likes, and whether the reply is the game's official one. post_id is the game, parent_id the review. | `bilibili.list.game_review_replies` | `id`, `post_id` | $0.0025 per call · about 10 comments per page |
+| Bilibili game search (B 站游戏搜索): Find games in Bilibili's game center by name: game ID, name, icon, rating as stars out of 5 (the 10-point score under ext) and genre. | `bilibili.search.games` | `query` | $0.0025 per call · about 20 products per page |
+| Bilibili game boards (B 站游戏榜单): The game boards of Bilibili's game center: hot, best rated, most pre-registered, new games, the B-index board or PC games, in board order, each game with its ID, name, platforms, developer and publisher, rating as stars out of 5 (the 10-point score under ext), tags and update date. | `bilibili.trending.games` | nothing | $0.0025 per call · about 20 products per page |
+| Bilibili Huahuo product board (B 站花火 X 火商品榜): Huahuo's X-Huo product board for one industry: the products that sell best through Bilibili creators' videos, the whole board in board order, each with the store link, title, price, commission rate and, as Huahuo bands them, orders and sales over the last day, 7 and 30 days, with the daily orders of the last 30 days under ext. | `bilibili.trending.huahuo_products` | nothing | $0.016 per call · about 90 products per page |
+| Bilibili Huahuo video board (B 站花火视频榜): Huahuo's board of the best-performing commercial videos, for all industries or one: each video with its BV ID, title, cover, length, publish time, views, likes, comments, danmaku and engagement, the creator (UID, name, followers) and the creator's rate card (in yuan) under ext. | `bilibili.trending.huahuo_videos` | nothing | $0.016 per call · about 15 videos per page |
 
 ## How to call it
 
@@ -96,10 +107,11 @@ Not connected yet? Follow https://okdata.online/agents.md.
 - `okdata-viral-post-breakdown`: Why did this post take off?
 - `okdata-influencer-search`: Which accounts should we work with in this category?
 - `okdata-video-transcripts`: What does this video say?
+- `okdata-product-research`: What sells, and what do buyers say about it?
 - `okdata-comments-export`: Can I have every comment under this post in a spreadsheet?
 - `okdata-account-videos-to-text`: What does this account say across its videos?
 - `okdata-creator-report`: Is this creator worth sponsoring, and at what price?
 
 Every Bilibili endpoint with its full contract: https://okdata.online/apis/bilibili/?src=skill-okdata-bilibili
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

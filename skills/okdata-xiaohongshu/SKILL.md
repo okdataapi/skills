@@ -1,6 +1,6 @@
 ---
 name: okdata-xiaohongshu
-description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos. 36 endpoints, $0.016–$0.095 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频。36 个接口，每次 $0.016–$0.095。"
+description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos, home, ai answers. 40 endpoints, $0.016–$0.19 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频、home、ai answers。40 个接口，每次 $0.016–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Lifestyle notes, creators and what people search for. (小红书：笔记、博主和大家在搜什么。)
 
-36 endpoints, $0.016–$0.095 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
+40 endpoints, $0.016–$0.19 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -26,7 +26,7 @@ license: MIT
 | Xiaohongshu shop product reviews (小红书商城商品评价): The first page of buyers' reviews of a product in Xiaohongshu's shop: stars, text, the variant bought, photos and likes. The app gives no further page. | `xiaohongshu.list.shop_product_reviews` | `id` | $0.022 per call · about 12 reviews per page |
 | Xiaohongshu image search (小红书图片搜索): Pictures matching keywords, each with the note it comes from: the picture at full size, the note’s title, text, author, likes, comments and saves. Shares are not given here; the note detail has them. | `xiaohongshu.search.images` | `query` | $0.022 per call · about 20 posts per page |
 | Xiaohongshu comment replies (小红书评论回复): The replies under a top-level comment, by the comment’s ID and its note’s ID: text, replier, likes and time posted. A comment that does not exist reads as one without replies. | `xiaohongshu.list.comment_replies` | `id`, `post_id` | $0.035 per call · about 5 comments per page |
-| Xiaohongshu topic notes (小红书话题笔记): The hottest notes under a topic (hashtag) page, about 10 in one answer: title, text, author, likes, comments, saves, shares, pictures and hashtags. | `xiaohongshu.list.topic_notes` | `id` | $0.035 per call · about 16 notes per page |
+| Xiaohongshu topic notes (小红书话题笔记): The hottest notes under a topic (hashtag) page, about 10 in one answer: title, text, author, likes, comments, saves, shares, pictures and hashtags. | `xiaohongshu.list.topic_notes` | `id` | $0.035 per call · about 10 notes per page |
 | Xiaohongshu topic detail (小红书话题详情): A topic (hashtag) page by its ID: name, description, views and the number of people its page says are discussing it, with its link. | `xiaohongshu.get.topic` | `id` | $0.022 per call |
 | Xiaohongshu account search (小红书账号搜索): Find accounts by keyword: user ID, Xiaohongshu ID, name, avatar, followers (as the app rounds them) and official verification. | `xiaohongshu.search.users` | `query` | $0.035 per call · about 20 accounts per page |
 | Xiaohongshu shop product detail (小红书商城商品详情): A product in Xiaohongshu’s shop by its ID: title, current and original price in yuan, pictures, units sold, rating, reviews and shop. It is the product page an overseas app user sees, so promotions may differ from what users in China see. | `xiaohongshu.get.shop_product` | `id` | $0.022 per call |
@@ -50,6 +50,10 @@ license: MIT
 | RedNote video on-screen text (小红书视频画面文字): The words shown on screen in a RedNote (Xiaohongshu) video note, by note ID: burned-in subtitles, captions and titles, read from frames (one every 2 seconds; 60 frames spread over longer videos) with the times they show, repeats merged. For what is said, use xiaohongshu.videos.transcript.get. Asking again returns the text already read. | `xiaohongshu.videos.screen_text.get` | `id` | $0.06 per call |
 | RedNote image note files (小红书图文笔记图片地址): Where an image note's pictures can be downloaded, by note ID or link: every image at full size, in the note's order, with its size. Video notes: xiaohongshu.videos.media.get. The links expire, mostly within hours: download soon after asking. | `xiaohongshu.get.note_media` | `id` or `url` | $0.06 per call |
 | RedNote video note files (小红书视频笔记文件地址): Where a video note can be downloaded, by note ID or link: each rendition (H.264 and H.265, width, height, bitrate, size) with mirror links, a separate audio track where the note has one, the cover and length. Image notes: xiaohongshu.notes.media.get. The links expire, mostly within hours: download soon after asking. | `xiaohongshu.get.video_media` | `id` or `url` | $0.06 per call |
+| Xiaohongshu home feed (小红书首页推荐): The notes Xiaohongshu's home page recommends to a visitor who is not signed in, for the whole feed or one channel (fashion, food, travel and so on): note ID with its access token, title, cover, type, likes and author. About 20 a call; the feed is recommended, so each call brings a fresh set. | `xiaohongshu.list.home_notes` | nothing | $0.022 per call · about 20 notes per page |
+| Xiaohongshu PGY live sellers (小红书蒲公英直播带货博主): Live-commerce creators on PGY (蒲公英), Xiaohongshu's official creator marketplace, optionally by name: followers, city, content and selling categories, average viewers per live, peak viewers, average order value and sales per live (as PGY bands them), live days in the last 30, the commission they accept and their next scheduled live. | `xiaohongshu.search.pgy_live_creators` | nothing | $0.045 per call · about 20 creators per page |
+| Xiaohongshu AI answer (小红书问点点 AI 回答): Xiaohongshu's AI answer (问点点) to a question or keyword: the written answer (ai_overview), drawn from notes and the web, and the notes it draws on (organic, with links, authors and likes). It takes a while to write on Xiaohongshu's side. | `xiaohongshu.get.ai_answer` | `query` | $0.19 per call |
+| Xiaohongshu shop product review summary (小红书商城商品评价概览): A Xiaohongshu shop product's reviews summed up: how many there are, the score the shop shows, reviews by star, how many are positive, negative or carry photos, how many come from returning buyers (ext), and the tags reviews are summed up with. Those counts by kind are the ones the shop shows; a kind it does not show this time is null. A product without reviews, or an ID that matches none, comes back with 0 reviews. | `xiaohongshu.get.shop_product_review_summary` | `id` | $0.022 per call |
 
 ## How to call it
 
@@ -113,4 +117,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Xiaohongshu (RedNote) endpoint with its full contract: https://okdata.online/apis/xiaohongshu/?src=skill-okdata-xiaohongshu
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

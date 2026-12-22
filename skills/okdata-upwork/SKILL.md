@@ -1,6 +1,6 @@
 ---
 name: okdata-upwork
-description: "Public Upwork data through okdata: jobs. 1 endpoints, $0.0025 a call. Use when a task needs Upwork data. 通过 okdata 取Upwork公开数据：jobs。1 个接口，每次 $0.0025。"
+description: "Public Upwork data through okdata: jobs. 2 endpoints, $0.0025–$0.0035 a call. Use when a task needs Upwork data. 通过 okdata 取Upwork公开数据：jobs。2 个接口，每次 $0.0025–$0.0035。"
 license: MIT
 ---
 
@@ -8,13 +8,14 @@ license: MIT
 
 > The freelance work marketplace: a public job posting with its budget or hourly range, skills, proposals and the client's anonymous hiring record. (Upwork：海外自由职业外包平台：公开项目需求，带预算或时薪范围、技能、投标数和雇主的匿名雇佣记录。)
 
-1 endpoints, $0.0025 a call. Nothing here needs an Upwork account, cookie or QR login.
+2 endpoints, $0.0025–$0.0035 a call. Nothing here needs an Upwork account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
 | Upwork job details (Upwork 项目详情): One public Upwork job posting: title and description, hourly range or fixed budget, experience level, how long and how many hours a week, skills, proposals, interviews and invites so far, and the client's country and anonymous hiring record (payment verified, rating, past hires, hours billed). | `upwork.get.job` | `id` or `url` | $0.0025 per call |
+| Upwork job search (Upwork 职位搜索): Search Upwork's freelance jobs by keyword, 20 a page: title, description, the fixed budget or hourly range, job type, experience level, duration, proposals so far, skills and when it was posted; where Upwork shows them, the client's country, total spend, rating and payment verification. No client names or contacts. | `upwork.search.jobs` | `query` | $0.0035 per call · about 20 results per page |
 
 ## How to call it
 
@@ -27,14 +28,14 @@ license: MIT
 - `read_more` (free, needs the key): Read the rest of an answer that was cut at about 20 KB, or the same result in another view, for 24 hours.
 - `account` (free, no key): Balance and the key’s spending limits, a receipt for one call, usage by day or capability; which capabilities are up, even without a key.
 
-Use `describe` when unsure of a parameter. A `call` looks like this (`upwork.get.job`, $0.0025 per call):
+Use `describe` when unsure of a parameter. A `call` looks like this (`upwork.search.jobs`, $0.0035 per call · about 20 results per page):
 
 ```json
 {
   "name": "call",
   "arguments": {
-    "capability": "upwork.get.job",
-    "id": "~022133104508240591145"
+    "capability": "upwork.search.jobs",
+    "query": "Python automation"
   }
 }
 ```
@@ -42,9 +43,9 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`upwork.get
 **Over HTTP** (no MCP): the path is the endpoint id with dots as slashes under `https://api.okdata.online/v1`, parameters go in the query string and the key comes from `OKDATA_API_KEY`, never from the chat:
 
 ```bash
-curl -G "https://api.okdata.online/v1/upwork/get/job" \
+curl -G "https://api.okdata.online/v1/upwork/search/jobs" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'id=~022133104508240591145'
+  --data-urlencode 'query=Python automation'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -61,4 +62,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Upwork endpoint with its full contract: https://okdata.online/apis/upwork/?src=skill-okdata-upwork
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

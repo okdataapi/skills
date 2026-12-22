@@ -1,6 +1,6 @@
 ---
 name: okdata-product-research
-description: "What sells, and what do buyers say about it? Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it. Use when the user asks this about Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy. 什么卖得好，买家怎么评价？按关键词搜一页商品，再给排在前面的几个各读一页评价，排成一张表：每条评价一行，旁边带商品标题、价格和销量。"
+description: "What sells, and what do buyers say about it? Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it. Use when the user asks this about Xiaohongshu (RedNote), Bilibili, TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy, Alibaba.com. 什么卖得好，买家怎么评价？按关键词搜一页商品，再给排在前面的几个各读一页评价，排成一张表：每条评价一行，旁边带商品标题、价格和销量。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Searches one page of products for a keyword, then reads one page of reviews for each of the first few, as one table: a row per review with the product's title, price and units sold beside it.
 
-Runs on 12 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy. Example: 4 calls on TikTok, at most $0.02.
+Runs on 14 platforms: Xiaohongshu (RedNote), Bilibili, TikTok, Google, Amazon, AliExpress, Taobao & Tmall, 1688, Douyin Shop, Pinduoduo (拼多多), G2, Google Play, Etsy, Alibaba.com. Example: 4 calls on TikTok, at most $0.02.
 
 ## Inputs
 
@@ -34,6 +34,8 @@ Runs on 12 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress,
 |---|---|---|---|---|
 | Xiaohongshu (RedNote) | productSearch | `xiaohongshu.search.shop_products` | $0.022 per call · about 20 products per page | `query` |
 | Xiaohongshu (RedNote) | reviews | `xiaohongshu.list.shop_product_reviews` | $0.022 per call · about 12 reviews per page | `id` |
+| Bilibili | productSearch | `bilibili.search.games` | $0.0025 per call · about 20 products per page | `query` |
+| Bilibili | reviews | `bilibili.list.game_reviews` | $0.0025 per call · about 10 reviews per page | `id` |
 | TikTok | productSearch | `tiktok.search.shop_products` | $0.005 per call · about 30 products per page | `query` |
 | TikTok | reviews | `tiktok.list.shop_product_reviews` | $0.005 per call · about 20 reviews per page | `id` |
 | Google | productSearch | `google.shopping.search` | $0.012 per call · about 40 products per page | `query` |
@@ -56,6 +58,8 @@ Runs on 12 platforms: Xiaohongshu (RedNote), TikTok, Google, Amazon, AliExpress,
 | Google Play | reviews | `google_play.apps.reviews.list` | $0.0035 per call · about 40 reviews per page | `id` |
 | Etsy | productSearch | `etsy.products.search` | $0.0035 per call · about 20 products per page | `query` |
 | Etsy | reviews | `etsy.shops.reviews.list` | $0.0035 per call · about 20 reviews per page | `shop` |
+| Alibaba.com | productSearch | `alibaba_intl.search.products` | $0.005 per call · about 48 products per page | `query` |
+| Alibaba.com | reviews | `alibaba_intl.list.supplier_reviews` | $0.045 per call · about 20 reviews per page | `shop_id` |
 
 ## How to call it
 
@@ -102,4 +106,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/products/?src=skill-okdata-product-research · 中文：https://okdata.online/zh/skills/products/?src=skill-okdata-product-research
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

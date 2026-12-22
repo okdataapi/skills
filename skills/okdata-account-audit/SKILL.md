@@ -1,6 +1,6 @@
 ---
 name: okdata-account-audit
-description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, WeChat Channels, Threads, Xigua Video, Bluesky. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
+description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls.
 
-Runs on 14 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, WeChat Channels, Threads, Xigua Video, Bluesky. Example: 2 calls on Douyin, at most $0.005.
+Runs on 16 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky. Example: 2 calls on Douyin, at most $0.005.
 
 ## Inputs
 
@@ -51,10 +51,14 @@ Runs on 14 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Reddit | accountPosts | `reddit.list.user_posts` | $0.0025 per call · about 25 posts per page | `username` |
 | Kuaishou | account | `kuaishou.get.user` | $0.022 per call | `id` |
 | Kuaishou | accountPosts | `kuaishou.list.user_videos` | $0.022 per call · about 20 videos per page | `id` |
+| Zhihu | account | `zhihu.get.user` | $0.0025 per call | `username` |
+| Zhihu | accountPosts | `zhihu.list.user_articles` | $0.0025 per call · about 20 articles per page | `username` |
 | WeChat Channels | account | `wechat_channels.get.user` | $0.022 per call | `id` |
 | WeChat Channels | accountPosts | `wechat_channels.list.user_videos` | $0.045 per call · about 15 videos per page | `id` |
 | Threads | account | `threads.get.user` | $0.005 per call | `username` |
 | Threads | accountPosts | `threads.list.user_posts` | $0.005 per call · about 25 posts per page | nothing |
+| Toutiao | account | `toutiao.users.get` | $0.0025 per call | `id` or `url` |
+| Toutiao | accountPosts | `toutiao.list.user_posts` | $0.0025 per call · about 20 posts per page | `id` |
 | Xigua Video | account | `xigua.users.get` | $0.0025 per call | `id` or `url` |
 | Xigua Video | accountPosts | `xigua.users.videos.list` | $0.0025 per call · about 30 videos per page | `id` or `url` |
 | Bluesky | account | `bluesky.users.get` | $0.0025 per call | `id` or `url` |
@@ -105,4 +109,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/account-audit/?src=skill-okdata-account-audit · 中文：https://okdata.online/zh/skills/account-audit/?src=skill-okdata-account-audit
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

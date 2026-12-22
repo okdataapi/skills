@@ -1,6 +1,6 @@
 ---
 name: okdata-account-videos-to-text
-description: "What does this account say across its videos? Lists an account's newest videos, then gets each one's transcript, as one table plus a Markdown file per video and one combined file: date, title, link and the full text. One call per page of the list and one per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, LinkedIn, Xigua Video. 这个号的视频都讲了什么？能全部转成文字稿吗？先列出一个账号最新的视频，再逐条取文字稿，排成一张表，另外每条存一个 Markdown 文件、再合成一个总文件：发布时间、标题、链接和全文。作品列表每页一次调用，每条视频一次调用。"
+description: "What does this account say across its videos? Lists an account's newest videos, then gets each one's transcript, as one table plus a Markdown file per video and one combined file: date, title, link and the full text. One call per page of the list and one per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, LinkedIn, Toutiao, Xigua Video. 这个号的视频都讲了什么？能全部转成文字稿吗？先列出一个账号最新的视频，再逐条取文字稿，排成一张表，另外每条存一个 Markdown 文件、再合成一个总文件：发布时间、标题、链接和全文。作品列表每页一次调用，每条视频一次调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Lists an account's newest videos, then gets each one's transcript, as one table plus a Markdown file per video and one combined file: date, title, link and the full text. One call per page of the list and one per video.
 
-Runs on 12 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, LinkedIn, Xigua Video. Example: 4 calls on Douyin, at most $0.1825.
+Runs on 13 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, LinkedIn, Toutiao, Xigua Video. Example: 4 calls on Douyin, at most $0.1825.
 
 ## Inputs
 
@@ -55,6 +55,8 @@ Runs on 12 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 | Kuaishou | transcript | `kuaishou.get.video_transcript` | $0.06 per call | `id` or `url` |
 | LinkedIn | accountVideos | `linkedin.list.user_posts` | $0.12 per call · about 20 posts per page | `username` |
 | LinkedIn | transcript | `linkedin.get.post_transcript` | $0.005 per call | `id` or `url` |
+| Toutiao | accountVideos | `toutiao.list.user_posts` | $0.0025 per call · about 20 posts per page | `id` |
+| Toutiao | transcript | `toutiao.videos.transcript.get` | $0.06 per call | `id` or `url` |
 | Xigua Video | accountVideos | `xigua.users.videos.list` | $0.0025 per call · about 30 videos per page | `id` or `url` |
 | Xigua Video | transcript | `xigua.videos.transcript.get` | $0.06 per call | `id` or `url` |
 
@@ -103,4 +105,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/account-videos-to-text/?src=skill-okdata-account-videos-to-text · 中文：https://okdata.online/zh/skills/account-videos-to-text/?src=skill-okdata-account-videos-to-text
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

@@ -1,6 +1,6 @@
 ---
 name: okdata-lobsters
-description: "Public Lobsters data through okdata: stories, domains, tags. 3 endpoints, $0.007–$0.06 a call. Use when a task needs Lobsters data. 通过 okdata 取Lobsters公开数据：stories、domains、tags。3 个接口，每次 $0.007–$0.06。"
+description: "Public Lobsters data through okdata: stories, domains, tags. 8 endpoints, $0.0025–$0.06 a call. Use when a task needs Lobsters data. 通过 okdata 取Lobsters公开数据：stories、domains、tags。8 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > The invitation-only tech link community: the stories with the newest comments, the stories linking to a site, and every tag, with votes, comment counts and tags. (Lobsters：邀请制的技术链接分享社区：最近有新评论的帖子、链接到某个网站的帖子和全部标签，带得票、评论数和标签。)
 
-3 endpoints, $0.007–$0.06 a call. Nothing here needs a Lobsters account, cookie or QR login.
+8 endpoints, $0.0025–$0.06 a call. Nothing here needs a Lobsters account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -17,6 +17,11 @@ license: MIT
 | Lobsters active stories (Lobsters 最新讨论): The Lobsters stories with the newest comments (its Active page), 25 a page in the site's order: title, the link it shares, tags, votes, comment count, the poster's username and when it was posted. | `lobsters.list.active_stories` | nothing | $0.06 per call · about 25 posts per page |
 | Lobsters stories from a site (Lobsters 上链接到某网站的帖子): The Lobsters stories that link to one site (such as github.com or your blog), 25 a page, newest first: title, link, tags, votes, comment count, the poster's username and when it was posted. Shows how developers share and discuss a site. | `lobsters.list.domain_stories` | `domain` | $0.06 per call · about 25 posts per page |
 | Lobsters tags (Lobsters 标签): Every tag on Lobsters in one call: name, link, description and the group it belongs to (languages, platforms, practices…), and whether it is active or for media such as video and slides. | `lobsters.list.tags` | nothing | $0.007 per call · about 120 results per page |
+| Lobsters front page (Lobsters 首页热门): The Lobsters front page, the hottest stories in the site's order, 25 a page: title, the link it shares, its own text if any, net score (votes up minus down), comments, tags, the poster's username and when it went up. | `lobsters.trending.stories` | nothing | $0.0025 per call · about 25 posts per page |
+| Lobsters newest stories (Lobsters 最新帖子): The newest Lobsters stories, as the site's newest page lists them, 25 a page: title, the link it shares, its own text if any, net score (votes up minus down), comments, tags, the poster's username and when it went up. | `lobsters.list.newest_stories` | nothing | $0.0025 per call · about 25 posts per page |
+| Lobsters stories by tag (Lobsters 标签下的帖子): Lobsters stories under one tag, in the site's order, 25 a page: title, the link it shares, its own text if any, net score (votes up minus down), comments, tags, the poster's username and when it went up. | `lobsters.list.tag_stories` | `tag` | $0.0025 per call · about 25 posts per page |
+| Lobsters story (Lobsters 帖子详情): One Lobsters story: title, the link it shares, its own text if any, net score (votes up minus down), comments, tags, the poster's username and when it went up. | `lobsters.get.story` | `id` or `url` | $0.0025 per call |
+| Lobsters story comments (Lobsters 帖子评论): Every comment on one Lobsters story in one call, in the page's order: text, net score, when it was posted, the commenter's username, the comment it answers and its nesting depth. | `lobsters.list.story_comments` | `id` or `url` | $0.0025 per call · about 50 comments per page |
 
 ## How to call it
 
@@ -61,4 +66,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Lobsters endpoint with its full contract: https://okdata.online/apis/lobsters/?src=skill-okdata-lobsters
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

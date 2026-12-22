@@ -79,4 +79,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Pinduoduo (拼多多) endpoint with its full contract: https://okdata.online/apis/pinduoduo/?src=skill-okdata-pinduoduo
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

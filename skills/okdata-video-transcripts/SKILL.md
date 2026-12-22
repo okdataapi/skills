@@ -1,6 +1,6 @@
 ---
 name: okdata-video-transcripts
-description: "What does this video say? Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts. 这条视频讲了什么？按链接取每条视频的字幕，排成一张表：链接、语言和全文。每条视频一次计费调用。"
+description: "What does this video say? Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. 这条视频讲了什么？按链接取每条视频的字幕，排成一张表：链接、语言和全文。每条视频一次计费调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video.
 
-Runs on 17 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts. Example: 1 call on YouTube, at most $0.005.
+Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. Example: 1 call on YouTube, at most $0.005.
 
 ## Inputs
 
@@ -47,6 +47,7 @@ Runs on 17 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 | Xigua Video | transcript | `xigua.videos.transcript.get` | $0.06 per call | `id` or `url` |
 | Xiaoyuzhou (小宇宙) | transcript | `xiaoyuzhou.episodes.transcript.get` | $0.016 per call | `id` or `url` |
 | Apple Podcasts | transcript | `apple_podcasts.episodes.transcript.get` | $0.016 per call | `url` |
+| Spotify | transcript | `spotify.get.track_lyrics` | $0.0025 per call | `url` |
 
 ## How to call it
 
@@ -93,4 +94,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/transcripts/?src=skill-okdata-video-transcripts · 中文：https://okdata.online/zh/skills/transcripts/?src=skill-okdata-video-transcripts
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

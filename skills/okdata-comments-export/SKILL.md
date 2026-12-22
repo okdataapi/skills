@@ -1,6 +1,6 @@
 ---
 name: okdata-comments-export
-description: "Can I have every comment under this post in a spreadsheet? Pages through the comments under one post, and their replies if you want them, into one CSV: comment, likes, replies, time and, only when you need it, the commenter. Each page is one paid call; over MCP, `collect_items` pages for you and hands back a CSV link. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, YouTube, Instagram, Reddit, Kuaishou, WeChat Channels, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Juejin (稀土掘金), Naver. 能把这条内容下面的评论全部导出成表格吗？一页页读一条内容下面的评论（要的话连同回复），导出成一个 CSV：评论、点赞、回复数、时间，需要时再加评论人。每页是一次计费调用；用 MCP 时 `collect_items` 替你翻页，最后给一个 CSV 下载链接。"
+description: "Can I have every comment under this post in a spreadsheet? Pages through the comments under one post, and their replies if you want them, into one CSV: comment, likes, replies, time and, only when you need it, the commenter. Each page is one paid call; over MCP, `collect_items` pages for you and hands back a CSV link. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Juejin (稀土掘金), Naver. 能把这条内容下面的评论全部导出成表格吗？一页页读一条内容下面的评论（要的话连同回复），导出成一个 CSV：评论、点赞、回复数、时间，需要时再加评论人。每页是一次计费调用；用 MCP 时 `collect_items` 替你翻页，最后给一个 CSV 下载链接。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Pages through the comments under one post, and their replies if you want them, into one CSV: comment, likes, replies, time and, only when you need it, the commenter. Each page is one paid call; over MCP, `collect_items` pages for you and hands back a CSV link.
 
-Runs on 19 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, YouTube, Instagram, Reddit, Kuaishou, WeChat Channels, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Juejin (稀土掘金), Naver. Example: 10 calls on Douyin, at most $0.025.
+Runs on 20 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Juejin (稀土掘金), Naver. Example: 10 calls on Douyin, at most $0.025.
 
 ## Inputs
 
@@ -60,9 +60,12 @@ Runs on 19 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Instagram | commentReplies | `instagram.list.comment_replies` | $0.005 per call · about 15 comments per page | `id`, `post_id` |
 | Reddit | post | `reddit.get.post` | $0.0025 per call | `id` or `url` |
 | Reddit | comments | `reddit.list.post_comments` | $0.0025 per call · about 10 comments per page | `id` or `url` |
+| Reddit | commentReplies | `reddit.list.comment_replies` | $0.0025 per call · about 10 comments per page | `id` or `url` |
 | Kuaishou | post | `kuaishou.get.video` | $0.0025 per call | `id` or `url` |
 | Kuaishou | comments | `kuaishou.list.video_comments` | $0.0025 per call · about 20 comments per page | `id` or `url` |
 | Kuaishou | commentReplies | `kuaishou.list.comment_replies` | $0.0025 per call · about 20 comments per page | `id`, `post_id` |
+| Zhihu | post | `zhihu.get.article` | $0.0025 per call | `id` or `url` |
+| Zhihu | comments | `zhihu.list.article_comments` | $0.0025 per call · about 20 comments per page | `id` |
 | WeChat Channels | post | `wechat_channels.get.video` | $0.022 per call | `id` or `url` |
 | WeChat Channels | comments | `wechat_channels.list.video_comments` | $0.022 per call · about 25 comments per page | `id` |
 | WeChat Channels | commentReplies | `wechat_channels.list.comment_replies` | $0.022 per call · about 20 comments per page | `id`, `post_id` |
@@ -129,4 +132,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/comments-export/?src=skill-okdata-comments-export · 中文：https://okdata.online/zh/skills/comments-export/?src=skill-okdata-comments-export
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.

@@ -1,6 +1,6 @@
 ---
 name: okdata-hongguo
-description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community. 14 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community。14 个接口，每次 $0.0035–$0.06。"
+description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community. 13 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community。13 个接口，每次 $0.0035–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > ByteDance's short-drama app: every series it carries, series by genre with heat and ratings, upcoming releases by reservations, series reviews and episode likes and comments. (红果短剧：字节跳动旗下的短剧 App：全站剧目清单、按题材列剧（带热度和评分）、预约上线日历、剧评和单集点赞评论数。)
 
-14 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
+13 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -20,7 +20,6 @@ license: MIT
 | Hongguo series reviews (红果短剧剧评): Reviews of a whole Hongguo series, 20 a page in the platform's order: text, stars out of 5 (the platform's 10-point score halved), time and likes. Reviewers are not named. | `hongguo.list.series_reviews` | `id` | $0.016 per call · about 20 reviews per page |
 | Hongguo episode likes and comments (红果短剧单集点赞评论数): Exact like and comment counts of one episode of a Hongguo series, episodes 1 to 5 (the ones the platform publishes on the web). Hongguo shows no per-episode play counts. ext has the series ID and episode number. | `hongguo.metrics.episode` | `id` | $0.0035 per call |
 | Hongguo episode comments (红果短剧单集评论): Comments on one episode of a Hongguo series, episodes 1 to 5 (the ones the platform publishes on the web), 20 a page: text, time, likes and reply count. Commenters are not named. | `hongguo.list.episode_comments` | `id` | $0.016 per call · about 20 comments per page |
-| Hongguo episode bullet-comment stats (红果短剧单集弹幕统计): How many bullet comments one episode of a Hongguo series has (episodes 1 to 5), and how they spread over the episode: ext has the total, the count in each 30 seconds and the episode length in seconds. Totals only, no comment text. | `hongguo.metrics.episode_danmaku` | `id` | $0.0035 per call |
 | Hongguo related series (红果短剧相关推荐): The series Hongguo recommends next to one series: title, synopsis, cover, genre tags and credited cast; ext has the episode count, whether it is finished and the filing number. No heat or ratings: read those from the genre lists. One answer. | `hongguo.list.related_series` | `id` | $0.016 per call · about 16 results per page |
 | Hongguo series seasons (红果短剧全部季): Every released season of one Hongguo series, from any season's ID, in season order: title, synopsis, cover, genre tags and rating out of 10; ext has the season number, episode count, heat value, likes, bookmarks and whether it is finished. For a series with seven or more seasons the platform lists only the first few and the one asked for. One answer. | `hongguo.list.series_seasons` | `id` | $0.06 per call · about 10 results per page |
 | Hongguo series search (红果短剧搜索): Hongguo short dramas whose title, cast or genre tags contain the keywords (all words must match), 10 a page: an exact title match first, then the hottest first. Title, synopsis, cover, genre tags and cast; ext has the episode count, heat value, likes, bookmarks and how many series matched. Series from the last day or two may not be found yet. | `hongguo.search.series` | `query` | $0.06 per call · about 10 results per page |
@@ -72,4 +71,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Hongguo (Hongguo Short Drama) endpoint with its full contract: https://okdata.online/apis/hongguo/?src=skill-okdata-hongguo
 
-Generated from okdata catalog b1d3c8548da7adb9, price book cea6bcdd94a2b4bb.
+Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
