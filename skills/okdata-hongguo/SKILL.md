@@ -1,6 +1,6 @@
 ---
 name: okdata-hongguo
-description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community. 13 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community。13 个接口，每次 $0.0035–$0.06。"
+description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community, comment replies, performers. 15 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community、评论回复、performers。15 个接口，每次 $0.0035–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > ByteDance's short-drama app: every series it carries, series by genre with heat and ratings, upcoming releases by reservations, series reviews and episode likes and comments. (红果短剧：字节跳动旗下的短剧 App：全站剧目清单、按题材列剧（带热度和评分）、预约上线日历、剧评和单集点赞评论数。)
 
-13 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
+15 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -27,6 +27,8 @@ license: MIT
 | Hongguo community post (红果社区帖子详情): One Hongguo community post (mostly drama lists) by its ID or link: title, full text, hashtags, poster, posting time, likes, comments and bookmarks; ext.series lists the dramas it names, each with its plays and heat value. | `hongguo.get.community_post` | `id` | $0.035 per call |
 | Hongguo community comments (红果社区帖子评论): Comments on one Hongguo community post or fan-made video, about 10 a page: text, time, likes and reply count; ext has how many times each was seen. A post's comments page to the end; on a video the platform shows only the first dozen or so. Commenters are not named. | `hongguo.list.community_post_comments` | `id` | $0.035 per call · about 10 comments per page |
 | Hongguo community comment replies (红果社区评论回复): Replies under one comment in the Hongguo community, 5 to 10 a page: text, time, likes and which reply each answers (parent_id). Under a fan-made video only the first page is shown. Repliers are not named. | `hongguo.list.community_comment_replies` | `id` | $0.035 per call · about 10 comments per page |
+| Hongguo review and comment replies (红果短剧评论回复): The replies under a Hongguo series review or episode comment, 20 a page, replies at every level in one list: text, likes, time posted and which comment each answers (parent_id). The reviews: hongguo.list.series_reviews; the episode comments: hongguo.list.episode_comments. | `hongguo.list.comment_replies` | `id` | $0.016 per call · about 20 comments per page |
+| Hongguo performer's series (红果短剧演员作品): The Hongguo short dramas a performer (or director) appears in, up to the 70 the platform lists: title, cover, synopsis, tags, rating, episodes, heat score and whether it is finished. | `hongguo.list.performer_series` | `id` | $0.016 per call · about 70 results per page |
 
 ## How to call it
 
@@ -71,4 +73,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Hongguo (Hongguo Short Drama) endpoint with its full contract: https://okdata.online/apis/hongguo/?src=skill-okdata-hongguo
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

@@ -1,6 +1,6 @@
 ---
 name: okdata-wechat-mp
-description: "Public WeChat Official Accounts data through okdata: accounts, articles, comment replies, huxuan. 15 endpoints, $0.022–$0.38 a call. Use when a task needs WeChat Official Accounts data. 通过 okdata 取微信公众号公开数据：账号、文章、评论回复、huxuan。15 个接口，每次 $0.022–$0.38。"
+description: "Public WeChat Official Accounts data through okdata: accounts, articles, comment replies, huxuan. 18 endpoints, $0.012–$0.38 a call. Use when a task needs WeChat Official Accounts data. 通过 okdata 取微信公众号公开数据：账号、文章、评论回复、huxuan。18 个接口，每次 $0.012–$0.38。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Official Account articles and history, without a QR login. (微信公众号：公众号文章和历史文章，不用扫码。)
 
-15 endpoints, $0.022–$0.38 a call. Nothing here needs a WeChat Official Accounts account, cookie or QR login.
+18 endpoints, $0.012–$0.38 a call. Nothing here needs a WeChat Official Accounts account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -29,6 +29,9 @@ license: MIT
 | Official Account article with stats (公众号文章详情（含阅读数）): An article and its counts in one call, by its long link: title, full text, the HTML (ext.html), account, time published, cover and pictures, plus reads, likes, recommends (在看, ext.recommends with view=full), shares, saves and comments. Use it instead of wechat_mp.articles.get followed by wechat_mp.articles.metrics. | `wechat_mp.get.article_full` | `url` | $0.075 per call |
 | WeChat popular articles (公众号热门文章榜): The board of popular Official Account articles from the last three days, updated daily, 50 a page and ranked: title, link, account, publish time, reads (100,000+ shows as 100001), likes, 在看, shares, comments, hot score and category. ext.board_date is the day of the board; if it changes between pages, start again from the first. | `wechat_mp.trending.articles` | nothing | $0.075 per call · about 50 articles per page |
 | WeChat Official Account: its Channels account (公众号绑定的视频号): The WeChat Channels (视频号) account bound to an Official Account, by its original ID (gh_…) or a link to one of its articles: the Channels account's ID (v2_…@finder, which the Channels endpoints take) and name, and under ext the Official Account itself: original ID, name, avatar, bio and IP location. An account with no Channels account bound comes back not_found. | `wechat_mp.get.account_channel` | `id` or `url` | $0.38 per call |
+| WeChat breakout articles from small accounts (公众号低粉爆文榜): Official Account articles that drew far more reads than their account usually gets, ranked by burst score, 50 a page: title, link, account, publish time, reads (100,000+ shows as 100001), likes, 在看, shares and comments. ext has how many times the account's usual reads the article got (boost_ratio), the burst score and the account's own reads over 90 days (base, average, median, highest). Counted over the last 7 days (the default), 3 or 30; the board of yesterday unless you give a day. | `wechat_mp.list.breakout_articles` | nothing | $0.075 per call · about 50 posts per page |
+| WeChat 100k+ and original hit articles (公众号10万+和原创爆文榜): Official Account articles on two boards, by category and days: articles past 100,000 reads (100k, the default) or original articles that took off (original), up to 50: title, link, digest as text, account, publish time, reads (10万+ shows as 100000), likes, shares, comments and 在看, and the cover. The day before comes out around 18:30 China time; the last day out is the default. The full text: wechat_mp.get.article. | `wechat_mp.list.top_articles` | nothing | $0.012 per call · about 50 posts per page |
+| WeChat accounts by headline read growth (公众号头条阅读增长榜): Official Accounts ranked by how much the reads of their headline articles grew from one week to the next, by category, 20 a page, up to 100: the original ID (gh_…), name and category, and in ext this week's and last week's headline reads, the growth and the growth in percent. A week runs Monday to Sunday; each Monday at 16:30 China time brings the week before. The latest week by default. | `wechat_mp.trending.accounts` | nothing | $0.012 per call · about 20 accounts per page |
 
 ## How to call it
 
@@ -87,4 +90,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every WeChat Official Accounts endpoint with its full contract: https://okdata.online/apis/wechat_mp/?src=skill-okdata-wechat-mp
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

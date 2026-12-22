@@ -1,6 +1,6 @@
 ---
 name: okdata-video-transcripts
-description: "What does this video say? Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. 这条视频讲了什么？按链接取每条视频的字幕，排成一张表：链接、语言和全文。每条视频一次计费调用。"
+description: "What does this video say? Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, WeChat Channels, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. 这条视频讲了什么？按链接取每条视频的字幕，排成一张表：链接、语言和全文。每条视频一次计费调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets the transcript of each video by its link, as one table: link, language and full text. One paid call per video.
 
-Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. Example: 1 call on YouTube, at most $0.005.
+Runs on 19 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Instagram, Reddit, Kuaishou, WeChat Channels, Facebook, LinkedIn, Toutiao, Xigua Video, Xiaoyuzhou (小宇宙), Apple Podcasts, Spotify. Example: 1 call on YouTube, at most $0.005.
 
 ## Inputs
 
@@ -41,6 +41,7 @@ Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 | Instagram | transcript | `instagram.get.post_transcript` | $0.005 per call | `id` or `url` |
 | Reddit | transcript | `reddit.get.post_transcript` | $0.005 per call | `id` or `url` |
 | Kuaishou | transcript | `kuaishou.get.video_transcript` | $0.06 per call | `id` or `url` |
+| WeChat Channels | transcript | `wechat_channels.get.video_transcript` | $0.19 per call | `url` |
 | Facebook | transcript | `facebook.videos.transcript.get` | $0.005 per call | `id` or `url` |
 | LinkedIn | transcript | `linkedin.get.post_transcript` | $0.005 per call | `id` or `url` |
 | Toutiao | transcript | `toutiao.videos.transcript.get` | $0.06 per call | `id` or `url` |
@@ -94,4 +95,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/transcripts/?src=skill-okdata-video-transcripts · 中文：https://okdata.online/zh/skills/transcripts/?src=skill-okdata-video-transcripts
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

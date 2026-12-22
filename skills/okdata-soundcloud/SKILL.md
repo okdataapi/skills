@@ -1,6 +1,6 @@
 ---
 name: okdata-soundcloud
-description: "Public SoundCloud data through okdata: tracks, accounts. 3 endpoints, $0.0035 a call. Use when a task needs SoundCloud data. 通过 okdata 取SoundCloud公开数据：tracks、账号。3 个接口，每次 $0.0035。"
+description: "Public SoundCloud data through okdata: tracks, accounts, playlists. 4 endpoints, $0.0035 a call. Use when a task needs SoundCloud data. 通过 okdata 取SoundCloud公开数据：tracks、账号、playlists。4 个接口，每次 $0.0035。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Music and audio from independent artists: track search and details with plays, likes and reposts, and artist profiles. (SoundCloud：独立音乐人的音乐和音频平台：音轨搜索和详情（含播放、点赞、转发），以及创作者资料。)
 
-3 endpoints, $0.0035 a call. Nothing here needs a SoundCloud account, cookie or QR login.
+4 endpoints, $0.0035 a call. Nothing here needs a SoundCloud account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -17,6 +17,7 @@ license: MIT
 | SoundCloud track search (SoundCloud 音轨搜索): Tracks on SoundCloud by keyword: title, artist, length, artwork, plays, likes, comments, reposts, genre and upload time. | `soundcloud.tracks.search` | `query` | $0.0035 per call · about 20 results per page |
 | SoundCloud track details (SoundCloud 音轨详情): One SoundCloud track by its link: title, description, artist, length, artwork, plays, likes, comments, reposts, downloads, genre, licence and upload time. | `soundcloud.tracks.get` | `url` | $0.0035 per call |
 | SoundCloud artist profile (SoundCloud 创作者资料): A SoundCloud artist or label by its link: name, bio, avatar, followers, tracks, playlists, likes and whether it is verified. | `soundcloud.users.get` | `url` | $0.0035 per call |
+| SoundCloud playlist search (SoundCloud 播放列表搜索): SoundCloud playlists and albums for a keyword, 20 a page: title, owner (artist), cover and total length, and in ext the track count, likes, reposts, genre, description, whether it is an album and when it was posted. | `soundcloud.search.playlists` | `query` | $0.0035 per call · about 20 results per page |
 
 ## How to call it
 
@@ -63,4 +64,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every SoundCloud endpoint with its full contract: https://okdata.online/apis/soundcloud/?src=skill-okdata-soundcloud
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

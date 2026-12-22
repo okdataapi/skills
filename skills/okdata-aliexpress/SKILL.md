@@ -66,4 +66,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every AliExpress endpoint with its full contract: https://okdata.online/apis/aliexpress/?src=skill-okdata-aliexpress
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

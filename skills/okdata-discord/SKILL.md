@@ -1,6 +1,6 @@
 ---
 name: okdata-discord
-description: "Public Discord data through okdata: servers. 2 endpoints, $0.0025–$0.007 a call. Use when a task needs Discord data. 通过 okdata 取Discord公开数据：servers。2 个接口，每次 $0.0025–$0.007。"
+description: "Public Discord data through okdata: servers. 3 endpoints, $0.0025–$0.007 a call. Use when a task needs Discord data. 通过 okdata 取Discord公开数据：servers。3 个接口，每次 $0.0025–$0.007。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Public Discord servers: a server's profile by invite (members, online, boosts, features) and its public widget. (Discord：Discord 公开服务器：按邀请码取服务器资料（成员数、在线数、助力和功能）和公开挂件。)
 
-2 endpoints, $0.0025–$0.007 a call. Nothing here needs a Discord account, cookie or QR login.
+3 endpoints, $0.0025–$0.007 a call. Nothing here needs a Discord account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -16,6 +16,7 @@ license: MIT
 |---|---|---|---|
 | Discord server profile (Discord 服务器资料): One public server by invite: name, description, icon, members, NSFW flag and creation date; ext has the members online, boosts and boost tier, verified and partnered flags, features and the channel the invite opens. | `discord.get.server` | `invite` | $0.0025 per call |
 | Discord server widget (Discord 服务器公开挂件): The public widget of one server by its numeric ID: name, the widget's instant invite and creation date; ext has the members online, the public voice channels and how many online members the widget lists (a count only). Servers without the widget answer not_found. | `discord.get.server_widget` | `id` | $0.007 per call |
+| Discord server directory (Discord 公开服务器目录): Servers in Discord's public server directory (Discover), the most members first, 20 a page, in all categories or in gaming, entertainment, education, music or science and tech: name, invite link, description, members, icon, and in ext the members online, boosts, language, categories and keywords. discord.get.server takes the invite link. | `discord.list.directory_servers` | nothing | $0.0035 per call · about 20 results per page |
 
 ## How to call it
 
@@ -28,14 +29,13 @@ license: MIT
 - `read_more` (free, needs the key): Read the rest of an answer that was cut at about 20 KB, or the same result in another view, for 24 hours.
 - `account` (free, no key): Balance and the key’s spending limits, a receipt for one call, usage by day or capability; which capabilities are up, even without a key.
 
-Use `describe` when unsure of a parameter. A `call` looks like this (`discord.get.server`, $0.0025 per call):
+Use `describe` when unsure of a parameter. A `call` looks like this (`discord.list.directory_servers`, $0.0035 per call · about 20 results per page):
 
 ```json
 {
   "name": "call",
   "arguments": {
-    "capability": "discord.get.server",
-    "invite": "midjourney"
+    "capability": "discord.list.directory_servers"
   }
 }
 ```
@@ -43,9 +43,8 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`discord.ge
 **Over HTTP** (no MCP): the path is the endpoint id with dots as slashes under `https://api.okdata.online/v1`, parameters go in the query string and the key comes from `OKDATA_API_KEY`, never from the chat:
 
 ```bash
-curl -G "https://api.okdata.online/v1/discord/get/server" \
-  -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'invite=midjourney'
+curl "https://api.okdata.online/v1/discord/list/directory_servers" \
+  -H "Authorization: Bearer $OKDATA_API_KEY"
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -62,4 +61,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Discord endpoint with its full contract: https://okdata.online/apis/discord/?src=skill-okdata-discord
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

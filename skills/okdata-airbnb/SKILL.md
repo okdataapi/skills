@@ -1,6 +1,6 @@
 ---
 name: okdata-airbnb
-description: "Public Airbnb data through okdata: listings. 2 endpoints, $0.0035 a call. Use when a task needs Airbnb data. 通过 okdata 取Airbnb 爱彼迎公开数据：listings。2 个接口，每次 $0.0035。"
+description: "Public Airbnb data through okdata: listings. 3 endpoints, $0.0035 a call. Use when a task needs Airbnb data. 通过 okdata 取Airbnb 爱彼迎公开数据：listings。3 个接口，每次 $0.0035。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Short-term stays worldwide: listing details with rating, capacity and amenities, and guests' reviews. No host or guest details. (Airbnb 爱彼迎：全球短租住宿：带评分、可住人数和设施的房源详情，以及房客评价。不含房东和房客个人信息。)
 
-2 endpoints, $0.0035 a call. Nothing here needs an Airbnb account, cookie or QR login.
+3 endpoints, $0.0035 a call. Nothing here needs an Airbnb account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -16,6 +16,7 @@ license: MIT
 |---|---|---|---|
 | Airbnb listing details (Airbnb 房源详情): One Airbnb listing by its link: title, description, property and room type, guests, bedrooms, beds, bathrooms, rating, number of reviews, amenities, location and coordinates. No host details. | `airbnb.listings.get` | `url` | $0.0035 per call |
 | Airbnb guest reviews (Airbnb 房客评价): Guests' reviews of an Airbnb listing: stars, text, language and date. No guest names. | `airbnb.listings.reviews.list` | `url` | $0.0035 per call · about 20 reviews per page |
+| Airbnb listing calendar (Airbnb 房源可订日历): An Airbnb listing's calendar, one row a night from start_date (today by default) to end_date (30 nights on when left out, a year at most): whether the night is open, whether a stay can start or end that day (ext.check_in, ext.check_out) and the shortest and longest stay allowed. The calendar carries no prices, so price and currency are null. place_id is the listing ID in the /rooms/ link that airbnb.listings.get takes. | `airbnb.list.listing_calendar` | `url` | $0.0035 per call · about 366 results per page |
 
 ## How to call it
 
@@ -62,4 +63,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Airbnb endpoint with its full contract: https://okdata.online/apis/airbnb/?src=skill-okdata-airbnb
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

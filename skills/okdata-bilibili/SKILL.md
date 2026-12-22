@@ -51,7 +51,7 @@ license: MIT
 | Bilibili game review replies (B 站游戏评价的回复): The replies under one player review in Bilibili's game center, by the review's ID (CM…) and the game's ID (post_id): text, time, replier, likes, and whether the reply is the game's official one. post_id is the game, parent_id the review. | `bilibili.list.game_review_replies` | `id`, `post_id` | $0.0025 per call · about 10 comments per page |
 | Bilibili game search (B 站游戏搜索): Find games in Bilibili's game center by name: game ID, name, icon, rating as stars out of 5 (the 10-point score under ext) and genre. | `bilibili.search.games` | `query` | $0.0025 per call · about 20 products per page |
 | Bilibili game boards (B 站游戏榜单): The game boards of Bilibili's game center: hot, best rated, most pre-registered, new games, the B-index board or PC games, in board order, each game with its ID, name, platforms, developer and publisher, rating as stars out of 5 (the 10-point score under ext), tags and update date. | `bilibili.trending.games` | nothing | $0.0025 per call · about 20 products per page |
-| Bilibili Huahuo product board (B 站花火 X 火商品榜): Huahuo's X-Huo product board for one industry: the products that sell best through Bilibili creators' videos, the whole board in board order, each with the store link, title, price, commission rate and, as Huahuo bands them, orders and sales over the last day, 7 and 30 days, with the daily orders of the last 30 days under ext. | `bilibili.trending.huahuo_products` | nothing | $0.016 per call · about 90 products per page |
+| Bilibili Huahuo product board (B 站花火 X火商品榜): Huahuo's top-selling products board (X火) for one industry: the products that sell best through Bilibili creators' videos, the whole board in board order, each with the store link, title, price, commission rate and, as Huahuo bands them, orders and sales over the last day, 7 and 30 days, with the daily orders of the last 30 days under ext. | `bilibili.trending.huahuo_products` | nothing | $0.016 per call · about 90 products per page |
 | Bilibili Huahuo video board (B 站花火视频榜): Huahuo's board of the best-performing commercial videos, for all industries or one: each video with its BV ID, title, cover, length, publish time, views, likes, comments, danmaku and engagement, the creator (UID, name, followers) and the creator's rate card (in yuan) under ext. | `bilibili.trending.huahuo_videos` | nothing | $0.016 per call · about 15 videos per page |
 
 ## How to call it
@@ -114,4 +114,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Bilibili endpoint with its full contract: https://okdata.online/apis/bilibili/?src=skill-okdata-bilibili
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

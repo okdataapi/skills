@@ -1,6 +1,6 @@
 ---
 name: okdata-google
-description: "Public Google data through okdata: advertisers, search, news, images, shopping, maps, trending board, suggestions, videos, scholar, patents, jobs, ads. 21 endpoints, $0.0035–$0.19 a call. Use when a task needs Google data. 通过 okdata 取Google公开数据：广告主、search、news、images、shopping、maps、热榜、suggestions、视频、scholar、patents、jobs、广告。21 个接口，每次 $0.0035–$0.19。"
+description: "Public Google data through okdata: advertisers, search, news, images, shopping, maps, trending board, suggestions, videos, scholar, patents, jobs, ads. 22 endpoints, $0.0035–$0.19 a call. Use when a task needs Google data. 通过 okdata 取Google公开数据：广告主、search、news、images、shopping、maps、热榜、suggestions、视频、scholar、patents、jobs、广告。22 个接口，每次 $0.0035–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Web search results, News, Images, Shopping and Maps places, and advertisers and their ads in the Ads Transparency Center. (Google：网页搜索结果、新闻、图片、购物和地图商户，以及广告透明中心里的广告主和广告。)
 
-21 endpoints, $0.0035–$0.19 a call. Nothing here needs a Google account, cookie or QR login.
+22 endpoints, $0.0035–$0.19 a call. Nothing here needs a Google account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -35,6 +35,7 @@ license: MIT
 | Google election ads (Google 选举广告): Election ads shown in a country or region (US, EU, GB, IN, BR, AU and others), 100 a page, latest shown first or by impressions or spend: advertiser, format, first and last day shown, days shown, impression and spend ranges with the currency, and a preview link. Filter by advertiser, words in its name, format or dates. | `google.list.political_ads` | `region` | $0.016 per call · about 100 ads per page |
 | Google top election advertisers (Google 选举广告主排行): The 100 advertisers that spent the most on election ads in a country or region, with each one's share of the spend; every row also carries the region's total spend and number of ads. Optionally for a date range. | `google.list.political_advertisers` | `region` | $0.012 per call · about 100 advertisers per page |
 | Google advertiser profile (Google 广告主资料): One advertiser in the Google Ads Transparency Center by ID or link: verified name, country, whether it is verified and runs election ads, its estimated number of ads and impressions over the last year, trademark, D-U-N-S number, and the other advertisers under the same company number. | `google.get.advertiser` | `id` or `url` | $0.0035 per call |
+| Google Trends interest over time (Google Trends 搜索热度走势): Google Trends search interest in one keyword, or up to five compared, over the past 12 months (the default) or 5 years week by week, or the past 30 or 90 days day by day: one row per keyword, each point a 0 to 100 index where 100 is the peak among the keywords asked. Web search by default, or news, YouTube, image or shopping searches; worldwide or in one country. While the latest day or week is still under way its figure can change (ext.latest_partial). | `google.history.search_interest` | nothing | $0.022 per call · about 5 results per page |
 
 ## How to call it
 
@@ -86,4 +87,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Google endpoint with its full contract: https://okdata.online/apis/google/?src=skill-okdata-google
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

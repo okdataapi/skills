@@ -1,6 +1,6 @@
 ---
 name: okdata-xiaohongshu
-description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos, home, ai answers. 40 endpoints, $0.016–$0.19 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频、home、ai answers。40 个接口，每次 $0.016–$0.19。"
+description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos, home, ai answers. 41 endpoints, $0.016–$0.19 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频、home、ai answers。41 个接口，每次 $0.016–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Lifestyle notes, creators and what people search for. (小红书：笔记、博主和大家在搜什么。)
 
-40 endpoints, $0.016–$0.19 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
+41 endpoints, $0.016–$0.19 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -44,7 +44,7 @@ license: MIT
 | Xiaohongshu PGY creator follower quality (小红书蒲公英达人粉丝概览): How much a creator’s followers are worth, by PGY creator ID: followers and the net gain over 30 days, and how many are active, engaged, reading and buying, each as a share of all followers and against comparable creators. | `xiaohongshu.metrics.pgy_creator_follower` | `id` | $0.045 per call |
 | Xiaohongshu PGY creator core figures history (小红书蒲公英达人核心数据趋势): A creator’s core figures for each of the last 30 or 90 days, by PGY creator ID: CPM, cost per interaction, per read and per shop visitor, and the median impressions, reads, interactions and shop visitors of a note, with the same figures for the whole period. Of everyday or sponsored notes. | `xiaohongshu.history.pgy_creator_cost` | `id` | $0.045 per call |
 | Xiaohongshu PGY note figures (小红书蒲公英笔记数据): The figures PGY shows a brand for one note, by note ID: impressions, reads, likes, saves, comments, shares and the follows it brought, the brand it was reported for, the click-through band of the brand’s components, and its title, text, pictures, time published and creator. PGY has figures for its creators’ notes only; a note without them is not found. | `xiaohongshu.get.pgy_note` | `id` | $0.045 per call |
-| Xiaohongshu low-follower breakout notes (小红书低粉爆文榜): Xiaohongshu notes that took off from small accounts, up to 50 for a category since a day: title, text, author and their followers, publish time, likes, saves, comments and shares (as Xiaohongshu shows them, 1w+ read as 10000). Updated daily around 18:00 China time with the day before. | `xiaohongshu.notes.breakouts.list` | nothing | $0.016 per call · about 50 posts per page |
+| Xiaohongshu low-follower breakout notes (小红书低粉爆文榜): Xiaohongshu notes that took off from small accounts, up to 50 for a category and day: title, text, author and their followers, publish time, likes, saves, comments and shares (as Xiaohongshu shows them, 1w+ read as 10000). Updated daily around 18:00 China time with the day before. | `xiaohongshu.notes.breakouts.list` | nothing | $0.016 per call · about 50 posts per page |
 | RedNote video transcript (小红书视频转文字): What is said in a RedNote (Xiaohongshu) video note, by note ID: the whole text and timed segments, transcribed from the video's sound by speech recognition. Video notes up to 30 minutes; image notes have no transcript. A share link works in place of the ID. Asking again for the same note returns the transcript already made. | `xiaohongshu.get.video_transcript` | `id` or `url` | $0.095 per call |
 | RedNote image note text (小红书图文笔记图片取文字): The words on the images of a RedNote (Xiaohongshu) image note, by note ID: the text of each image (up to the first 18) and all of it joined, read by text recognition, with the note's own title and caption. Asking again for the same note returns the text already read. | `xiaohongshu.notes.text.get` | `id` | $0.075 per call |
 | RedNote video on-screen text (小红书视频画面文字): The words shown on screen in a RedNote (Xiaohongshu) video note, by note ID: burned-in subtitles, captions and titles, read from frames (one every 2 seconds; 60 frames spread over longer videos) with the times they show, repeats merged. For what is said, use xiaohongshu.videos.transcript.get. Asking again returns the text already read. | `xiaohongshu.videos.screen_text.get` | `id` | $0.06 per call |
@@ -53,6 +53,7 @@ license: MIT
 | Xiaohongshu home feed (小红书首页推荐): The notes Xiaohongshu's home page recommends to a visitor who is not signed in, for the whole feed or one channel (fashion, food, travel and so on): note ID with its access token, title, cover, type, likes and author. About 20 a call; the feed is recommended, so each call brings a fresh set. | `xiaohongshu.list.home_notes` | nothing | $0.022 per call · about 20 notes per page |
 | Xiaohongshu PGY live sellers (小红书蒲公英直播带货博主): Live-commerce creators on PGY (蒲公英), Xiaohongshu's official creator marketplace, optionally by name: followers, city, content and selling categories, average viewers per live, peak viewers, average order value and sales per live (as PGY bands them), live days in the last 30, the commission they accept and their next scheduled live. | `xiaohongshu.search.pgy_live_creators` | nothing | $0.045 per call · about 20 creators per page |
 | Xiaohongshu AI answer (小红书问点点 AI 回答): Xiaohongshu's AI answer (问点点) to a question or keyword: the written answer (ai_overview), drawn from notes and the web, and the notes it draws on (organic, with links, authors and likes). It takes a while to write on Xiaohongshu's side. | `xiaohongshu.get.ai_answer` | `query` | $0.19 per call |
+| Xiaohongshu hot accounts board (小红书热门账号榜): Xiaohongshu's hot accounts by category, on the daily (the default), weekly or monthly board, up to 50 in rank order: profile link, name, avatar and followers, and in ext what they gained over the period (followers, likes, saves, comments, shares) and how many notes they posted. The daily board comes out at 20:00 China time with the day before, the weekly on Mondays, the monthly on the 1st; the latest one by default. | `xiaohongshu.trending.users` | nothing | $0.022 per call · about 50 accounts per page |
 | Xiaohongshu shop product review summary (小红书商城商品评价概览): A Xiaohongshu shop product's reviews summed up: how many there are, the score the shop shows, reviews by star, how many are positive, negative or carry photos, how many come from returning buyers (ext), and the tags reviews are summed up with. Those counts by kind are the ones the shop shows; a kind it does not show this time is null. A product without reviews, or an ID that matches none, comes back with 0 reviews. | `xiaohongshu.get.shop_product_review_summary` | `id` | $0.022 per call |
 
 ## How to call it
@@ -117,4 +118,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Xiaohongshu (RedNote) endpoint with its full contract: https://okdata.online/apis/xiaohongshu/?src=skill-okdata-xiaohongshu
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

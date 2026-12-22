@@ -14,7 +14,7 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 <!-- skills-en:start -->
 | Skill | The job | |
 |---|---|---|
-| [`okdata`](skills/okdata/SKILL.md) | 915 endpoints on 98 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
+| [`okdata`](skills/okdata/SKILL.md) | 952 endpoints on 99 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
 | [`okdata-comment-analysis`](skills/okdata-comment-analysis/SKILL.md) | What are people praising and complaining about under this post? | [page](https://okdata.online/skills/comments/?src=skill-okdata-comment-analysis) |
 | [`okdata-competitor-monitoring`](skills/okdata-competitor-monitoring/SKILL.md) | What did competitors post lately, and which post took off? | [page](https://okdata.online/skills/competitors/?src=skill-okdata-competitor-monitoring) |
 | [`okdata-brand-mentions`](skills/okdata-brand-mentions/SKILL.md) | What are people saying about this brand or keyword on each platform? | [page](https://okdata.online/skills/mentions/?src=skill-okdata-brand-mentions) |
@@ -92,6 +92,7 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 | [`okdata-meituan`](skills/okdata-meituan/SKILL.md) | **Meituan (美团)**: China's local services app: shop pages with ratings, deals and photo albums, the Must-Eat and Must-Play lists by city, and each city's districts, business areas and food shop counts. | [page](https://okdata.online/apis/meituan/?src=skill-okdata-meituan) |
 | [`okdata-pinduoduo`](skills/okdata-pinduoduo/SKILL.md) | **Pinduoduo (拼多多)**: China's discount marketplace: the Ten Billion Subsidy list and a subsidy check, flash sales, channel products, live rooms and categories. | [page](https://okdata.online/apis/pinduoduo/?src=skill-okdata-pinduoduo) |
 | [`okdata-juejin`](skills/okdata-juejin/SKILL.md) | **Juejin (稀土掘金)**: China's developer community: the recommended articles with views, likes and bookmarks, and an article's full text. | [page](https://okdata.online/apis/juejin/?src=skill-okdata-juejin) |
+| [`okdata-dewu`](skills/okdata-dewu/SKILL.md) | **Dewu (得物, POIZON)**: China's marketplace for authenticated sneakers, streetwear and luxury: a product's lowest price, price range across sizes, retail price, style number and sizes. | [page](https://okdata.online/apis/dewu/?src=skill-okdata-dewu) |
 | [`okdata-dongchedi`](skills/okdata-dongchedi/SKILL.md) | **Dongchedi (懂车帝)**: ByteDance's car platform: article and video search, posts with plays and likes, creator search and a creator's posts. | [page](https://okdata.online/apis/dongchedi/?src=skill-okdata-dongchedi) |
 | [`okdata-autohome`](skills/okdata-autohome/SKILL.md) | **Autohome (汽车之家)**: Chinese car news and video site: article search, articles and videos with views and comments, and an author's posts. | [page](https://okdata.online/apis/autohome/?src=skill-okdata-autohome) |
 | [`okdata-yiche`](skills/okdata-yiche/SKILL.md) | **Yiche (易车)**: Car news and video site: articles and videos, account search and an account's posts. | [page](https://okdata.online/apis/yiche/?src=skill-okdata-yiche) |
@@ -299,6 +300,7 @@ Instagram、Reddit、亚马逊等 100 个平台的公开数据（770 多个接�
 | [`okdata-meituan`](skills/okdata-meituan/SKILL.md) | **Meituan (美团)**: 美团：国内本地生活服务平台：店铺评分、团购和相册，各城市必吃榜和必玩榜，以及城市的行政区、商圈和各区域美食店数。 | [介绍页](https://okdata.online/zh/apis/meituan/?src=skill-okdata-meituan) |
 | [`okdata-pinduoduo`](skills/okdata-pinduoduo/SKILL.md) | **Pinduoduo (拼多多)**: 拼多多：国内低价电商平台：百亿补贴商品和补贴判定、限时秒杀、频道商品、直播间和选品分类。 | [介绍页](https://okdata.online/zh/apis/pinduoduo/?src=skill-okdata-pinduoduo) |
 | [`okdata-juejin`](skills/okdata-juejin/SKILL.md) | **Juejin (稀土掘金)**: 稀土掘金：国内开发者技术社区：推荐文章（带阅读、点赞和收藏数）和文章全文。 | [介绍页](https://okdata.online/zh/apis/juejin/?src=skill-okdata-juejin) |
+| [`okdata-dewu`](skills/okdata-dewu/SKILL.md) | **Dewu (得物, POIZON)**: 得物：国内潮流和球鞋鉴定交易平台：商品当前最低价、各尺码价格区间、发售价、货号和尺码。 | [介绍页](https://okdata.online/zh/apis/dewu/?src=skill-okdata-dewu) |
 | [`okdata-dongchedi`](skills/okdata-dongchedi/SKILL.md) | **Dongchedi (懂车帝)**: 懂车帝：字节跳动旗下汽车平台：作品搜索和详情、创作者搜索和作品。 | [介绍页](https://okdata.online/zh/apis/dongchedi/?src=skill-okdata-dongchedi) |
 | [`okdata-autohome`](skills/okdata-autohome/SKILL.md) | **Autohome (汽车之家)**: 汽车之家：汽车资讯网站：文章搜索、文章和视频详情（带浏览和评论数），以及作者的作品列表。 | [介绍页](https://okdata.online/zh/apis/autohome/?src=skill-okdata-autohome) |
 | [`okdata-yiche`](skills/okdata-yiche/SKILL.md) | **Yiche (易车)**: 易车：汽车资讯和视频平台：文章和视频详情、账号搜索和账号的作品列表。 | [介绍页](https://okdata.online/zh/apis/yiche/?src=skill-okdata-yiche) |

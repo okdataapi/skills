@@ -79,4 +79,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/ads/?src=skill-okdata-ad-library-research · 中文：https://okdata.online/zh/skills/ads/?src=skill-okdata-ad-library-research
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

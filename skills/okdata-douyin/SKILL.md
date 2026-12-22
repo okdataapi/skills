@@ -1,6 +1,6 @@
 ---
 name: okdata-douyin
-description: "Public Douyin data through okdata: videos, accounts, trending board, Xingtu creators, comment replies, hashtags, keywords, index, live, image posts, music, hotspots, mixes, series, props, brands. 78 endpoints, $0.0025–$0.06 a call. Use when a task needs Douyin data. 通过 okdata 取抖音公开数据：视频、账号、热榜、星图达人、评论回复、话题、keywords、index、live、image posts、music、hotspots、mixes、series、props、brands。78 个接口，每次 $0.0025–$0.06。"
+description: "Public Douyin data through okdata: videos, accounts, trending board, Xingtu creators, comment replies, hashtags, keywords, index, live, image posts, music, hotspots, mixes, series, props, brands, categories. 79 endpoints, $0.0025–$0.06 a call. Use when a task needs Douyin data. 通过 okdata 取抖音公开数据：视频、账号、热榜、星图达人、评论回复、话题、keywords、index、live、image posts、music、hotspots、mixes、series、props、brands、categories。79 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > China’s TikTok: videos, accounts, comments, live rooms and the hot search board. (抖音：视频、账号、评论、直播和热搜榜。)
 
-78 endpoints, $0.0025–$0.06 a call. Nothing here needs a Douyin account, cookie or QR login.
+79 endpoints, $0.0025–$0.06 a call. Nothing here needs a Douyin account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -18,7 +18,7 @@ license: MIT
 | Douyin video detail (抖音视频详情): One video by ID or share link: text, metrics, author, music and hashtags. | `douyin.get.video` | `id` or `url` | $0.0025 per call |
 | Douyin video comments (抖音视频评论): Top-level comments on a video, hottest first (the platform's own order). | `douyin.list.video_comments` | `id` | $0.0025 per call · about 20 comments per page |
 | Douyin account profile (抖音账号信息): Followers, total likes, video count, bio and verification of an account. | `douyin.get.user` | `id` or `url` | $0.0025 per call |
-| Douyin account videos (抖音账号作品列表): An account's videos, newest first or most liked first, with metrics. | `douyin.list.user_videos` | `id` | $0.0025 per call · about 20 videos per page |
+| Douyin account videos (抖音账号作品列表): An account's videos, newest first or most liked first, with metrics. Newest first, the first page starts with the account's pinned videos (up to three); view=full marks them (ext.is_pinned). | `douyin.list.user_videos` | `id` | $0.0025 per call · about 20 videos per page |
 | Douyin hot search board (抖音热搜榜): The current hot search list with rank and heat. | `douyin.list.trends` | nothing | $0.0025 per call · about 50 board entries per page |
 | Douyin Xingtu creator search (抖音星图达人搜索): Find Douyin creators on Xingtu, the official creator marketplace, by what they post or by name, filtered by followers, recent engagement rate and gender. Each with followers, 30-day engagement rate and median views, content categories and what an integrated and a custom video cost (in yuan). | `douyin.search.xingtu_creators` | `query` | $0.005 per call · about 20 creators per page |
 | Douyin Xingtu creator rate card (抖音星图达人报价): What a Douyin creator charges on Xingtu for each kind of sponsored work (integrated video, custom video and more), in yuan, whether each is open and how it is settled. | `douyin.get.xingtu_creator_rate` | `id` | $0.045 per call |
@@ -92,6 +92,7 @@ license: MIT
 | Douyin index: hot topic detail (抖音巨量算数热点详情): One hot topic on 巨量算数's hotspot list (the Douyin index), by its name as douyin.index.trends.list gives it (board topics or rising): under ext its index now and through the last hours (index_trend), its top videos with their likes and comments, the creators who posted about it ranked by likes, followers and comments, and the share of its audience by province, city, gender and age (an aggregate). | `douyin.get.index_hotspot` | `name` | $0.0025 per call |
 | Douyin short-drama board (抖音短剧榜): Douyin's short-drama (短剧) board, overall or by genre, 16 dramas a page: each drama's ID, name, description, cover, episodes so far and in total, plays, saves, status, the account that publishes it and when it was created. douyin.series.videos.list gives a drama's episodes. | `douyin.trending.series` | nothing | $0.0025 per call · about 16 results per page |
 | Douyin hot boards over the last hours (抖音热榜历史): Everything that was on one of Douyin's hot boards (the main board, entertainment, society or challenges) over the last 1 to 168 hours, by peak heat: each topic with its peak heat and, in ext, its best rank, when it was first and last seen on the board, how many snapshots of the board it was in, and whether it is on the board now. douyin.hotspots.list gives a board as it is now. | `douyin.history.hotspots` | nothing | $0.0025 per call · about 300 board entries per page |
+| Douyin category video boards (抖音分类作品榜): Three Douyin video boards by category, 50 videos each: the daily likes surge (surge, the default), the 7-day likes surge (surge_week) and the daily hot videos (hot): description, author, publish time, likes, comments, shares, saves and the cover; on the surge boards ext has what the video gained (likes, comments, shares, saves), on hot the author's followers. The surge boards for the day before come out at 20:00 China time, the hot one at 10:00. | `douyin.trending.category_videos` | nothing | $0.022 per call · about 50 videos per page |
 
 ## How to call it
 
@@ -154,4 +155,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Douyin endpoint with its full contract: https://okdata.online/apis/douyin/?src=skill-okdata-douyin
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

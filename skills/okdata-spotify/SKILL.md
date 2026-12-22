@@ -1,6 +1,6 @@
 ---
 name: okdata-spotify
-description: "Public Spotify data through okdata: tracks, artists, shows. 7 endpoints, $0.0025–$0.0035 a call. Use when a task needs Spotify data. 通过 okdata 取Spotify公开数据：tracks、artists、shows。7 个接口，每次 $0.0025–$0.0035。"
+description: "Public Spotify data through okdata: tracks, artists, shows, albums. 8 endpoints, $0.0025–$0.0035 a call. Use when a task needs Spotify data. 通过 okdata 取Spotify公开数据：tracks、artists、shows、albums。8 个接口，每次 $0.0025–$0.0035。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > The world's largest music streaming service: song search, song details with total plays, and artist profiles with monthly listeners and top songs. (Spotify：全球最大的音乐流媒体平台：歌曲搜索、带总播放量的歌曲详情，以及带月听众和热门歌曲的歌手资料。)
 
-7 endpoints, $0.0025–$0.0035 a call. Nothing here needs a Spotify account, cookie or QR login.
+8 endpoints, $0.0025–$0.0035 a call. Nothing here needs a Spotify account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -21,6 +21,7 @@ license: MIT
 | Spotify artist albums (Spotify 歌手专辑): An artist's releases on Spotify, newest first, 50 a page: name, link, cover; ext has whether it is an album, single or compilation, the release date, how many tracks and the artist's total release count. | `spotify.list.artist_albums` | `url` | $0.0035 per call · about 50 results per page |
 | Spotify podcast show (Spotify 播客节目): A podcast show on Spotify by link: name, description, cover, number of episodes as posts; ext has the publisher, star rating out of 5 and how many rated it, language, categories, explicit flag and whether it is audio, video or both. | `spotify.get.show` | `url` | $0.0025 per call |
 | Spotify podcast episodes (Spotify 播客单集): The episodes of a Spotify podcast show, newest first, 50 a page: title, description, release date and cover; ext has the length in seconds, the show link, publisher, explicit and video flags and a preview clip. | `spotify.list.show_episodes` | `url` | $0.0025 per call · about 50 posts per page |
+| Spotify album (Spotify 专辑): A Spotify album, single or compilation: title, artists, cover, total length, and in ext the release date, label, copyright, album type and its tracks in order (ID, title, artists, length, link). | `spotify.get.album` | `url` | $0.0035 per call |
 
 ## How to call it
 
@@ -71,4 +72,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Spotify endpoint with its full contract: https://okdata.online/apis/spotify/?src=skill-okdata-spotify
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

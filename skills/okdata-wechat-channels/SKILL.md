@@ -1,6 +1,6 @@
 ---
 name: okdata-wechat-channels
-description: "Public WeChat Channels data through okdata: videos, accounts, comment replies, collections, huxuan, live. 19 endpoints, $0.022–$0.19 a call. Use when a task needs WeChat Channels data. 通过 okdata 取微信视频号公开数据：视频、账号、评论回复、collections、huxuan、live。19 个接口，每次 $0.022–$0.19。"
+description: "Public WeChat Channels data through okdata: videos, accounts, comment replies, collections, huxuan, live. 21 endpoints, $0.022–$0.19 a call. Use when a task needs WeChat Channels data. 通过 okdata 取微信视频号公开数据：视频、账号、评论回复、collections、huxuan、live。21 个接口，每次 $0.022–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Channels videos, accounts, comments, live rooms and replays, without a QR login. (微信视频号：视频号的视频、账号、评论、直播和回放，不用扫码。)
 
-19 endpoints, $0.022–$0.19 a call. Nothing here needs a WeChat Channels account, cookie or QR login.
+21 endpoints, $0.022–$0.19 a call. Nothing here needs a WeChat Channels account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -33,6 +33,8 @@ license: MIT
 | WeChat Channels account live status (视频号开播状态): Whether a Channels account is live right now, by account ID. When it is: the live ID, title, start time, likes, people who have come in since it started and the cover. Past sessions are in wechat_channels.users.live_replays.list. | `wechat_channels.live.users.get` | `id` | $0.022 per call |
 | WeChat Channels live room (视频号直播间详情): A Channels live by its live ID (the id wechat_channels.live.users.get answers with): whether it is still on, start time, likes, the host and the cover, and once it has ended, how many people watched the replay. The count WeChat labels as online here is everyone who has come in since the live started, so it is returned as total_viewers; WeChat gives no figure for who is in the room right now, so viewers is null. A live ID WeChat does not know answers not_found and is charged like any other call. | `wechat_channels.live.rooms.get` | `id` | $0.022 per call |
 | WeChat Channels: search one account's videos (视频号号内搜索): Search the videos of one WeChat Channels account by keyword: each match with its text, cover, publish time, length and likes. The account is given by its ID (v2_…@finder), as wechat_channels.search.users returns it. Video IDs (export/…) expire after a while. | `wechat_channels.search.user_videos` | `id`, `query` | $0.022 per call · about 20 videos per page |
+| WeChat Channels video file (视频号视频文件地址): Where a Channels video can be downloaded, by its share link: the video file (an MP4), the cover and the title. The links are signed and expire within hours: download soon after asking. | `wechat_channels.get.video_media` | `url` | $0.022 per call |
+| WeChat Channels video transcript (视频号视频转文字): What is said in a Channels video, by its share link: the whole text and timed segments, transcribed from its sound. Usually ready in 10 to 60 seconds, longer for long videos; a video without speech comes back with no text. | `wechat_channels.get.video_transcript` | `url` | $0.19 per call |
 
 ## How to call it
 
@@ -85,9 +87,11 @@ Not connected yet? Follow https://okdata.online/agents.md.
 - `okdata-account-audit`: How is this account doing?
 - `okdata-viral-post-breakdown`: Why did this post take off?
 - `okdata-influencer-search`: Which accounts should we work with in this category?
+- `okdata-video-transcripts`: What does this video say?
 - `okdata-comments-export`: Can I have every comment under this post in a spreadsheet?
+- `okdata-account-videos-to-text`: What does this account say across its videos?
 - `okdata-creator-report`: Is this creator worth sponsoring, and at what price?
 
 Every WeChat Channels endpoint with its full contract: https://okdata.online/apis/wechat_channels/?src=skill-okdata-wechat-channels
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.

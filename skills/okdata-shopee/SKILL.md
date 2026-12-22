@@ -1,6 +1,6 @@
 ---
 name: okdata-shopee
-description: "Public Shopee data through okdata: trending board. 1 endpoints, $0.0025 a call. Use when a task needs Shopee data. 通过 okdata 取Shopee 虾皮公开数据：热榜。1 个接口，每次 $0.0025。"
+description: "Public Shopee data through okdata: trending board, products. 2 endpoints, $0.0025–$0.075 a call. Use when a task needs Shopee data. 通过 okdata 取Shopee 虾皮公开数据：热榜、products。2 个接口，每次 $0.0025–$0.075。"
 license: MIT
 ---
 
@@ -8,13 +8,14 @@ license: MIT
 
 > The leading marketplace of Southeast Asia, Taiwan and Latin America: product search and details, buyer reviews, shops and trending searches. (Shopee 虾皮：东南亚、台湾和拉美的主流电商平台：商品搜索和详情、买家评价、店铺和热门搜索。)
 
-1 endpoints, $0.0025 a call. Nothing here needs a Shopee account, cookie or QR login.
+2 endpoints, $0.0025–$0.075 a call. Nothing here needs a Shopee account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
 | Shopee trending searches (Shopee 热门搜索): What shoppers search for on Shopee Singapore right now, in Shopee's own order. | `shopee.trends.list` | nothing | $0.0025 per call · about 35 board entries per page |
+| Shopee review counts by variant (Shopee 各规格评价数): How a Shopee product's reviews spread over its variants, as Shopee counts them for its review filter: one row for each option (ext.variant: {"顏色": "黑色"}, in the shop's own words) and, where the product has two option groups, one for each pair of options too; reviews is the count and ext.image_url the option's picture. Shopee's counts need not add up to the product's review total. Shopee Taiwan, Indonesia and Thailand only. | `shopee.list.review_counts_by_variant` | `url` | $0.075 per call · about 200 results per page |
 
 ## How to call it
 
@@ -63,4 +64,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Shopee endpoint with its full contract: https://okdata.online/apis/shopee/?src=skill-okdata-shopee
 
-Generated from okdata catalog 15a28a2e95e13c7a, price book fa7a096b0edf994d.
+Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
