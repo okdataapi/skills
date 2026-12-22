@@ -1,12 +1,12 @@
 ---
 name: okdata
-description: "Public data from 99 platforms (Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Google, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Telegram, Pinterest, Flickr, Amazon, AliExpress, Taobao & Tmall, 1688, Xianyu (Goofish), JD.com, Douyin Shop, Toutiao, Xigua Video, Baidu, Bluesky, App Store, Twitch, Douban Movie, IMDb, Youku, Lemon8, Xiaoyuzhou (小宇宙), Apple Podcasts, Pipixia (皮皮虾), NetEase Cloud Music, iQiyi, Hongguo (Hongguo Short Drama), Hupu (虎扑), V2EX, sspai (少数派), Eastmoney Guba (东方财富股吧), Bangumi (番组计划), Maoyan (猫眼), Dianping (大众点评), Meituan (美团), Pinduoduo (拼多多), Juejin (稀土掘金), Dewu (得物, POIZON), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Chinese news, Chinese companies, AI search, Shopee, eBay, Trustpilot, G2, Yelp, Tripadvisor, Google Play, Similarweb, Walmart, Etsy, Temu, GitHub, Dailymotion, SoundCloud, Spotify, Medium, Substack, Naver, Booking.com, Glassdoo…"
+description: "Public data from 106 platforms (Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Meta Ad Library, Google, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, WeChat Search, Facebook, LinkedIn, Threads, Telegram, Pinterest, Flickr, Amazon, AliExpress, Taobao & Tmall, 1688, Xianyu (Goofish), JD.com, Douyin Shop, Toutiao, Xigua Video, Baidu, Bluesky, App Store, Twitch, Douban Movie, IMDb, Youku, Lemon8, Xiaoyuzhou (小宇宙), Apple Podcasts, Pipixia (皮皮虾), NetEase Cloud Music, iQiyi, Hongguo (Hongguo Short Drama), Hupu (虎扑), V2EX, sspai (少数派), Eastmoney Guba (东方财富股吧), Bangumi (番组计划), Maoyan (猫眼), Dianping (大众点评), Meituan (美团), Pinduoduo (拼多多), Juejin (稀土掘金), Dewu (得物, POIZON), Zhuanzhuan (转转), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Chinese news, Chinese companies, AI search, Shopee, eBay, Trustpilot, G2, Yelp, Tripadvisor, Google Play, Similarweb, Walmart, Etsy, Temu, GitHub, Dailymotion, SoundCloud, Spotify, Medium, Substack, Naver, Boo…"
 license: MIT
 ---
 
 # okdata: public social data for this agent
 
-> 952 endpoints on 99 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used.
+> 1005 endpoints on 106 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used.
 
 ## Before the first call
 
@@ -109,10 +109,10 @@ Each answers one question with a few calls and one table. Install the one that f
 
 ## Platform skills
 
-- `okdata-douyin`: Douyin, 79 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-douyin/SKILL.md
-- `okdata-xiaohongshu`: Xiaohongshu (RedNote), 41 endpoints, $0.016–$0.19 a call. https://okdata.online/.well-known/agent-skills/okdata-xiaohongshu/SKILL.md
+- `okdata-douyin`: Douyin, 93 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-douyin/SKILL.md
+- `okdata-xiaohongshu`: Xiaohongshu (RedNote), 43 endpoints, $0.016–$0.19 a call. https://okdata.online/.well-known/agent-skills/okdata-xiaohongshu/SKILL.md
 - `okdata-wechat-mp`: WeChat Official Accounts, 18 endpoints, $0.012–$0.38 a call. https://okdata.online/.well-known/agent-skills/okdata-wechat-mp/SKILL.md
-- `okdata-bilibili`: Bilibili, 39 endpoints, $0.0025–$0.075 a call. https://okdata.online/.well-known/agent-skills/okdata-bilibili/SKILL.md
+- `okdata-bilibili`: Bilibili, 43 endpoints, $0.0025–$0.075 a call. https://okdata.online/.well-known/agent-skills/okdata-bilibili/SKILL.md
 - `okdata-weibo`: Weibo, 19 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-weibo/SKILL.md
 - `okdata-tiktok`: TikTok, 55 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-tiktok/SKILL.md
 - `okdata-x`: X (Twitter), 20 endpoints, $0.00033–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-x/SKILL.md
@@ -122,7 +122,7 @@ Each answers one question with a few calls and one table. Install the one that f
 - `okdata-instagram`: Instagram, 28 endpoints, $0.0025–$0.022 a call. https://okdata.online/.well-known/agent-skills/okdata-instagram/SKILL.md
 - `okdata-reddit`: Reddit, 19 endpoints, $0.0025–$0.005 a call. https://okdata.online/.well-known/agent-skills/okdata-reddit/SKILL.md
 - `okdata-kuaishou`: Kuaishou, 18 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-kuaishou/SKILL.md
-- `okdata-zhihu`: Zhihu, 26 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-zhihu/SKILL.md
+- `okdata-zhihu`: Zhihu, 27 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-zhihu/SKILL.md
 - `okdata-wechat-channels`: WeChat Channels, 21 endpoints, $0.022–$0.19 a call. https://okdata.online/.well-known/agent-skills/okdata-wechat-channels/SKILL.md
 - `okdata-wechat`: WeChat Search, 5 endpoints, $0.022–$0.19 a call. https://okdata.online/.well-known/agent-skills/okdata-wechat/SKILL.md
 - `okdata-facebook`: Facebook, 13 endpoints, $0.0025–$0.075 a call. https://okdata.online/.well-known/agent-skills/okdata-facebook/SKILL.md
@@ -148,8 +148,8 @@ Each answers one question with a few calls and one table. Install the one that f
 - `okdata-imdb`: IMDb, 17 endpoints, $0.022 a call. https://okdata.online/.well-known/agent-skills/okdata-imdb/SKILL.md
 - `okdata-youku`: Youku, 3 endpoints, $0.035 a call. https://okdata.online/.well-known/agent-skills/okdata-youku/SKILL.md
 - `okdata-lemon8`: Lemon8, 5 endpoints, $0.0025–$0.005 a call. https://okdata.online/.well-known/agent-skills/okdata-lemon8/SKILL.md
-- `okdata-xiaoyuzhou`: Xiaoyuzhou (小宇宙), 1 endpoints, $0.016 a call. https://okdata.online/.well-known/agent-skills/okdata-xiaoyuzhou/SKILL.md
-- `okdata-apple-podcasts`: Apple Podcasts, 1 endpoints, $0.016 a call. https://okdata.online/.well-known/agent-skills/okdata-apple-podcasts/SKILL.md
+- `okdata-xiaoyuzhou`: Xiaoyuzhou (小宇宙), 1 endpoints, $0.016 per started 10 minutes of audio. https://okdata.online/.well-known/agent-skills/okdata-xiaoyuzhou/SKILL.md
+- `okdata-apple-podcasts`: Apple Podcasts, 1 endpoints, $0.016 per started 10 minutes of audio. https://okdata.online/.well-known/agent-skills/okdata-apple-podcasts/SKILL.md
 - `okdata-pipixia`: Pipixia (皮皮虾), 4 endpoints, $0.0025 a call. https://okdata.online/.well-known/agent-skills/okdata-pipixia/SKILL.md
 - `okdata-netease-music`: NetEase Cloud Music, 1 endpoints, $0.0025 a call. https://okdata.online/.well-known/agent-skills/okdata-netease-music/SKILL.md
 - `okdata-iqiyi`: iQiyi, 3 endpoints, $0.0035 a call. https://okdata.online/.well-known/agent-skills/okdata-iqiyi/SKILL.md
@@ -165,6 +165,7 @@ Each answers one question with a few calls and one table. Install the one that f
 - `okdata-pinduoduo`: Pinduoduo (拼多多), 16 endpoints, $0.007–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-pinduoduo/SKILL.md
 - `okdata-juejin`: Juejin (稀土掘金), 3 endpoints, $0.035 a call. https://okdata.online/.well-known/agent-skills/okdata-juejin/SKILL.md
 - `okdata-dewu`: Dewu (得物, POIZON), 1 endpoints, $0.012 a call. https://okdata.online/.well-known/agent-skills/okdata-dewu/SKILL.md
+- `okdata-zhuanzhuan`: Zhuanzhuan (转转), 9 endpoints, $0.007–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-zhuanzhuan/SKILL.md
 - `okdata-dongchedi`: Dongchedi (懂车帝), 4 endpoints, $0.028 a call. https://okdata.online/.well-known/agent-skills/okdata-dongchedi/SKILL.md
 - `okdata-autohome`: Autohome (汽车之家), 4 endpoints, $0.028 a call. https://okdata.online/.well-known/agent-skills/okdata-autohome/SKILL.md
 - `okdata-yiche`: Yiche (易车), 5 endpoints, $0.028–$0.15 a call. https://okdata.online/.well-known/agent-skills/okdata-yiche/SKILL.md
@@ -207,6 +208,12 @@ Each answers one question with a few calls and one table. Install the one that f
 - `okdata-lobsters`: Lobsters, 8 endpoints, $0.0025–$0.06 a call. https://okdata.online/.well-known/agent-skills/okdata-lobsters/SKILL.md
 - `okdata-vk`: VK (VKontakte), 3 endpoints, $0.0025–$0.035 a call. https://okdata.online/.well-known/agent-skills/okdata-vk/SKILL.md
 - `okdata-upwork`: Upwork, 2 endpoints, $0.0025–$0.0035 a call. https://okdata.online/.well-known/agent-skills/okdata-upwork/SKILL.md
+- `okdata-truthsocial`: Truth Social, 5 endpoints, $0.0035 a call. https://okdata.online/.well-known/agent-skills/okdata-truthsocial/SKILL.md
+- `okdata-snapchat`: Snapchat, 4 endpoints, $0.0035–$0.005 a call. https://okdata.online/.well-known/agent-skills/okdata-snapchat/SKILL.md
+- `okdata-kick`: Kick, 4 endpoints, $0.005 a call. https://okdata.online/.well-known/agent-skills/okdata-kick/SKILL.md
+- `okdata-yahoo-finance`: Yahoo Finance, 7 endpoints, $0.0035 a call. https://okdata.online/.well-known/agent-skills/okdata-yahoo-finance/SKILL.md
+- `okdata-stockanalysis`: Stock Analysis, 1 endpoints, $0.016 a call. https://okdata.online/.well-known/agent-skills/okdata-stockanalysis/SKILL.md
+- `okdata-nasdaq`: Nasdaq, 2 endpoints, $0.016 a call. https://okdata.online/.well-known/agent-skills/okdata-nasdaq/SKILL.md
 - `okdata-all`: All platforms, 2 endpoints, $0.028–$0.035 a call. https://okdata.online/.well-known/agent-skills/okdata-all/SKILL.md
 
 ## Look things up
@@ -216,4 +223,4 @@ Each answers one question with a few calls and one table. Install the one that f
 - The catalog and what is up, no key: https://api.okdata.online/v1/catalog and https://api.okdata.online/v1/catalog/status
 - Every skill: https://okdata.online/.well-known/agent-skills/index.json
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

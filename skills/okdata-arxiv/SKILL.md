@@ -63,4 +63,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every arXiv endpoint with its full contract: https://okdata.online/apis/arxiv/?src=skill-okdata-arxiv
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

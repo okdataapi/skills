@@ -46,8 +46,8 @@ Runs on 19 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, X 
 | LinkedIn | transcript | `linkedin.get.post_transcript` | $0.005 per call | `id` or `url` |
 | Toutiao | transcript | `toutiao.videos.transcript.get` | $0.06 per call | `id` or `url` |
 | Xigua Video | transcript | `xigua.videos.transcript.get` | $0.06 per call | `id` or `url` |
-| Xiaoyuzhou (小宇宙) | transcript | `xiaoyuzhou.episodes.transcript.get` | $0.016 per call | `id` or `url` |
-| Apple Podcasts | transcript | `apple_podcasts.episodes.transcript.get` | $0.016 per call | `url` |
+| Xiaoyuzhou (小宇宙) | transcript | `xiaoyuzhou.episodes.transcript.get` | $0.016 per started 10 minutes of audio · at most $0.288 per call | `id` or `url` |
+| Apple Podcasts | transcript | `apple_podcasts.episodes.transcript.get` | $0.016 per started 10 minutes of audio · at most $0.288 per call | `url` |
 | Spotify | transcript | `spotify.get.track_lyrics` | $0.0025 per call | `url` |
 
 ## How to call it
@@ -95,4 +95,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/transcripts/?src=skill-okdata-video-transcripts · 中文：https://okdata.online/zh/skills/transcripts/?src=skill-okdata-video-transcripts
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

@@ -1,6 +1,6 @@
 ---
 name: okdata-zhihu
-description: "Public Zhihu data through okdata: posts, questions, answers, articles, columns, pins, trending board, accounts, topics, keywords, collections, ai answers. 26 endpoints, $0.0025–$0.06 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、文章、columns、pins、热榜、账号、topics、keywords、collections、ai answers。26 个接口，每次 $0.0025–$0.06。"
+description: "Public Zhihu data through okdata: posts, questions, answers, comment replies, articles, columns, pins, trending board, accounts, topics, keywords, collections, ai answers. 27 endpoints, $0.0025–$0.06 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、评论回复、文章、columns、pins、热榜、账号、topics、keywords、collections、ai answers。27 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Questions and answers, articles, columns, people and the hot list. (知乎：问题和回答、文章、专栏、用户和热榜。)
 
-26 endpoints, $0.0025–$0.06 a call. Nothing here needs a Zhihu account, cookie or QR login.
+27 endpoints, $0.0025–$0.06 a call. Nothing here needs a Zhihu account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -20,6 +20,7 @@ license: MIT
 | Zhihu related questions (知乎相关问题): The questions Zhihu shows beside a question, up to 5: each one's ID, title, link, when it was asked and its comment count, with its answer and follower counts and last update under ext. | `zhihu.questions.related.list` | `id` or `url` | $0.0025 per call · about 5 posts per page |
 | Zhihu answer detail (知乎回答详情): One answer by ID or link: the question it answers (as title), the full text, its author and when it was posted. | `zhihu.get.answer` | `id` or `url` | $0.0025 per call |
 | Zhihu answer comments (知乎回答评论): The top-level comments on an answer, by the answer's ID, a page at a time in Zhihu's default order: text, commenter, likes, reply count, time posted and IP location. | `zhihu.list.answer_comments` | `id` | $0.0025 per call · about 10 comments per page |
+| Zhihu comment replies (知乎评论回复): The replies under a top-level comment on a Zhihu answer, article or question, by the comment's ID and where it is (post_id), 20 a page: text, time, replier, likes and IP location; post_id is the answer, article or question, parent_id the comment. | `zhihu.list.comment_replies` | `id`, `post_id` | $0.0025 per call · about 20 comments per page |
 | Zhihu article detail (知乎文章详情): One column article by ID or link: title, full text, author, upvotes, comment count and the topics it is filed under (as hashtags). | `zhihu.get.article` | `id` or `url` | $0.0025 per call |
 | Zhihu column articles (知乎专栏文章列表): The articles in a column, by the column's ID, 20 a page: title, text, author, time published, upvotes and comment count. | `zhihu.list.column_articles` | `id` | $0.0025 per call · about 20 articles per page |
 | Zhihu pin detail (知乎想法详情): One pin (a short post, 想法) by ID or link: text, pictures, author, likes, comments, saves, reposts and time posted. | `zhihu.get.pin` | `id` or `url` | $0.0025 per call |
@@ -97,4 +98,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Zhihu endpoint with its full contract: https://okdata.online/apis/zhihu/?src=skill-okdata-zhihu
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

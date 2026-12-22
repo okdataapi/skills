@@ -1,6 +1,6 @@
 ---
 name: okdata-xiaohongshu
-description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos, home, ai answers. 41 endpoints, $0.016–$0.19 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频、home、ai answers。41 个接口，每次 $0.016–$0.19。"
+description: "Public Xiaohongshu (RedNote) data through okdata: notes, accounts, trending board, Pugongying creators, shop products and reviews, images, comment replies, topics, keywords, videos, home, ai answers, inspirations. 43 endpoints, $0.016–$0.19 a call. Use when a task needs Xiaohongshu (RedNote) data. 通过 okdata 取小红书公开数据：笔记、账号、热榜、蒲公英达人、店铺商品和评价、images、评论回复、topics、keywords、视频、home、ai answers、inspirations。43 个接口，每次 $0.016–$0.19。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Lifestyle notes, creators and what people search for. (小红书：笔记、博主和大家在搜什么。)
 
-41 endpoints, $0.016–$0.19 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
+43 endpoints, $0.016–$0.19 a call. Nothing here needs a Xiaohongshu (RedNote) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -54,6 +54,8 @@ license: MIT
 | Xiaohongshu PGY live sellers (小红书蒲公英直播带货博主): Live-commerce creators on PGY (蒲公英), Xiaohongshu's official creator marketplace, optionally by name: followers, city, content and selling categories, average viewers per live, peak viewers, average order value and sales per live (as PGY bands them), live days in the last 30, the commission they accept and their next scheduled live. | `xiaohongshu.search.pgy_live_creators` | nothing | $0.045 per call · about 20 creators per page |
 | Xiaohongshu AI answer (小红书问点点 AI 回答): Xiaohongshu's AI answer (问点点) to a question or keyword: the written answer (ai_overview), drawn from notes and the web, and the notes it draws on (organic, with links, authors and likes). It takes a while to write on Xiaohongshu's side. | `xiaohongshu.get.ai_answer` | `query` | $0.19 per call |
 | Xiaohongshu hot accounts board (小红书热门账号榜): Xiaohongshu's hot accounts by category, on the daily (the default), weekly or monthly board, up to 50 in rank order: profile link, name, avatar and followers, and in ext what they gained over the period (followers, likes, saves, comments, shares) and how many notes they posted. The daily board comes out at 20:00 China time with the day before, the weekly on Mondays, the monthly on the 1st; the latest one by default. | `xiaohongshu.trending.users` | nothing | $0.022 per call · about 50 accounts per page |
+| Xiaohongshu creator inspirations (小红书创作灵感): The inspiration feed of Xiaohongshu's creator center (创作灵感): topics and video and image-text templates suggested to creators, 30 a page: ID, name and how many notes use it (metrics.posts); ext has the kind (topic, video_template or image_template) and the picture. | `xiaohongshu.list.inspirations` | nothing | $0.022 per call · about 30 results per page |
+| Xiaohongshu shop: related products (小红书商城相关商品): The products Xiaohongshu's shop recommends next to one product, by its ID (as in xiaohongshu.get.shop_product), 20 a page: product ID, link, title, price in yuan, picture and the shop's ID; ext has the shop's total sales as the card shows them (全店已售…). | `xiaohongshu.related.shop_products` | `id` | $0.022 per call · about 20 products per page |
 | Xiaohongshu shop product review summary (小红书商城商品评价概览): A Xiaohongshu shop product's reviews summed up: how many there are, the score the shop shows, reviews by star, how many are positive, negative or carry photos, how many come from returning buyers (ext), and the tags reviews are summed up with. Those counts by kind are the ones the shop shows; a kind it does not show this time is null. A product without reviews, or an ID that matches none, comes back with 0 reviews. | `xiaohongshu.get.shop_product_review_summary` | `id` | $0.022 per call |
 
 ## How to call it
@@ -118,4 +120,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Xiaohongshu (RedNote) endpoint with its full contract: https://okdata.online/apis/xiaohongshu/?src=skill-okdata-xiaohongshu
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

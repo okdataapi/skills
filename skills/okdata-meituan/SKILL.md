@@ -67,4 +67,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Meituan (美团) endpoint with its full contract: https://okdata.online/apis/meituan/?src=skill-okdata-meituan
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

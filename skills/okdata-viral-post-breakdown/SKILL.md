@@ -1,6 +1,6 @@
 ---
 name: okdata-viral-post-breakdown
-description: "Why did this post take off? Gets one post's title, text and engagement and, where the platform has transcripts, what the video says, as one row your AI can take apart. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Facebook, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Youku, Pipixia (皮皮虾), iQiyi, Dianping (大众点评), Juejin (稀土掘金), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Wikipedia. 这条为什么能火？取一条内容的标题、正文和互动数据；平台有字幕的，再取视频里说了什么，合成一行交给你的 AI 拆解。"
+description: "Why did this post take off? Gets one post's title, text and engagement and, where the platform has transcripts, what the video says, as one row your AI can take apart. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Facebook, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Youku, Pipixia (皮皮虾), iQiyi, Dianping (大众点评), Juejin (稀土掘金), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Wikipedia, Truth Social, Snapchat, Kick. 这条为什么能火？取一条内容的标题、正文和互动数据；平台有字幕的，再取视频里说了什么，合成一行交给你的 AI 拆解。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets one post's title, text and engagement and, where the platform has transcripts, what the video says, as one row your AI can take apart.
 
-Runs on 32 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Facebook, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Youku, Pipixia (皮皮虾), iQiyi, Dianping (大众点评), Juejin (稀土掘金), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Wikipedia. Example: 2 calls on YouTube, at most $0.0075.
+Runs on 35 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), YouTube, Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Facebook, LinkedIn, Threads, Toutiao, Xigua Video, Bluesky, Youku, Pipixia (皮皮虾), iQiyi, Dianping (大众点评), Juejin (稀土掘金), Dongchedi (懂车帝), Autohome (汽车之家), Yiche (易车), Baijiahao (百家号), Dailymotion, Substack, Naver, Wikipedia, Truth Social, Snapchat, Kick. Example: 2 calls on YouTube, at most $0.0075.
 
 ## Inputs
 
@@ -99,6 +99,9 @@ Runs on 32 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Naver | post | `naver.posts.get` | $0.0035 per call | `url` |
 | Naver | comments | `naver.posts.comments.list` | $0.06 per call · about 20 comments per page | `url` |
 | Wikipedia | post | `wikipedia.get.article` | $0.0025 per call | `url` |
+| Truth Social | post | `truthsocial.get.post` | $0.0035 per call | `url` |
+| Snapchat | post | `snapchat.get.video` | $0.0035 per call | `url` |
+| Kick | post | `kick.get.video` | $0.005 per call | `url` |
 
 ## How to call it
 
@@ -145,4 +148,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/viral/?src=skill-okdata-viral-post-breakdown · 中文：https://okdata.online/zh/skills/viral/?src=skill-okdata-viral-post-breakdown
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

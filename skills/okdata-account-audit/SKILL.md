@@ -1,6 +1,6 @@
 ---
 name: okdata-account-audit
-description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
+description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Truth Social, Snapchat. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls.
 
-Runs on 16 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky. Example: 2 calls on Douyin, at most $0.005.
+Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Truth Social, Snapchat. Example: 2 calls on Douyin, at most $0.005.
 
 ## Inputs
 
@@ -63,6 +63,10 @@ Runs on 16 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Xigua Video | accountPosts | `xigua.users.videos.list` | $0.0025 per call · about 30 videos per page | `id` or `url` |
 | Bluesky | account | `bluesky.users.get` | $0.0025 per call | `id` or `url` |
 | Bluesky | accountPosts | `bluesky.users.posts.list` | $0.0025 per call · about 30 posts per page | `id` or `url` |
+| Truth Social | account | `truthsocial.get.user` | $0.0035 per call | `username` |
+| Truth Social | accountPosts | `truthsocial.list.user_posts` | $0.0035 per call · about 20 posts per page | `username` |
+| Snapchat | account | `snapchat.get.user` | $0.0035 per call | `username` |
+| Snapchat | accountPosts | `snapchat.list.user_videos` | $0.005 per call · about 20 videos per page | `username` |
 
 ## How to call it
 
@@ -109,4 +113,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/account-audit/?src=skill-okdata-account-audit · 中文：https://okdata.online/zh/skills/account-audit/?src=skill-okdata-account-audit
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

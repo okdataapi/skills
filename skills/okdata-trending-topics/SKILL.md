@@ -1,6 +1,6 @@
 ---
 name: okdata-trending-topics
-description: "What is trending right now? Reads the trending board of every platform you pick, one call each, as one table with a platform column: rank, topic and heat. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, YouTube, Google, Reddit, Kuaishou, Zhihu, Threads, Pinterest, JD.com, Toutiao, Baidu, Twitch, Lemon8, Pinduoduo (拼多多), Shopee, Alibaba.com, All platforms. 此刻各平台在热什么？读你选的每个平台的热榜，每个平台一次调用，排成一张带平台列的表：排名、话题和热度。"
+description: "What is trending right now? Reads the trending board of every platform you pick, one call each, as one table with a platform column: rank, topic and heat. Use when the user asks this about Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, YouTube, Google, Reddit, Kuaishou, Zhihu, Threads, Pinterest, JD.com, Toutiao, Baidu, Twitch, Lemon8, Pinduoduo (拼多多), Zhuanzhuan (转转), Shopee, Alibaba.com, All platforms. 此刻各平台在热什么？读你选的每个平台的热榜，每个平台一次调用，排成一张带平台列的表：排名、话题和热度。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Reads the trending board of every platform you pick, one call each, as one table with a platform column: rank, topic and heat.
 
-Runs on 21 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, YouTube, Google, Reddit, Kuaishou, Zhihu, Threads, Pinterest, JD.com, Toutiao, Baidu, Twitch, Lemon8, Pinduoduo (拼多多), Shopee, Alibaba.com, All platforms. Example: 3 calls on Douyin, Weibo, Bilibili, at most $0.0075.
+Runs on 22 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, YouTube, Google, Reddit, Kuaishou, Zhihu, Threads, Pinterest, JD.com, Toutiao, Baidu, Twitch, Lemon8, Pinduoduo (拼多多), Zhuanzhuan (转转), Shopee, Alibaba.com, All platforms. Example: 3 calls on Douyin, Weibo, Bilibili, at most $0.0075.
 
 ## Inputs
 
@@ -48,6 +48,7 @@ Runs on 21 platforms: Douyin, Xiaohongshu (RedNote), Bilibili, Weibo, TikTok, Yo
 | Twitch | trends | `twitch.trending.categories` | $0.0035 per call · about 10 board entries per page | nothing |
 | Lemon8 | trends | `lemon8.trends.list` | $0.0025 per call · about 10 board entries per page | nothing |
 | Pinduoduo (拼多多) | trends | `pinduoduo.list.trends` | $0.007 per call · about 20 board entries per page | nothing |
+| Zhuanzhuan (转转) | trends | `zhuanzhuan.list.trends` | $0.007 per call · about 20 board entries per page | nothing |
 | Shopee | trends | `shopee.trends.list` | $0.0025 per call · about 35 board entries per page | nothing |
 | Alibaba.com | trends | `alibaba_intl.list.trends` | $0.007 per call · about 18 board entries per page | nothing |
 | All platforms | trends | `all.trends.list` | $0.035 per call · about 400 board entries per page | nothing |
@@ -95,4 +96,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/trends/?src=skill-okdata-trending-topics · 中文：https://okdata.online/zh/skills/trends/?src=skill-okdata-trending-topics
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

@@ -66,6 +66,7 @@ Runs on 20 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Kuaishou | commentReplies | `kuaishou.list.comment_replies` | $0.0025 per call · about 20 comments per page | `id`, `post_id` |
 | Zhihu | post | `zhihu.get.article` | $0.0025 per call | `id` or `url` |
 | Zhihu | comments | `zhihu.list.article_comments` | $0.0025 per call · about 20 comments per page | `id` |
+| Zhihu | commentReplies | `zhihu.list.comment_replies` | $0.0025 per call · about 20 comments per page | `id`, `post_id` |
 | WeChat Channels | post | `wechat_channels.get.video` | $0.022 per call | `id` or `url` |
 | WeChat Channels | comments | `wechat_channels.list.video_comments` | $0.022 per call · about 25 comments per page | `id` |
 | WeChat Channels | commentReplies | `wechat_channels.list.comment_replies` | $0.022 per call · about 20 comments per page | `id`, `post_id` |
@@ -132,4 +133,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/comments-export/?src=skill-okdata-comments-export · 中文：https://okdata.online/zh/skills/comments-export/?src=skill-okdata-comments-export
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

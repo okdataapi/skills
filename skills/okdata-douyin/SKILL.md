@@ -1,6 +1,6 @@
 ---
 name: okdata-douyin
-description: "Public Douyin data through okdata: videos, accounts, trending board, Xingtu creators, comment replies, hashtags, keywords, index, live, image posts, music, hotspots, mixes, series, props, brands, categories. 79 endpoints, $0.0025–$0.06 a call. Use when a task needs Douyin data. 通过 okdata 取抖音公开数据：视频、账号、热榜、星图达人、评论回复、话题、keywords、index、live、image posts、music、hotspots、mixes、series、props、brands、categories。79 个接口，每次 $0.0025–$0.06。"
+description: "Public Douyin data through okdata: videos, accounts, trending board, Xingtu creators, comment replies, hashtags, keywords, index, live, image posts, music, hotspots, mixes, series, props, brands, categories, creator, hot calendar, experiences, douplus. 93 endpoints, $0.0025–$0.06 a call. Use when a task needs Douyin data. 通过 okdata 取抖音公开数据：视频、账号、热榜、星图达人、评论回复、话题、keywords、index、live、image posts、music、hotspots、mixes、series、props、brands、categories、creator、hot calendar、experiences、douplus。93 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > China’s TikTok: videos, accounts, comments, live rooms and the hot search board. (抖音：视频、账号、评论、直播和热搜榜。)
 
-79 endpoints, $0.0025–$0.06 a call. Nothing here needs a Douyin account, cookie or QR login.
+93 endpoints, $0.0025–$0.06 a call. Nothing here needs a Douyin account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -93,6 +93,20 @@ license: MIT
 | Douyin short-drama board (抖音短剧榜): Douyin's short-drama (短剧) board, overall or by genre, 16 dramas a page: each drama's ID, name, description, cover, episodes so far and in total, plays, saves, status, the account that publishes it and when it was created. douyin.series.videos.list gives a drama's episodes. | `douyin.trending.series` | nothing | $0.0025 per call · about 16 results per page |
 | Douyin hot boards over the last hours (抖音热榜历史): Everything that was on one of Douyin's hot boards (the main board, entertainment, society or challenges) over the last 1 to 168 hours, by peak heat: each topic with its peak heat and, in ext, its best rank, when it was first and last seen on the board, how many snapshots of the board it was in, and whether it is on the board now. douyin.hotspots.list gives a board as it is now. | `douyin.history.hotspots` | nothing | $0.0025 per call · about 300 board entries per page |
 | Douyin category video boards (抖音分类作品榜): Three Douyin video boards by category, 50 videos each: the daily likes surge (surge, the default), the 7-day likes surge (surge_week) and the daily hot videos (hot): description, author, publish time, likes, comments, shares, saves and the cover; on the surge boards ext has what the video gained (likes, comments, shares, saves), on hot the author's followers. The surge boards for the day before come out at 20:00 China time, the hot one at 10:00. | `douyin.trending.category_videos` | nothing | $0.022 per call · about 50 videos per page |
+| Douyin creator campaigns (抖音创作者活动): The campaigns Douyin's creator center runs for creators (topic calls for videos, with rewards) shown between since and until: campaign ID, name, cover, start and end, and the heat under ext. A campaign's rules, rewards, topics and example videos are douyin.get.creator_campaign. | `douyin.list.creator_campaigns` | nothing | $0.0025 per call · about 15 results per page |
+| Douyin creator campaign (抖音创作者活动详情): One Douyin creator campaign by ID: name, how to take part (description) and cover; ext has the days it runs and the days to post for it, the rewards as text, its topics with their links and example videos. | `douyin.get.creator_campaign` | `id` | $0.0025 per call |
+| Douyin creator courses (抖音创作者课程): The course videos of Douyin's creator learning center (创作者学习中心): the hot courses (热门, the default) or one section, recommended, most popular or newest first, 24 a page: each course's title and its video with author, plays, likes, comments, shares and saves; ext has how many saved the course and its rank. | `douyin.list.creator_courses` | nothing | $0.0025 per call · about 24 posts per page |
+| Douyin hot-spot calendar (抖音热点日历): Douyin's hot-spot calendar (热点日历): the holidays, events and moments creators can plan posts for, between since and until: name, start and end, cover and the Douyin topic's link; ext has the category, the cities (全国 for all of China), the level, the topic ID and when to post. One event's description, post count and example videos are douyin.get.hot_calendar_event. | `douyin.list.hot_calendar` | nothing | $0.0025 per call · about 20 results per page |
+| Douyin hot-spot calendar event (抖音热点日历详情): One event of Douyin's hot-spot calendar by ID: name, description, start and end, cover and the topic's link; ext has the category, cities, level, when to post, how many videos were posted for it, its topics and example videos. | `douyin.get.hot_calendar_event` | `id` | $0.0025 per call |
+| Douyin trend report search (巨量算数报告搜索): The trend reports Douyin publishes on 巨量算数, newest first, by words in the title, kind and year, 16 a page: title, introduction, link, publish day, views and cover; ext has the PDF's link and file name, downloads, keywords, industries and the products it covers. | `douyin.search.index_reports` | nothing | $0.0025 per call · about 16 posts per page |
+| Douyin trend report (巨量算数报告详情): One trend report by ID: title, introduction, link, publish day, views and cover; ext has the PDF's link, every page as a picture in order (page_images), downloads, keywords, industries and products. | `douyin.get.index_report` | `id` | $0.0025 per call |
+| Related Douyin trend reports (巨量算数相关报告): The reports 巨量算数 recommends next to one report, by report ID, about 4: title, introduction, link, publish day and cover. | `douyin.related.index_reports` | `id` | $0.0025 per call · about 4 posts per page |
+| Douyin comment search (抖音评论搜索): Comments under Douyin videos that match a keyword (the search page's 讨论 tab), about 10 a page: text, time, the commenter's ID, name and picture, likes, replies, IP location and the video it is under (post_id; ext has the video's link, caption and author). | `douyin.search.comments` | `query` | $0.022 per call · about 10 comments per page |
+| Douyin experience search (抖音经验搜索): Douyin posts from the search page's 经验 tab (how-tos and first-hand experience) by keyword, about 10 a page: videos and photo posts with caption, author, publish time, plays, likes, comments, shares, saves and cover. | `douyin.search.experiences` | `query` | $0.022 per call · about 10 posts per page |
+| Douyin DOU+ video boards (抖音 DOU+ 视频榜): The video boards of DOU+ (Douyin's post promotion tool) by category, about 40 videos: by heat (the default), hits from small accounts (small_accounts), completion rate, like rate or follower gain: caption, the author's name and followers, publish time, and the views and likes gained over the board's period; ext has the rank, heat index, followers gained, completion rate, like rate and follower rate. | `douyin.trending.douplus_videos` | nothing | $0.0025 per call · about 40 videos per page |
+| Douyin DOU+ creator search (抖音 DOU+ 达人搜索): Creators in one category of DOU+'s creator market, 20 a page: account ID (sec_uid), profile link, Douyin ID, name, avatar and followers. | `douyin.search.douplus_creators` | `category` | $0.0025 per call · about 20 accounts per page |
+| Douyin hot word videos (抖音热门内容词视频): The videos behind one of Douyin's hot content words (douyin.hotspots.list with board=words), about 30: caption, the author's name and avatar, publish time, likes, comments, shares, length and cover. The word must be on that board for the last day. | `douyin.list.hot_word_videos` | `keyword` | $0.005 per call · about 30 videos per page |
+| Douyin account metrics (抖音账号数据概览): A Douyin account's figures by ID (sec_uid) or profile link: Douyin ID, name, avatar, followers, following, posts and likes received; ext has how its recent posts did: how many were counted, the media mix, the average, median and top likes, comments, shares and saves, posts a week, the newest and oldest post's time and its top posts. | `douyin.metrics.user` | `id` or `url` | $0.0035 per call |
 
 ## How to call it
 
@@ -155,4 +169,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Douyin endpoint with its full contract: https://okdata.online/apis/douyin/?src=skill-okdata-douyin
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

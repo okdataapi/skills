@@ -1,6 +1,6 @@
 ---
 name: okdata-bilibili
-description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live, collections, bangumi, games. 39 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live、collections、bangumi、games。39 个接口，每次 $0.0025–$0.075。"
+description: "Public Bilibili data through okdata: videos, dynamics, trending board, accounts, comment replies, huahuo, live, collections, bangumi, games, home. 43 endpoints, $0.0025–$0.075 a call. Use when a task needs Bilibili data. 通过 okdata 取B站公开数据：视频、dynamics、热榜、账号、评论回复、huahuo、live、collections、bangumi、games、home。43 个接口，每次 $0.0025–$0.075。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Videos, comments, live rooms and the popular board. (B站：视频、评论、直播和热门榜。)
 
-39 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
+43 endpoints, $0.0025–$0.075 a call. Nothing here needs a Bilibili account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -53,6 +53,10 @@ license: MIT
 | Bilibili game boards (B 站游戏榜单): The game boards of Bilibili's game center: hot, best rated, most pre-registered, new games, the B-index board or PC games, in board order, each game with its ID, name, platforms, developer and publisher, rating as stars out of 5 (the 10-point score under ext), tags and update date. | `bilibili.trending.games` | nothing | $0.0025 per call · about 20 products per page |
 | Bilibili Huahuo product board (B 站花火 X火商品榜): Huahuo's top-selling products board (X火) for one industry: the products that sell best through Bilibili creators' videos, the whole board in board order, each with the store link, title, price, commission rate and, as Huahuo bands them, orders and sales over the last day, 7 and 30 days, with the daily orders of the last 30 days under ext. | `bilibili.trending.huahuo_products` | nothing | $0.016 per call · about 90 products per page |
 | Bilibili Huahuo video board (B 站花火视频榜): Huahuo's board of the best-performing commercial videos, for all industries or one: each video with its BV ID, title, cover, length, publish time, views, likes, comments, danmaku and engagement, the creator (UID, name, followers) and the creator's rate card (in yuan) under ext. | `bilibili.trending.huahuo_videos` | nothing | $0.016 per call · about 15 videos per page |
+| Bilibili game test schedule (B 站游戏开测表): Games about to open a test or launch on Bilibili's game center (开测表), soonest first, 20 a page: game ID, name, icon, rating as stars out of 5 (the 10-point score under ext), genre and tags; ext has the kind of test (公测, 删档计费 and the like), when it starts, the developer and a short description. | `bilibili.list.game_tests` | nothing | $0.0025 per call · about 20 products per page |
+| Bilibili related games (B 站相关游戏): The games Bilibili's game center recommends next to one game, by game ID, about 10: game ID, name, icon, rating as stars out of 5 (the 10-point score under ext) and tags, with the developer and the rank under ext. | `bilibili.related.games` | `id` | $0.0025 per call · about 10 products per page |
+| Bilibili game guide search (B 站游戏攻略搜索): Guides and news articles on Bilibili's game center by keyword (a game's name works), 20 a page: title, summary, link (bilibili.com/read/cv…), author, reads, likes, publish time and cover; ext has the game, its ID and the article's category (攻略, 游戏资讯 and so on). | `bilibili.search.game_guides` | `query` | $0.0025 per call · about 20 posts per page |
+| Bilibili home feed (B 站首页推荐): The videos Bilibili's app recommends on its home page to a visitor who is not signed in, about 8 a call, more with the cursor: BV ID, link, title, cover, the uploader's name and ID, and views as the card rounds them (5.3万); ext has danmaku, the length in seconds and the card's tag. No publish time. | `bilibili.list.home_videos` | nothing | $0.0025 per call · about 8 videos per page |
 
 ## How to call it
 
@@ -114,4 +118,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Bilibili endpoint with its full contract: https://okdata.online/apis/bilibili/?src=skill-okdata-bilibili
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.

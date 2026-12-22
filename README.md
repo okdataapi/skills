@@ -14,7 +14,7 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 <!-- skills-en:start -->
 | Skill | The job | |
 |---|---|---|
-| [`okdata`](skills/okdata/SKILL.md) | 952 endpoints on 99 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
+| [`okdata`](skills/okdata/SKILL.md) | 1005 endpoints on 106 platforms behind one key, paid per call from $0.00033. No platform account, cookie or QR login is used. | [page](https://okdata.online/skills/?src=skill-okdata) |
 | [`okdata-comment-analysis`](skills/okdata-comment-analysis/SKILL.md) | What are people praising and complaining about under this post? | [page](https://okdata.online/skills/comments/?src=skill-okdata-comment-analysis) |
 | [`okdata-competitor-monitoring`](skills/okdata-competitor-monitoring/SKILL.md) | What did competitors post lately, and which post took off? | [page](https://okdata.online/skills/competitors/?src=skill-okdata-competitor-monitoring) |
 | [`okdata-brand-mentions`](skills/okdata-brand-mentions/SKILL.md) | What are people saying about this brand or keyword on each platform? | [page](https://okdata.online/skills/mentions/?src=skill-okdata-brand-mentions) |
@@ -93,6 +93,7 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 | [`okdata-pinduoduo`](skills/okdata-pinduoduo/SKILL.md) | **Pinduoduo (拼多多)**: China's discount marketplace: the Ten Billion Subsidy list and a subsidy check, flash sales, channel products, live rooms and categories. | [page](https://okdata.online/apis/pinduoduo/?src=skill-okdata-pinduoduo) |
 | [`okdata-juejin`](skills/okdata-juejin/SKILL.md) | **Juejin (稀土掘金)**: China's developer community: the recommended articles with views, likes and bookmarks, and an article's full text. | [page](https://okdata.online/apis/juejin/?src=skill-okdata-juejin) |
 | [`okdata-dewu`](skills/okdata-dewu/SKILL.md) | **Dewu (得物, POIZON)**: China's marketplace for authenticated sneakers, streetwear and luxury: a product's lowest price, price range across sizes, retail price, style number and sizes. | [page](https://okdata.online/apis/dewu/?src=skill-okdata-dewu) |
+| [`okdata-zhuanzhuan`](skills/okdata-zhuanzhuan/SKILL.md) | **Zhuanzhuan (转转)**: China's second-hand marketplace for phones and electronics, with official inspection and trade-in: inspected listings and their reports, sellers' pages, a model's resale prices and buyer reviews, trade-in quotes and the gold trade-in price. | [page](https://okdata.online/apis/zhuanzhuan/?src=skill-okdata-zhuanzhuan) |
 | [`okdata-dongchedi`](skills/okdata-dongchedi/SKILL.md) | **Dongchedi (懂车帝)**: ByteDance's car platform: article and video search, posts with plays and likes, creator search and a creator's posts. | [page](https://okdata.online/apis/dongchedi/?src=skill-okdata-dongchedi) |
 | [`okdata-autohome`](skills/okdata-autohome/SKILL.md) | **Autohome (汽车之家)**: Chinese car news and video site: article search, articles and videos with views and comments, and an author's posts. | [page](https://okdata.online/apis/autohome/?src=skill-okdata-autohome) |
 | [`okdata-yiche`](skills/okdata-yiche/SKILL.md) | **Yiche (易车)**: Car news and video site: articles and videos, account search and an account's posts. | [page](https://okdata.online/apis/yiche/?src=skill-okdata-yiche) |
@@ -135,6 +136,12 @@ Reddit and Amazon, plus Douyin, Xiaohongshu (RedNote), WeChat, Bilibili, Weibo, 
 | [`okdata-lobsters`](skills/okdata-lobsters/SKILL.md) | **Lobsters**: The invitation-only tech link community: the stories with the newest comments, the stories linking to a site, and every tag, with votes, comment counts and tags. | [page](https://okdata.online/apis/lobsters/?src=skill-okdata-lobsters) |
 | [`okdata-vk`](skills/okdata-vk/SKILL.md) | **VK (VKontakte)**: Russia's largest social network: a public community's profile with subscribers, and the latest posts on its wall. | [page](https://okdata.online/apis/vk/?src=skill-okdata-vk) |
 | [`okdata-upwork`](skills/okdata-upwork/SKILL.md) | **Upwork**: The freelance work marketplace: a public job posting with its budget or hourly range, skills, proposals and the client's anonymous hiring record. | [page](https://okdata.online/apis/upwork/?src=skill-okdata-upwork) |
+| [`okdata-truthsocial`](skills/okdata-truthsocial/SKILL.md) | **Truth Social**: The social network founded by Donald Trump: a post by link, prominent accounts' profiles, posts and replies, and the posts trending now. | [page](https://okdata.online/apis/truthsocial/?src=skill-okdata-truthsocial) |
+| [`okdata-snapchat`](skills/okdata-snapchat/SKILL.md) | **Snapchat**: Public creator profiles with subscribers, the snaps in a creator's public story and highlights, and Spotlight videos with views and shares. | [page](https://okdata.online/apis/snapchat/?src=skill-okdata-snapchat) |
+| [`okdata-kick`](skills/okdata-kick/SKILL.md) | **Kick**: The live streaming platform: whether a channel is live now with viewers, title and category, a channel's follower count, and replays and clips by link. | [page](https://okdata.online/apis/kick/?src=skill-okdata-kick) |
+| [`okdata-yahoo-finance`](skills/okdata-yahoo-finance/SKILL.md) | **Yahoo Finance**: Market data by ticker: a quote, price history from minutes to decades, news, financial statements, analyst ratings and the option chain, and the gainers, losers, most active and fund boards. | [page](https://okdata.online/apis/yahoo_finance/?src=skill-okdata-yahoo-finance) |
+| [`okdata-stockanalysis`](skills/okdata-stockanalysis/SKILL.md) | **Stock Analysis**: Key statistics of US-listed companies: valuation, ratios, margins, dividends, short interest, analyst forecasts and more, section by section. | [page](https://okdata.online/apis/stockanalysis/?src=skill-okdata-stockanalysis) |
+| [`okdata-nasdaq`](skills/okdata-nasdaq/SKILL.md) | **Nasdaq**: Earnings per share by quarter with estimates and surprises, and institutional ownership with the largest holders, for US-listed companies. | [page](https://okdata.online/apis/nasdaq/?src=skill-okdata-nasdaq) |
 | [`okdata-all`](skills/okdata-all/SKILL.md) | **All platforms**: Hot lists from several platforms in one call: Weibo, Zhihu, Baidu, Toutiao, Douyin, Bilibili, Xiaohongshu and Kuaishou. | [page](https://okdata.online/apis/all/?src=skill-okdata-all) |
 <!-- skills-en:end -->
 
@@ -301,6 +308,7 @@ Instagram、Reddit、亚马逊等 100 个平台的公开数据（770 多个接�
 | [`okdata-pinduoduo`](skills/okdata-pinduoduo/SKILL.md) | **Pinduoduo (拼多多)**: 拼多多：国内低价电商平台：百亿补贴商品和补贴判定、限时秒杀、频道商品、直播间和选品分类。 | [介绍页](https://okdata.online/zh/apis/pinduoduo/?src=skill-okdata-pinduoduo) |
 | [`okdata-juejin`](skills/okdata-juejin/SKILL.md) | **Juejin (稀土掘金)**: 稀土掘金：国内开发者技术社区：推荐文章（带阅读、点赞和收藏数）和文章全文。 | [介绍页](https://okdata.online/zh/apis/juejin/?src=skill-okdata-juejin) |
 | [`okdata-dewu`](skills/okdata-dewu/SKILL.md) | **Dewu (得物, POIZON)**: 得物：国内潮流和球鞋鉴定交易平台：商品当前最低价、各尺码价格区间、发售价、货号和尺码。 | [介绍页](https://okdata.online/zh/apis/dewu/?src=skill-okdata-dewu) |
+| [`okdata-zhuanzhuan`](skills/okdata-zhuanzhuan/SKILL.md) | **Zhuanzhuan (转转)**: 转转：国内二手手机数码交易和回收平台：官方验机商品和验机报告、卖家主页、机型二手行情和买家评价、回收估价和黄金回收价。 | [介绍页](https://okdata.online/zh/apis/zhuanzhuan/?src=skill-okdata-zhuanzhuan) |
 | [`okdata-dongchedi`](skills/okdata-dongchedi/SKILL.md) | **Dongchedi (懂车帝)**: 懂车帝：字节跳动旗下汽车平台：作品搜索和详情、创作者搜索和作品。 | [介绍页](https://okdata.online/zh/apis/dongchedi/?src=skill-okdata-dongchedi) |
 | [`okdata-autohome`](skills/okdata-autohome/SKILL.md) | **Autohome (汽车之家)**: 汽车之家：汽车资讯网站：文章搜索、文章和视频详情（带浏览和评论数），以及作者的作品列表。 | [介绍页](https://okdata.online/zh/apis/autohome/?src=skill-okdata-autohome) |
 | [`okdata-yiche`](skills/okdata-yiche/SKILL.md) | **Yiche (易车)**: 易车：汽车资讯和视频平台：文章和视频详情、账号搜索和账号的作品列表。 | [介绍页](https://okdata.online/zh/apis/yiche/?src=skill-okdata-yiche) |
@@ -343,6 +351,12 @@ Instagram、Reddit、亚马逊等 100 个平台的公开数据（770 多个接�
 | [`okdata-lobsters`](skills/okdata-lobsters/SKILL.md) | **Lobsters**: Lobsters：邀请制的技术链接分享社区：最近有新评论的帖子、链接到某个网站的帖子和全部标签，带得票、评论数和标签。 | [介绍页](https://okdata.online/zh/apis/lobsters/?src=skill-okdata-lobsters) |
 | [`okdata-vk`](skills/okdata-vk/SKILL.md) | **VK (VKontakte)**: VK：俄罗斯最大的社交网络：公开社区的资料（订阅数）和社区墙上的最新帖子。 | [介绍页](https://okdata.online/zh/apis/vk/?src=skill-okdata-vk) |
 | [`okdata-upwork`](skills/okdata-upwork/SKILL.md) | **Upwork**: Upwork：海外自由职业外包平台：公开项目需求，带预算或时薪范围、技能、投标数和雇主的匿名雇佣记录。 | [介绍页](https://okdata.online/zh/apis/upwork/?src=skill-okdata-upwork) |
+| [`okdata-truthsocial`](skills/okdata-truthsocial/SKILL.md) | **Truth Social**: Truth Social：特朗普创办的社交平台：按链接取帖子，知名账号的资料、帖子和回复，以及此刻的热门帖子。 | [介绍页](https://okdata.online/zh/apis/truthsocial/?src=skill-okdata-truthsocial) |
+| [`okdata-snapchat`](skills/okdata-snapchat/SKILL.md) | **Snapchat**: Snapchat：公开创作者资料（含订阅数）、创作者公开快拍和精选里的快拍，以及带播放和分享数的 Spotlight 视频。 | [介绍页](https://okdata.online/zh/apis/snapchat/?src=skill-okdata-snapchat) |
+| [`okdata-kick`](skills/okdata-kick/SKILL.md) | **Kick**: Kick：直播平台：频道此刻是否在直播（含观看人数、标题和分类）、频道粉丝数，以及按链接取直播回放和剪辑。 | [介绍页](https://okdata.online/zh/apis/kick/?src=skill-okdata-kick) |
+| [`okdata-yahoo-finance`](skills/okdata-yahoo-finance/SKILL.md) | **Yahoo Finance**: Yahoo Finance 雅虎财经：按代码取行情数据：报价、从分钟到数十年的历史价格、新闻、财务报表、分析师评级和期权链，以及涨跌幅、成交活跃和基金等榜单。 | [介绍页](https://okdata.online/zh/apis/yahoo_finance/?src=skill-okdata-yahoo-finance) |
+| [`okdata-stockanalysis`](skills/okdata-stockanalysis/SKILL.md) | **Stock Analysis**: Stock Analysis：美股上市公司的关键指标：估值、各项比率、利润率、股息、做空、分析师预测等，按分组返回。 | [介绍页](https://okdata.online/zh/apis/stockanalysis/?src=skill-okdata-stockanalysis) |
+| [`okdata-nasdaq`](skills/okdata-nasdaq/SKILL.md) | **Nasdaq**: Nasdaq 纳斯达克：美股上市公司的季度每股收益（含预期和超预期幅度），以及机构持股汇总和前 20 大持股机构。 | [介绍页](https://okdata.online/zh/apis/nasdaq/?src=skill-okdata-nasdaq) |
 | [`okdata-all`](skills/okdata-all/SKILL.md) | **All platforms**: 全网：一次拿到多个平台的热榜：微博、知乎、百度、头条、抖音、B站、小红书、快手。 | [介绍页](https://okdata.online/zh/apis/all/?src=skill-okdata-all) |
 <!-- skills-zh:end -->
 

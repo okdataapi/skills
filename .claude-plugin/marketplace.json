@@ -97,6 +97,7 @@
         "./skills/okdata-pinduoduo",
         "./skills/okdata-juejin",
         "./skills/okdata-dewu",
+        "./skills/okdata-zhuanzhuan",
         "./skills/okdata-dongchedi",
         "./skills/okdata-autohome",
         "./skills/okdata-yiche",
@@ -139,6 +140,12 @@
         "./skills/okdata-lobsters",
         "./skills/okdata-vk",
         "./skills/okdata-upwork",
+        "./skills/okdata-truthsocial",
+        "./skills/okdata-snapchat",
+        "./skills/okdata-kick",
+        "./skills/okdata-yahoo-finance",
+        "./skills/okdata-stockanalysis",
+        "./skills/okdata-nasdaq",
         "./skills/okdata-all"
       ]
     }

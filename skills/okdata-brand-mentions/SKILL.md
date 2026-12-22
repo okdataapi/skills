@@ -105,4 +105,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/mentions/?src=skill-okdata-brand-mentions · 中文：https://okdata.online/zh/skills/mentions/?src=skill-okdata-brand-mentions
 
-Generated from okdata catalog d4e5f13e204d7891, price book 908990615d5fb634.
+Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
