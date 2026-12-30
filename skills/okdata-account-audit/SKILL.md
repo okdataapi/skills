@@ -1,6 +1,6 @@
 ---
 name: okdata-account-audit
-description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Truth Social, Snapchat. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
+description: "How is this account doing? Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls. Use when the user asks this about Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Truth Social, Snapchat, Gab. 这个号最近表现怎么样？取一个账号的资料（粉丝、作品数）和最新一页作品，排成一张表：每条作品一行，旁边带上账号本身的数据。两次计费调用。"
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ license: MIT
 
 Gets one account's profile (followers, posts) and its latest page of posts, as one table: a row per post with the account's figures beside it. Two paid calls.
 
-Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Truth Social, Snapchat. Example: 2 calls on Douyin, at most $0.005.
+Runs on 20 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, Bilibili, Weibo, TikTok, X (Twitter), Instagram, Reddit, Kuaishou, Zhihu, WeChat Channels, Threads, Toutiao, Xigua Video, Bluesky, Pipixia (皮皮虾), Truth Social, Snapchat, Gab. Example: 2 calls on Douyin, at most $0.005.
 
 ## Inputs
 
@@ -36,14 +36,14 @@ Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Xiaohongshu (RedNote) | account | `xiaohongshu.get.user` | $0.022 per call | `id` or `url` |
 | Xiaohongshu (RedNote) | accountPosts | `xiaohongshu.list.user_notes` | $0.035 per call · about 20 notes per page | `id` |
 | WeChat Official Accounts | account | `wechat_mp.get.account` | $0.022 per call | `id` |
-| WeChat Official Accounts | accountPosts | `wechat_mp.list.account_articles` | $0.022 per call · about 10 articles per page | `id` |
+| WeChat Official Accounts | accountPosts | `wechat_mp.list.account_articles` | $0.028 per call · about 25 articles per page | `id` |
 | Bilibili | account | `bilibili.get.user` | $0.0025 per call | `id` |
 | Bilibili | accountPosts | `bilibili.list.user_videos` | $0.0025 per call · about 30 videos per page | `id` |
 | Weibo | account | `weibo.get.user` | $0.0025 per call | `id` |
 | Weibo | accountPosts | `weibo.list.user_posts` | $0.0025 per call · about 20 posts per page | `id` |
 | TikTok | account | `tiktok.get.user` | $0.0025 per call | `username` |
 | TikTok | accountPosts | `tiktok.list.user_videos` | $0.0025 per call · about 10 videos per page | `username` |
-| X (Twitter) | account | `x.get.user` | $0.0025 per account · at most $0.25 per call | nothing |
+| X (Twitter) | account | `x.get.user` | $0.0035 per account · at most $0.35 per call | nothing |
 | X (Twitter) | accountPosts | `x.list.user_posts` | $0.0025 per call · about 20 posts per page | `username` |
 | Instagram | account | `instagram.get.user` | $0.005 per call | `username` |
 | Instagram | accountPosts | `instagram.list.user_posts` | $0.005 per call · about 12 posts per page | `username` |
@@ -63,10 +63,14 @@ Runs on 18 platforms: Douyin, Xiaohongshu (RedNote), WeChat Official Accounts, B
 | Xigua Video | accountPosts | `xigua.users.videos.list` | $0.0025 per call · about 30 videos per page | `id` or `url` |
 | Bluesky | account | `bluesky.users.get` | $0.0025 per call | `id` or `url` |
 | Bluesky | accountPosts | `bluesky.users.posts.list` | $0.0025 per call · about 30 posts per page | `id` or `url` |
+| Pipixia (皮皮虾) | account | `pipixia.get.user` | $0.0025 per call | `id` |
+| Pipixia (皮皮虾) | accountPosts | `pipixia.list.user_posts` | $0.0025 per call · about 20 posts per page | `id` |
 | Truth Social | account | `truthsocial.get.user` | $0.0035 per call | `username` |
 | Truth Social | accountPosts | `truthsocial.list.user_posts` | $0.0035 per call · about 20 posts per page | `username` |
 | Snapchat | account | `snapchat.get.user` | $0.0035 per call | `username` |
 | Snapchat | accountPosts | `snapchat.list.user_videos` | $0.005 per call · about 20 videos per page | `username` |
+| Gab | account | `gab.get.user` | $0.0035 per call | `username` |
+| Gab | accountPosts | `gab.list.user_posts` | $0.005 per call · about 20 posts per page | `username` |
 
 ## How to call it
 
@@ -86,7 +90,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`douyin.get
   "name": "call",
   "arguments": {
     "capability": "douyin.get.user",
-    "id": "MS4wLjABAAAA..."
+    "id": "MS4wLjABAAAA8U_l6rBzmy7bcy6xOJel4v0RzoR_wfAubGPeJimN__4"
   }
 }
 ```
@@ -96,7 +100,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`douyin.get
 ```bash
 curl -G "https://api.okdata.online/v1/douyin/get/user" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'id=MS4wLjABAAAA...'
+  --data-urlencode 'id=MS4wLjABAAAA8U_l6rBzmy7bcy6xOJel4v0RzoR_wfAubGPeJimN__4'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -113,4 +117,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/account-audit/?src=skill-okdata-account-audit · 中文：https://okdata.online/zh/skills/account-audit/?src=skill-okdata-account-audit
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

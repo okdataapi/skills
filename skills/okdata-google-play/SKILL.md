@@ -1,14 +1,14 @@
 ---
 name: okdata-google-play
-description: "Public Google Play data through okdata: apps, charts, developers, books, categories. 12 endpoints, $0.0035–$0.035 a call. Use when a task needs Google Play data. 通过 okdata 取Google Play公开数据：apps、charts、developers、books、categories。12 个接口，每次 $0.0035–$0.035。"
+description: "Public Google Play data through okdata: apps, charts, developers, books, categories, suggestions. 13 endpoints, $0.0035–$0.035 a call. Use when a task needs Google Play data. 通过 okdata 取Google Play公开数据：apps、charts、developers、books、categories、suggestions。13 个接口，每次 $0.0035–$0.035。"
 license: MIT
 ---
 
 # Google Play data with okdata
 
-> Android apps in any country's store: search, app details with installs and star breakdown, and users' reviews. (Google Play：各国家/地区 Google Play 里的安卓应用：应用搜索、带安装量和各星级分布的应用详情，以及用户评论。)
+> Android apps in any country's store: search and the searches it suggests, app details with installs and star breakdown, and users' reviews. (Google Play：各国家/地区 Google Play 里的安卓应用：应用搜索和搜索联想词、带安装量和各星级分布的应用详情，以及用户评论。)
 
-12 endpoints, $0.0035–$0.035 a call. Nothing here needs a Google Play account, cookie or QR login.
+13 endpoints, $0.0035–$0.035 a call. Nothing here needs a Google Play account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -26,6 +26,7 @@ license: MIT
 | Google Play book reviews (Google Play 图书评论): Readers' reviews of one Google Play book, up to 1,000 a page, most relevant (the default) or newest first, optionally one star level only: stars, text, date and thumbs-up votes. No reviewer names or pictures. | `google_play.list.book_reviews` | `id` | $0.035 per call · about 1000 reviews per page |
 | Google Play book categories (Google Play 图书分类): The Google Play Books category tree in one answer: ebooks, audiobooks, comics and children's books, each with its subcategories (ID, name, level, parent). Categories follow the store country; Japan has manga, for example. | `google_play.list.book_categories` | nothing | $0.007 per call · about 70 results per page |
 | Google Play books in a category (Google Play 分类图书): The books on one Google Play Books category page: the first page has the first 20 of each section (top selling, new releases, themed picks), and each later page up to 100 books of one chart or section. Each with title, author, format, price and sale price, stars, cover and description; ext has its section and rank. | `google_play.list.category_books` | `category` | $0.007 per call · about 100 products per page |
+| Google Play search suggestions (Google Play 搜索联想词): The searches Google Play suggests as someone types, about 5 in the store's order, for apps (the default) or books, each with its Google Play search link. For keyword research (ASO). | `google_play.list.search_suggestions` | `query` | $0.016 per call · about 5 board entries per page |
 
 ## How to call it
 
@@ -72,8 +73,9 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 ## Task skills that run here
 
+- `okdata-trending-topics`: What is trending right now?
 - `okdata-product-research`: What sells, and what do buyers say about it?
 
 Every Google Play endpoint with its full contract: https://okdata.online/apis/google_play/?src=skill-okdata-google-play
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

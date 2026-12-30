@@ -1,6 +1,6 @@
 ---
 name: okdata-dianping
-description: "Public Dianping (大众点评) data through okdata: shops, notes, must eat, must play, must stay, rankings. 10 endpoints, $0.007–$0.06 a call. Use when a task needs Dianping (大众点评) data. 通过 okdata 取大众点评公开数据：shops、笔记、must eat、must play、must stay、rankings。10 个接口，每次 $0.007–$0.06。"
+description: "Public Dianping (大众点评) data through okdata: shops, notes, must eat, must play, must stay, rankings. 11 endpoints, $0.007–$0.06 a call. Use when a task needs Dianping (大众点评) data. 通过 okdata 取大众点评公开数据：shops、笔记、must eat、must play、must stay、rankings。11 个接口，每次 $0.007–$0.06。"
 license: MIT
 ---
 
@@ -8,21 +8,22 @@ license: MIT
 
 > China's local reviews app: shop pages with ratings and average spend, each city's Must-Eat, Must-Play and Must-Stay lists, the hot rankings and review notes. (大众点评：国内本地生活点评平台：店铺评分和人均消费，各城市必吃榜、必玩榜、必住榜，热门榜和探店笔记。)
 
-10 endpoints, $0.007–$0.06 a call. Nothing here needs a Dianping (大众点评) account, cookie or QR login.
+11 endpoints, $0.007–$0.06 a call. Nothing here needs a Dianping (大众点评) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
-| Dianping shop details (大众点评店铺详情): One Dianping shop by ID or link: name, category, rating out of 5, average spend per person, whether it is open now, coordinates (GCJ-02, the system Chinese maps use) and a photo; ext has the taste, environment and service scores, opening hours, the ranking it is on (its rank_key goes to dianping.list.ranking_shops), photo, video and deal counts, the dishes people recommend, the menu pictures and its branches. Dianping hides the address and phone from visitors. | `dianping.get.shop` | `id` or `url` | $0.007 per call |
+| Dianping shop details (大众点评店铺详情): One Dianping shop by ID or link: name, category, rating out of 5, average spend per person, coordinates (GCJ-02, the system Chinese maps use) and a photo; ext has the opening hours and the menu pictures. These come only when the shop's page shows them: whether it is open now and, in ext, the taste, environment and service scores, the ranking it is on (its rank_key goes to dianping.list.ranking_shops), photo, video and deal counts, the dishes people recommend and its branches. | `dianping.get.shop` | `id` or `url` | $0.007 per call |
+| Dianping shop search by name (大众点评按店名找店铺): Find a Dianping shop's ID from its name and city: up to 5 shops in one answer, the best match first, each with the shop ID, the name with its branch, the link and the rank; ext has the branch, match and, on an uncertain row, uncertain_reason. match is exact when the name, the branch and the city all fit the shop you named. Otherwise it is uncertain, for one of three reasons: city_unconfirmed (the name fits, the city could not be confirmed), no_branch_given (you gave a brand alone and this is one of its shops in the city) or branch_name_differs (the same brand, another branch). For a chain, put the branch in brackets after the name, as Dianping writes it. The ID or the link goes to dianping.get.shop for the rating, average spend, coordinates and opening hours; check an uncertain row there before you rely on it. | `dianping.search.shops` | `query`, `city` | $0.06 per call · about 5 results per page |
 | Dianping review note (大众点评探店笔记): One Dianping review note (探店笔记) by ID or link: title, full text, photos, likes, comments and time, without who wrote it; ext has the shops it is about, the notes the page recommends next and the video if it has one. | `dianping.get.note` | `id` or `url` | $0.035 per call |
-| Dianping Must-Eat List (大众点评必吃榜): Every restaurant on Dianping's Must-Eat List (必吃榜) for one city and year, in one answer: name, link, category, rating out of 5, average spend per person, the neighborhood and the list's reasons; ext has the star rating, landmarks nearby, years on the list, tags and photos. Overseas cities also give the average spend in local money. | `dianping.list.must_eat_shops` | `city_id` | $0.06 per call · about 157 results per page |
-| Dianping Must-Eat List cities (大众点评必吃榜城市): The cities, at home and abroad, that have a Dianping Must-Eat List in one year, in one answer: the city ID to pass as city_id to dianping.list.must_eat_shops and the name; ext has the pinyin, how many restaurants made the list and whether the city is new or hot on it. | `dianping.list.must_eat_cities` | nothing | $0.007 per call · about 264 results per page |
-| Dianping Must-Play List (大众点评必玩榜): Every place on Dianping's Must-Play List (必玩榜) for one city and year (sights, attractions, malls and other places to go), in one answer: name, link, category, rating out of 5, average spend per person, the neighborhood and the list's reasons; ext has the star rating, landmarks nearby, years on the list, tags and photos. | `dianping.list.must_play_places` | `city_id` | $0.06 per call · about 101 results per page |
+| Dianping Must-Eat List (大众点评必吃榜): Every restaurant on Dianping's Must-Eat List (必吃榜) for one city and year, in one answer: name, link, category, rating out of 5, average spend per person and the list's reasons; ext has the star rating, the neighborhood, landmarks nearby, years on the list, tags and photos. The average spend is in yuan, abroad too; in cities abroad, ext on up to the first 10 restaurants also gives it in local currency (local_avg_price, with local_currency such as JPY or GBP). | `dianping.list.must_eat_shops` | `city_id` | $0.06 per call · about 157 results per page |
+| Dianping Must-Eat List cities (大众点评必吃榜城市): The cities, at home and abroad, that have a Dianping Must-Eat List in one year, in one answer: the city ID to pass as city_id to dianping.list.must_eat_shops and the name; ext has the pinyin, how many restaurants made the list and whether the city is new or hot on it. For 2025 there are only the cities and their restaurant counts: dianping.list.must_eat_shops has no 2025 list. | `dianping.list.must_eat_cities` | nothing | $0.007 per call · about 264 results per page |
+| Dianping Must-Play List (大众点评必玩榜): Every place on Dianping's Must-Play List (必玩榜) for one city and year (sights, attractions, malls and other places to go), in one answer: name, link, category, rating out of 5, average spend per person and the list's reasons; ext has the star rating, the neighborhood, landmarks nearby, years on the list, tags and photos. | `dianping.list.must_play_places` | `city_id` | $0.06 per call · about 101 results per page |
 | Dianping Must-Play List cities (大众点评必玩榜城市): The cities that have a Dianping Must-Play List in one year, in one answer: the city ID to pass as city_id to dianping.list.must_play_places and the name; ext has the pinyin, how many places made the list and whether the city is new or hot on it. | `dianping.list.must_play_cities` | nothing | $0.007 per call · about 230 results per page |
-| Dianping Must-Stay List (大众点评必住榜): Every hotel on Dianping's Must-Stay List (必住榜, 2021, the list's only edition) for one city, in one answer: name, link, category, rating out of 5, average spend per person, the neighborhood and the list's reasons; ext has the star rating, landmarks nearby, years on the list, tags and photos. dianping.get.shop usually cannot open these hotels' pages. | `dianping.list.must_stay_hotels` | `city_id` | $0.06 per call · about 47 results per page |
+| Dianping Must-Stay List (大众点评必住榜): Every hotel on Dianping's Must-Stay List (必住榜, 2021, the list's only edition) for one city, in one answer: name, link, category, rating out of 5, average spend per person and the list's reasons; ext has the star rating, the neighborhood, landmarks nearby, years on the list, tags and photos. dianping.get.shop usually cannot open these hotels' pages. | `dianping.list.must_stay_hotels` | `city_id` | $0.06 per call · about 47 results per page |
 | Dianping Must-Stay List cities (大众点评必住榜城市): The 33 cities on Dianping's Must-Stay List (2021), in one answer: the city ID to pass as city_id to dianping.list.must_stay_hotels and the name; ext has the pinyin and how many hotels made the list. | `dianping.list.must_stay_cities` | nothing | $0.007 per call · about 33 results per page |
-| Dianping hot ranking (大众点评热门榜): One Dianping hot ranking (热门榜: a city's, district's or neighborhood's top places of one kind, such as the most checked-in hotpot in a district), 18 shops a page in ranking order: name, link, category, rating out of 5, average spend, neighborhood and the reason it is there; ext has what the ranking counts (such as check-ins in the last 7 days), how many saved the shop and whether it has closed. | `dianping.list.ranking_shops` | `id` | $0.06 per call · about 18 results per page |
+| Dianping hot ranking (大众点评热门榜): One Dianping hot ranking (热门榜: a city's, district's or neighborhood's top places of one kind, such as the most checked-in hotpot in a district), 18 shops a page in ranking order: name, link, category, rating out of 5, average spend and the reason it is there; ext has the neighborhood, what the ranking counts (such as check-ins in the last 7 days), how many saved the shop and whether it has closed. | `dianping.list.ranking_shops` | `id` | $0.06 per call · about 18 results per page |
 | Dianping hot ranking by area (大众点评热门榜分区): The same hot ranking split by area, in one answer: every district (the first row is all districts together), or with parent_id the neighborhoods of one district. Each option's ID is that area's ranking, to pass as id to dianping.list.ranking_shops; ext has the area ID for parent_id and whether it splits further. | `dianping.list.ranking_areas` | `id` | $0.007 per call · about 10 results per page |
 
 ## How to call it
@@ -36,14 +37,15 @@ license: MIT
 - `read_more` (free, needs the key): Read the rest of an answer that was cut at about 20 KB, or the same result in another view, for 24 hours.
 - `account` (free, no key): Balance and the key’s spending limits, a receipt for one call, usage by day or capability; which capabilities are up, even without a key.
 
-Use `describe` when unsure of a parameter. A `call` looks like this (`dianping.list.must_eat_shops`, $0.06 per call · about 157 results per page):
+Use `describe` when unsure of a parameter. A `call` looks like this (`dianping.search.shops`, $0.06 per call · about 5 results per page):
 
 ```json
 {
   "name": "call",
   "arguments": {
-    "capability": "dianping.list.must_eat_shops",
-    "city_id": "2"
+    "capability": "dianping.search.shops",
+    "query": "海底捞火锅(吴中路店)",
+    "city": "上海"
   }
 }
 ```
@@ -51,9 +53,10 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`dianping.l
 **Over HTTP** (no MCP): the path is the endpoint id with dots as slashes under `https://api.okdata.online/v1`, parameters go in the query string and the key comes from `OKDATA_API_KEY`, never from the chat:
 
 ```bash
-curl -G "https://api.okdata.online/v1/dianping/list/must_eat_shops" \
+curl -G "https://api.okdata.online/v1/dianping/search/shops" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'city_id=2'
+  --data-urlencode 'query=海底捞火锅(吴中路店)' \
+  --data-urlencode 'city=上海'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -74,4 +77,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Dianping (大众点评) endpoint with its full contract: https://okdata.online/apis/dianping/?src=skill-okdata-dianping
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

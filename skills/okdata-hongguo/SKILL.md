@@ -1,6 +1,6 @@
 ---
 name: okdata-hongguo
-description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community, comment replies, performers. 15 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community、评论回复、performers。15 个接口，每次 $0.0035–$0.06。"
+description: "Public Hongguo (Hongguo Short Drama) data through okdata: series, categories, releases, episodes, community, comment replies, performers, keywords. 18 endpoints, $0.0035–$0.06 a call. Use when a task needs Hongguo (Hongguo Short Drama) data. 通过 okdata 取红果短剧公开数据：series、categories、releases、episodes、community、评论回复、performers、keywords。18 个接口，每次 $0.0035–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > ByteDance's short-drama app: every series it carries, series by genre with heat and ratings, upcoming releases by reservations, series reviews and episode likes and comments. (红果短剧：字节跳动旗下的短剧 App：全站剧目清单、按题材列剧（带热度和评分）、预约上线日历、剧评和单集点赞评论数。)
 
-15 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
+18 endpoints, $0.0035–$0.06 a call. Nothing here needs a Hongguo (Hongguo Short Drama) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -29,6 +29,9 @@ license: MIT
 | Hongguo community comment replies (红果社区评论回复): Replies under one comment in the Hongguo community, 5 to 10 a page: text, time, likes and which reply each answers (parent_id). Under a fan-made video only the first page is shown. Repliers are not named. | `hongguo.list.community_comment_replies` | `id` | $0.035 per call · about 10 comments per page |
 | Hongguo review and comment replies (红果短剧评论回复): The replies under a Hongguo series review or episode comment, 20 a page, replies at every level in one list: text, likes, time posted and which comment each answers (parent_id). The reviews: hongguo.list.series_reviews; the episode comments: hongguo.list.episode_comments. | `hongguo.list.comment_replies` | `id` | $0.016 per call · about 20 comments per page |
 | Hongguo performer's series (红果短剧演员作品): The Hongguo short dramas a performer (or director) appears in, up to the 70 the platform lists: title, cover, synopsis, tags, rating, episodes, heat score and whether it is finished. | `hongguo.list.performer_series` | `id` | $0.016 per call · about 70 results per page |
+| Hongguo short-drama charts (红果短剧榜单): One of Hongguo's seven charts, the top 100 in chart order, 20 a page: now showing by heat (the default), by rating, most reserved before release, new releases, most searched, must-watch picks or most bookmarked. Each series has its rank, title, synopsis, cover, tags and rating out of 10 with the number of ratings; ext has the episode count, the heat value (Hongguo shows no play counts), exact likes, bookmarks and shares, whether it is finished and paid, the figure the chart sorts by and the chart's update note. The reservations chart has the reservation count and expected release instead. | `hongguo.trending.series` | nothing | $0.016 per call · about 20 results per page |
+| Hongguo series details (红果短剧详情): One Hongguo short drama by its ID: title, synopsis, cover, tags, rating out of 10 with the number of ratings, and the credited cast; ext has the episode count and episodes out so far, the heat value, likes and bookmarks (rounded as the app shows them), the number of reviews, whether it is finished, when it was released, its filing number, the charts it is on now and each cast member's role. Animated and AI dramas usually have no cast. A series still taking reservations is not found. | `hongguo.get.series` | `id` | $0.0035 per call |
+| Hongguo search suggestions (红果短剧搜索联想词): The suggestions Hongguo's search box shows for what has been typed, about 10, in the platform's order. ext says what kind each one is (such as a series, a plain search term, a genre or a performer) and, for a series, its ID, cover, episode count, heat value and whether it is finished. | `hongguo.related.keywords` | `keyword` | $0.0035 per call · about 10 results per page |
 
 ## How to call it
 
@@ -73,4 +76,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Hongguo (Hongguo Short Drama) endpoint with its full contract: https://okdata.online/apis/hongguo/?src=skill-okdata-hongguo
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

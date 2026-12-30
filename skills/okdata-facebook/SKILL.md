@@ -1,14 +1,14 @@
 ---
 name: okdata-facebook
-description: "Public Facebook data through okdata: posts, pages, videos, groups, marketplace, events. 13 endpoints, $0.0025–$0.075 a call. Use when a task needs Facebook data. 通过 okdata 取Facebook公开数据：帖子、pages、视频、groups、marketplace、events。13 个接口，每次 $0.0025–$0.075。"
+description: "Public Facebook data through okdata: posts, pages, videos, groups, marketplace, events, answers. 17 endpoints, $0.0025–$0.075 a call. Use when a task needs Facebook data. 通过 okdata 取Facebook公开数据：帖子、pages、视频、groups、marketplace、events、answers。17 个接口，每次 $0.0025–$0.075。"
 license: MIT
 ---
 
 # Facebook data with okdata
 
-> Public posts by keyword, a page's posts, and the comments and replies under a post. (Facebook：按关键词搜公开帖子、主页帖子，以及帖子下的评论和回复。)
+> Public posts by keyword, a page's posts, videos and reviews, the comments and replies under a post, and Facebook Answers pages. (Facebook：按关键词搜公开帖子，主页的帖子、视频和评价，帖子下的评论和回复，以及 Facebook Answers 问答页。)
 
-13 endpoints, $0.0025–$0.075 a call. Nothing here needs a Facebook account, cookie or QR login.
+17 endpoints, $0.0025–$0.075 a call. Nothing here needs a Facebook account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -17,6 +17,7 @@ license: MIT
 | Facebook post search (Facebook 帖子搜索): Search public Facebook posts by keyword, optionally within dates: text, link, time, reactions, comments and shares, and the page that posted. Date-filtered pages can still include posts outside the range. | `facebook.posts.search` | `query` | $0.075 per call · about 10 posts per page |
 | Facebook page ID lookup (Facebook 主页 ID 查询): The numeric ID of a public Facebook page or profile from its path (the NASA in facebook.com/NASA), which facebook.pages.posts.list takes. | `facebook.get.page` | `username` | $0.075 per call |
 | Facebook page posts (Facebook 主页帖子): A public Facebook page's posts, newest first: text, link, time, reactions, comments and shares. | `facebook.list.page_posts` | `id` | $0.075 per call · about 3 posts per page |
+| Facebook post comments (Facebook 帖子评论): Comments under a public Facebook post, newest first, 10 a page: text, time and reactions. Commenters are not named. | `facebook.list.post_comments` | `id` | $0.075 per call · about 10 comments per page |
 | Facebook video transcript (Facebook 视频字幕): What is said in a public Facebook video or reel, by link or video number. Taken from the video's captions when it has them, with a timestamp on each line; otherwise transcribed from its sound, as one block of text without timestamps. | `facebook.videos.transcript.get` | `id` or `url` | $0.005 per call |
 | Facebook group posts (Facebook 小组帖子): Posts in a public Facebook group, a few a page, newest or top first: text, picture or video, reactions by kind, comments, views and time. Who posted is left out: group members are private people. | `facebook.list.group_posts` | `id` or `url` | $0.005 per call · about 5 posts per page |
 | Facebook page reels (Facebook 主页 Reels): A public Facebook page's reels, newest first, 10 a page: caption, views, length, cover and video file link, and time posted. | `facebook.list.page_reels` | `username` | $0.005 per call · about 10 posts per page |
@@ -27,6 +28,9 @@ license: MIT
 | Facebook event (Facebook 活动详情): One public Facebook event by ID or link: name, description, start and end time, the venue and its address, online or not, canceled or not, the host, how many responded and the cover picture; under ext the date as Facebook writes it, its length and, where the event lists them, the price and the ticket link. | `facebook.get.event` | `id` or `url` | $0.0025 per call |
 | Facebook event search (Facebook 活动搜索): Public Facebook events by keyword (add a place to the words, as in yoga Singapore), about 10 a page: name, start date and time, the venue, online or not, past or not, how many are interested or going and the cover picture. | `facebook.search.events` | `query` | $0.0025 per call · about 10 results per page |
 | Facebook Page events (Facebook 主页活动): The events a public Facebook Page hosts, coming and past, by the Page's ID, username or link, up to 8 a page: name, start time, venue and city, the host, online, past or canceled, and the cover picture. | `facebook.list.page_events` | `id` or `url` | $0.0025 per call · about 8 results per page |
+| Facebook Page reviews (Facebook 主页评价): The public reviews on a business's Facebook Page, 20 a page: whether the reviewer recommends it (ext.recommended; Facebook has no stars), the text, when it was written, likes and comments (ext.comments). Reviewers are not named. | `facebook.list.page_reviews` | `username` | $0.0035 per call · about 20 reviews per page |
+| Facebook Answers page (Facebook Answers 问答页): A Facebook Answers page (facebook.com/fb-answers/…), Facebook's summary of what people in public groups say about a topic, by its link: the summary and each section in Markdown (ai_overview; [n] is organic result n), the group posts and comments it cites (organic: the group's name, the text and the link), and the related topics (related_searches, with their links in ext.related, view=full). Who wrote the posts is left out. | `facebook.get.answer` | `url` | $0.005 per call |
+| Facebook page videos (Facebook 主页视频): The videos tab of a public Facebook page, newest first, about 10 a page: caption, views, reactions, length, link and time posted. | `facebook.list.page_videos` | `username` | $0.005 per call · about 10 videos per page |
 
 ## How to call it
 
@@ -73,11 +77,14 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 ## Task skills that run here
 
+- `okdata-comment-analysis`: What are people praising and complaining about under this post?
 - `okdata-brand-mentions`: What are people saying about this brand or keyword on each platform?
 - `okdata-viral-post-breakdown`: Why did this post take off?
 - `okdata-influencer-search`: Which accounts should we work with in this category?
 - `okdata-video-transcripts`: What does this video say?
+- `okdata-product-research`: What sells, and what do buyers say about it?
+- `okdata-comments-export`: Can I have every comment under this post in a spreadsheet?
 
 Every Facebook endpoint with its full contract: https://okdata.online/apis/facebook/?src=skill-okdata-facebook
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

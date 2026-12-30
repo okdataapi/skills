@@ -1,14 +1,14 @@
 ---
 name: okdata-alibaba-1688
-description: "Public 1688 data through okdata: products, shops, cross border, factories, categories, images, dropship, wholesale, mall, expert, strict, samples. 42 endpoints, $0.0035–$0.06 a call. Use when a task needs 1688 data. 通过 okdata 取1688公开数据：products、shops、cross border、factories、categories、images、dropship、wholesale、mall、expert、strict、samples。42 个接口，每次 $0.0035–$0.06。"
+description: "Public 1688 data through okdata: products, shops, cross border, factories, categories, images, dropship, wholesale, mall, expert, strict, samples, custom, trending board, suggestions. 46 endpoints, $0.0035–$0.06 a call. Use when a task needs 1688 data. 通过 okdata 取1688公开数据：products、shops、cross border、factories、categories、images、dropship、wholesale、mall、expert、strict、samples、custom、热榜、suggestions。46 个接口，每次 $0.0035–$0.06。"
 license: MIT
 ---
 
 # 1688 data with okdata
 
-> China's wholesale marketplace: offers, tiered prices, suppliers and buyer reviews. (1688：批发货源：商品、阶梯价、供应商和采购商评价。)
+> China's wholesale marketplace: offers, tiered prices, suppliers, buyer reviews, trending searches and search suggestions. (1688：批发货源：商品、阶梯价、供应商、采购商评价、热搜词和搜索联想词。)
 
-42 endpoints, $0.0035–$0.06 a call. Nothing here needs a 1688 account, cookie or QR login.
+46 endpoints, $0.0035–$0.06 a call. Nothing here needs a 1688 account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -56,6 +56,10 @@ license: MIT
 | 1688 must-buy shops (1688 必采好店榜): 1688's must-buy shop list of one finest-level category, 12 shops a page and at most 5 pages, in one of six lists: hot sales, repurchase, new arrivals, quality, customization or cross-border. Each shop: member ID and name, and in ext its place, the date of the list, monthly sales, repurchase and good-review rates (percent), repeat buyers, good reviews, reseller and cross-border buyers in the last 90 days, the 48-hour shipping and response rates and its top products. | `alibaba_1688.list.must_buy_shops` | `category_id` | $0.06 per call · about 12 results per page |
 | 1688 must-buy shop categories (1688 必采好店榜类目): The categories of 1688's must-buy shop list, about 2,300 finest-level ones in one answer: ID and name. The IDs go to alibaba_1688.list.must_buy_shops. | `alibaba_1688.list.must_buy_shop_categories` | nothing | $0.007 per call · about 2322 results per page |
 | 1688 product review summary (1688 商品评价概览): A 1688 offer's reviews summed up: how many there are, the average score, the positive rate, how many reviews are positive, neutral or negative, how many carry photos, and the impression tags buyers' reviews are summed up with. The totals may include reviews from Taobao; ext.includes_taobao says when they do. | `alibaba_1688.get.product_review_summary` | `id` | $0.0035 per call |
+| 1688 custom-made categories (1688 定制货盘类目): The top-level categories of 1688's made-to-order channel (哇噢定制), all in one answer: ID and name. The IDs go to alibaba_1688.list.custom_made_products. | `alibaba_1688.list.custom_made_categories` | nothing | $0.007 per call · about 48 results per page |
+| 1688 custom-made goods (1688 定制货盘): Goods 1688 factories make to order (哇噢定制), recommended or best sellers, across all categories or one, about 20 a page: title, link, price in yuan, the picture, units sold in the last year (sold), and the rating and number of reviews where shown; ext has the unit, minimum order, production lead time in days, what can be customized (logo, packaging, colour… with the number of options), 90-day sales, one-year add-to-carts, bookmarks and wants, 180-day repeat buyers, the good-review rate, its rank among the shop's best sellers and whether the slot is sponsored. The order changes between reads; the shop is not given. | `alibaba_1688.list.custom_made_products` | nothing | $0.009 per call · about 20 products per page |
+| 1688 trending searches (1688 热搜词): The trending searches under 1688's search box, the whole list in one answer (often fewer than 10), in 1688's order. Words and rank only, no search volume. | `alibaba_1688.list.trends` | nothing | $0.007 per call · about 10 board entries per page |
+| 1688 search suggestions (1688 搜索联想词): What the 1688 search box suggests as someone types a word, the whole list in one answer (about 14), in its order. Words only, no search volume. | `alibaba_1688.list.search_suggestions` | `query` | $0.012 per call · about 14 board entries per page |
 
 ## How to call it
 
@@ -102,8 +106,9 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 ## Task skills that run here
 
+- `okdata-trending-topics`: What is trending right now?
 - `okdata-product-research`: What sells, and what do buyers say about it?
 
 Every 1688 endpoint with its full contract: https://okdata.online/apis/alibaba_1688/?src=skill-okdata-alibaba-1688
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

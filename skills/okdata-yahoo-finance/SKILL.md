@@ -14,13 +14,13 @@ license: MIT
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
-| Yahoo Finance quote (Yahoo Finance 行情): The quote for one ticker on Yahoo Finance: name, type, exchange, currency, last price and market value, with the sector and industry (ext.sector, ext.industry), P/E ratio (ext.pe_ratio) and dividend yield in percent (ext.dividend_yield) where they apply. | `yahoo_finance.get.quote` | `id` | $0.0035 per call |
+| Yahoo Finance quote (Yahoo Finance 行情): The quote for one ticker on Yahoo Finance: name, type, exchange, currency, last price and market value, with the sector and industry (ext.sector, ext.industry), P/E ratio (ext.pe_ratio) and dividend yield in percent (ext.dividend_yield) where they apply. For a crypto pair such as BTC-USD: the last price in the pair's currency and its change since the day before. | `yahoo_finance.get.quote` | `id` | $0.0035 per call |
 | Yahoo Finance price history (Yahoo Finance 历史行情): A ticker's price history on Yahoo Finance, oldest first: each bar's open, high, low, close and volume, with dividends (ext.dividends) and splits (ext.stock_splits) on the days they happened. Minute bars reach back about 7 days, 5 to 30 minute bars about 60 days and hourly bars about 2 years. | `yahoo_finance.history.prices` | `id` | $0.0035 per call · about 21 results per page |
 | Yahoo Finance news for a ticker (Yahoo Finance 个股新闻): The latest news Yahoo Finance shows for a ticker, newest first: headline, link, publication and time, with the opening lines in ext.summary. | `yahoo_finance.list.news` | `id` | $0.0035 per call · about 10 results per page |
 | Yahoo Finance financial statements (Yahoo Finance 财务报表): A company's income statement, balance sheet and cash flow statement on Yahoo Finance: one row per statement and period (the latest year and recent quarters), each line item in values under Yahoo Finance's name for it (totalRevenue, netIncome, freeCashFlow…). | `yahoo_finance.list.financial_statements` | `id` | $0.0035 per call · about 16 results per page |
 | Yahoo Finance analyst ratings (Yahoo Finance 分析师评级): Analysts' view of a ticker on Yahoo Finance: first how many firms rate it strong buy, buy, hold, sell and strong sell, this month and the 3 before (report recommendations), then each upgrade, downgrade or reiteration, newest first (report rating_change): the firm, the action, the old and new grade and the price targets. | `yahoo_finance.list.analyst_ratings` | `id` | $0.0035 per call · about 100 results per page |
 | Yahoo Finance option chain (Yahoo Finance 期权链): A ticker's option contracts for the nearest expiry on Yahoo Finance, calls then puts: each contract's last price, bid, ask and volume, with the strike (ext.strike), expiry (ext.expiration), open interest (ext.open_interest), implied volatility (ext.implied_volatility) and whether it is in the money (ext.in_the_money). | `yahoo_finance.list.option_chain` | `id` | $0.0035 per call · about 80 results per page |
-| Yahoo Finance screener boards (Yahoo Finance 榜单): A Yahoo Finance board, in its order: today's top gainers (the default), losers or most active stocks, other stock screens, mutual fund and private company lists. Each entry's price, change, volume and market value, with the P/E ratio (ext.pe_ratio) and 52-week range (ext.fifty_two_week_range) where given. | `yahoo_finance.trending.tickers` | nothing | $0.0035 per call · about 10 results per page |
+| Yahoo Finance screener boards (Yahoo Finance 榜单): A Yahoo Finance board, in its order: today's top gainers (the default), losers or most active stocks, other stock screens, crypto, mutual fund and private company lists. Each entry's price, change, volume and market value, with the P/E ratio (ext.pe_ratio) and 52-week range (ext.fifty_two_week_range) where given. | `yahoo_finance.trending.tickers` | nothing | $0.0035 per call · about 10 results per page |
 
 ## How to call it
 
@@ -67,4 +67,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Yahoo Finance endpoint with its full contract: https://okdata.online/apis/yahoo_finance/?src=skill-okdata-yahoo-finance
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

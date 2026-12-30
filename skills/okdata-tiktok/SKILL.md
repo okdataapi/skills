@@ -1,14 +1,14 @@
 ---
 name: okdata-tiktok
-description: "Public TikTok data through okdata: videos, accounts, ads, Creative Center ads, shop products and reviews, comment replies, hashtags, playlists, live, image posts, suggestions, explore, trending board, music, places. 55 endpoints, $0.0025–$0.06 a call. Use when a task needs TikTok data. 通过 okdata 取TikTok公开数据：视频、账号、广告、创意中心广告、店铺商品和评价、评论回复、话题、playlists、live、image posts、suggestions、explore、热榜、music、places。55 个接口，每次 $0.0025–$0.06。"
+description: "Public TikTok data through okdata: videos, accounts, ads, Creative Center ads, shop products and reviews, comment replies, hashtags, playlists, live, image posts, suggestions, explore, trending board, music, places. 56 endpoints, $0.0025–$0.12 a call. Use when a task needs TikTok data. 通过 okdata 取TikTok公开数据：视频、账号、广告、创意中心广告、店铺商品和评价、评论回复、话题、playlists、live、image posts、suggestions、explore、热榜、music、places。56 个接口，每次 $0.0025–$0.12。"
 license: MIT
 ---
 
 # TikTok data with okdata
 
-> Videos, accounts, comments and LIVE worldwide. (TikTok：全球的视频、账号、评论和直播。)
+> Videos, accounts, comments and LIVE worldwide, and where an account's followers are by country. (TikTok：全球的视频、账号、评论和直播，以及账号粉丝的国家分布。)
 
-55 endpoints, $0.0025–$0.06 a call. Nothing here needs a TikTok account, cookie or QR login.
+56 endpoints, $0.0025–$0.12 a call. Nothing here needs a TikTok account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -21,7 +21,7 @@ license: MIT
 | TikTok Ads Library search (TikTok 广告库搜索): Search TikTok's public Ads Library (ads shown in Europe) by keyword or by advertiser name: advertiser, headline, videos and images, first and last day shown and the library's bracket of people reached. A transparency record of all ads, not the Creative Center's showcase. | `tiktok.search.ads` | nothing | $0.005 per call · about 12 ads per page |
 | TikTok Creative Center top ads (TikTok 创意中心热门广告): Search the Top Ads of TikTok's Creative Center by keyword: the ad's video, caption and brand, for one country over the last 7, 30 or 180 days. With view=full also likes, click-through rate, budget level, objective and industry. A showcase of ads that did well, without run dates. | `tiktok.search.creative_center_ads` | nothing | $0.0025 per call · about 20 ads per page |
 | TikTok Shop product search (TikTok Shop 商品搜索): Search TikTok Shop products by keyword: title, current and original price, units sold, rating, number of reviews, image and shop. | `tiktok.search.shop_products` | `query` | $0.005 per call · about 30 products per page |
-| TikTok Shop product detail (TikTok Shop 商品详情): One TikTok Shop product by ID or link: title, price and discount, units sold, rating, number of reviews, all images, and the shop with its rating and followers. | `tiktok.get.shop_product` | `id` or `url` | $0.0035 per call |
+| TikTok Shop product detail (TikTok Shop 商品详情): One TikTok Shop product by ID or link: title, price and discount, units sold, rating, number of reviews, all images, and the shop with its rating and followers. | `tiktok.get.shop_product` | `id` or `url` | $0.005 per call |
 | TikTok Shop product reviews (TikTok Shop 商品评价): Buyers' reviews of a TikTok Shop product: stars, text, the variant bought, photos and whether the purchase is verified. | `tiktok.list.shop_product_reviews` | `id` | $0.005 per call · about 20 reviews per page |
 | TikTok video transcript (TikTok 视频字幕): What is said in a TikTok video, by ID or link: the whole text and timed segments, from the video's captions (TikTok's own, often auto-generated). lang picks the captions' language; a video without captions in it comes back not found and is charged like any lookup. | `tiktok.get.video_transcript` | `id` or `url` | $0.0025 per call |
 | TikTok comment replies (TikTok 评论回复): The replies to a comment, by the comment's ID and its video's ID, 20 a page: text, replier, likes, time posted and which comment each one answers. A comment that does not exist reads like one without replies: an empty page, not a 404. | `tiktok.list.comment_replies` | `id`, `post_id` | $0.0025 per call · about 20 comments per page |
@@ -69,6 +69,7 @@ license: MIT
 | TikTok Shop search suggestions (TikTok Shop 搜索联想词): What TikTok Shop's search box suggests for a keyword in one shop country, in its order, often 20: the searches shoppers make that start from it. TikTok's own search box is tiktok.suggestions.list's. | `tiktok.list.shop_search_suggestions` | `query` | $0.0025 per call · about 20 board entries per page |
 | TikTok top ad second by second (TikTok 热门广告逐秒分析): One TikTok Creative Center top ad, by the ID tiktok.creative_center.ads.search gives, as its detail page charts it second by second over the last 180 days: viewer retention (the default), click-through rate, conversion rate, clicks or conversions. ext.curve has a value from 0 to 1 for each second of the video (for retention, the share of viewers still watching), ext.highlights the seconds the chart marks, ext.duration_s the video's length and ext.percentile where the ad stands among top ads (0.99: ahead of 99%). The ad's caption, video and figures are tiktok.creative_center.ads.get's. | `tiktok.metrics.creative_center_ad` | `id` | $0.0025 per call |
 | TikTok video comment keywords (TikTok 视频评论关键词): The words and phrases TikTok picks out of a video's comments, by video ID, up to about 20, the most used first: heat is how many of the comments it read use each one. The comments themselves are not included; tiktok.videos.comments.list gives them. | `tiktok.list.video_comment_keywords` | `id` | $0.0025 per call · about 20 board entries per page |
+| TikTok account followers by country (TikTok 账号粉丝国家分布): Where a TikTok account's followers are, by country (ext.countries, most first): each country's name and two-letter code, how many of the followers counted are there and their share. Counted over a sample of the followers, not all of them. Counts only: no follower is named. | `tiktok.get.user_audience` | `username` | $0.12 per call |
 
 ## How to call it
 
@@ -130,4 +131,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every TikTok endpoint with its full contract: https://okdata.online/apis/tiktok/?src=skill-okdata-tiktok
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

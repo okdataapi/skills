@@ -95,4 +95,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/transcripts/?src=skill-okdata-video-transcripts · 中文：https://okdata.online/zh/skills/transcripts/?src=skill-okdata-video-transcripts
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

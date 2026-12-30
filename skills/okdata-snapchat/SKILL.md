@@ -1,6 +1,6 @@
 ---
 name: okdata-snapchat
-description: "Public Snapchat data through okdata: accounts, videos. 4 endpoints, $0.0035–$0.005 a call. Use when a task needs Snapchat data. 通过 okdata 取Snapchat公开数据：账号、视频。4 个接口，每次 $0.0035–$0.005。"
+description: "Public Snapchat data through okdata: accounts, videos. 5 endpoints, $0.0035–$0.005 a call. Use when a task needs Snapchat data. 通过 okdata 取Snapchat公开数据：账号、视频。5 个接口，每次 $0.0035–$0.005。"
 license: MIT
 ---
 
@@ -8,14 +8,15 @@ license: MIT
 
 > Public creator profiles with subscribers, the snaps in a creator's public story and highlights, and Spotlight videos with views and shares. (Snapchat：公开创作者资料（含订阅数）、创作者公开快拍和精选里的快拍，以及带播放和分享数的 Spotlight 视频。)
 
-4 endpoints, $0.0035–$0.005 a call. Nothing here needs a Snapchat account, cookie or QR login.
+5 endpoints, $0.0035–$0.005 a call. Nothing here needs a Snapchat account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
 | Snapchat creator profile (Snapchat 创作者资料): A public Snapchat creator profile by handle: name, subscribers (followers), verification, avatar, the bio where given, and in ext the number of Spotlight videos, highlights and lenses, whether a story is up now, the profile type and category, the website where given, and when it was created. Private accounts are not available. | `snapchat.get.user` | `username` | $0.0035 per call |
-| Snapchat public stories (Snapchat 公开快拍): The snaps a public creator shows on Snapchat now, from their public story and saved highlights: each snap's picture or video link and thumbnail, and the title of the story or highlight it belongs to (ext.story_title). Snapchat gives no time for these snaps. | `snapchat.list.user_stories` | `username` | $0.0035 per call · about 50 posts per page |
+| Snapchat public stories (Snapchat 公开快拍): The snaps in a public creator's Snapchat story right now (a story stays up for 24 hours): each snap's picture or video link, its thumbnail where given, when it was posted, and the story's title where given (ext.story_title). A creator with no story up answers an empty list; the highlights saved on the profile are snapchat.list.user_highlights. | `snapchat.list.user_stories` | `username` | $0.0035 per call · about 50 posts per page |
+| Snapchat story highlights (Snapchat 精选快拍): The highlights a public creator has saved on their Snapchat profile, one row each: title, link, when it was posted, the cover picture (images) and the creator, with how many snaps it holds (ext.snap_count) and every snap in it (ext.snaps: id, type image or video, file link and thumbnail). The story up right now is snapchat.list.user_stories. Private accounts are not available. | `snapchat.list.user_highlights` | `username` | $0.0035 per call · about 32 posts per page |
 | Snapchat creator Spotlight videos (Snapchat 创作者 Spotlight 视频): The Spotlight videos a public creator's Snapchat profile shows: title, description, link, views, shares, comments, recommendations (ext.recommends), upload time and thumbnail. snapchat.get.video gives one by link. | `snapchat.list.user_videos` | `username` | $0.005 per call · about 20 videos per page |
 | Snapchat Spotlight video (Snapchat Spotlight 视频详情): One Snapchat Spotlight video by link: caption, hashtags, views, shares, length (ext.duration_seconds), upload time, thumbnail and a playable video link, and the creator. | `snapchat.get.video` | `url` | $0.0035 per call |
 
@@ -37,7 +38,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`snapchat.l
   "name": "call",
   "arguments": {
     "capability": "snapchat.list.user_stories",
-    "username": "mrbeast"
+    "username": "nba"
   }
 }
 ```
@@ -47,7 +48,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`snapchat.l
 ```bash
 curl -G "https://api.okdata.online/v1/snapchat/list/user_stories" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'username=mrbeast'
+  --data-urlencode 'username=nba'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -70,4 +71,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Snapchat endpoint with its full contract: https://okdata.online/apis/snapchat/?src=skill-okdata-snapchat
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

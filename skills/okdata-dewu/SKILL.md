@@ -1,20 +1,22 @@
 ---
 name: okdata-dewu
-description: "Public Dewu (得物, POIZON) data through okdata: products. 1 endpoints, $0.012 a call. Use when a task needs Dewu (得物, POIZON) data. 通过 okdata 取得物公开数据：products。1 个接口，每次 $0.012。"
+description: "Public Dewu (得物, POIZON) data through okdata: products. 3 endpoints, $0.0025–$0.022 a call. Use when a task needs Dewu (得物, POIZON) data. 通过 okdata 取得物公开数据：products。3 个接口，每次 $0.0025–$0.022。"
 license: MIT
 ---
 
 # Dewu (得物, POIZON) data with okdata
 
-> China's marketplace for authenticated sneakers, streetwear and luxury: a product's lowest price, price range across sizes, retail price, style number and sizes. (得物：国内潮流和球鞋鉴定交易平台：商品当前最低价、各尺码价格区间、发售价、货号和尺码。)
+> China's marketplace for authenticated sneakers, streetwear and luxury: a product's lowest price, price range across sizes, retail price, style number and sizes, and from its international site (POIZON) product search and every size's price in Korean won. (得物：国内潮流和球鞋鉴定交易平台：商品当前最低价、各尺码价格区间、发售价、货号和尺码，以及国际站（POIZON）的商品搜索和每个尺码的韩元价格。)
 
-1 endpoints, $0.012 a call. Nothing here needs a Dewu (得物, POIZON) account, cookie or QR login.
+3 endpoints, $0.0025–$0.022 a call. Nothing here needs a Dewu (得物, POIZON) account, cookie or QR login.
 
 ## Which endpoint answers which question
 
 | Question | Endpoint | Needs | Price |
 |---|---|---|---|
 | Dewu product price summary (得物商品价格概要): A Dewu (POIZON) product by its SPU ID or link: title, brand, style number (货号), category, the lowest price now and the price range across sizes, the retail price, images, the sizes and how many variants (SKUs) it has. Prices in yuan. | `dewu.get.product` | `id` or `url` | $0.012 per call |
+| Dewu product search (得物商品搜索): Dewu (POIZON) products by keyword, style number or brand, in Chinese or English, 20 a page and about 1,200 a search at most, from POIZON, Dewu's international site: product ID (POIZON's own, not the SPU ID of Dewu China), English title, link, main photo, the lowest price across sizes in Korean won (KRW) and the units sold the site shows (rounded when large); ext has the style number (货号), brand and its ID, the category and its path, and the release date. Sort by the site's own order, best selling, newest release or price. A word that matches nothing still returns other products. dewu.get.product_sizes takes the ID for each size's price and the SPU ID that dewu.get.product prices in yuan. | `dewu.search.products` | `query` | $0.022 per call · about 20 products per page |
+| Dewu product details and size prices (得物商品详情和各尺码价格): One Dewu product on POIZON, Dewu's international site, by the ID dewu.search.products gives or its poizon.com link: English title, link, all photos, the lowest price across sizes in Korean won (KRW), and the rating out of 5 and number of reviews where the site shows them; ext.sizes has every size (or other option) with its SKU ID on Dewu China, its price in won, whether it can be bought now, labels such as Selling out and the delivery options (days and price), and one that cannot be bought now has no price. ext also has the highest price across sizes, the style number (货号), brand, category, release date, gender, how many saved it, the site's size advice, specifications, the IDs of the other colourways, the description's images and the product's SPU ID on Dewu China (spu_id), which dewu.get.product takes for the price in yuan. | `dewu.get.product_sizes` | `id` or `url` | $0.0025 per call |
 
 ## How to call it
 
@@ -27,14 +29,14 @@ license: MIT
 - `read_more` (free, needs the key): Read the rest of an answer that was cut at about 20 KB, or the same result in another view, for 24 hours.
 - `account` (free, no key): Balance and the key’s spending limits, a receipt for one call, usage by day or capability; which capabilities are up, even without a key.
 
-Use `describe` when unsure of a parameter. A `call` looks like this (`dewu.get.product`, $0.012 per call):
+Use `describe` when unsure of a parameter. A `call` looks like this (`dewu.search.products`, $0.022 per call · about 20 products per page):
 
 ```json
 {
   "name": "call",
   "arguments": {
-    "capability": "dewu.get.product",
-    "id": "19504911"
+    "capability": "dewu.search.products",
+    "query": "空军一号"
   }
 }
 ```
@@ -42,9 +44,9 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`dewu.get.p
 **Over HTTP** (no MCP): the path is the endpoint id with dots as slashes under `https://api.okdata.online/v1`, parameters go in the query string and the key comes from `OKDATA_API_KEY`, never from the chat:
 
 ```bash
-curl -G "https://api.okdata.online/v1/dewu/get/product" \
+curl -G "https://api.okdata.online/v1/dewu/search/products" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'id=19504911'
+  --data-urlencode 'query=空军一号'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -61,4 +63,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Dewu (得物, POIZON) endpoint with its full contract: https://okdata.online/apis/dewu/?src=skill-okdata-dewu
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

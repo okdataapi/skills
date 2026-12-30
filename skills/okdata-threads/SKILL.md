@@ -1,14 +1,14 @@
 ---
 name: okdata-threads
-description: "Public Threads data through okdata: posts, accounts, trending board, topics, communities. 13 endpoints, $0.0025–$0.005 a call. Use when a task needs Threads data. 通过 okdata 取Threads公开数据：帖子、账号、热榜、topics、communities。13 个接口，每次 $0.0025–$0.005。"
+description: "Public Threads data through okdata: posts, accounts, trending board, topics, communities, threads, suggestions. 16 endpoints, $0.0025–$0.005 a call. Use when a task needs Threads data. 通过 okdata 取Threads公开数据：帖子、账号、热榜、topics、communities、threads、suggestions。16 个接口，每次 $0.0025–$0.005。"
 license: MIT
 ---
 
 # Threads data with okdata
 
-> Top posts by keyword, single posts, an account's latest posts and the replies under a post. (Threads：按关键词搜热门帖子、单条帖子、账号最新帖子和帖子下的回复。)
+> Top posts by keyword and the searches it suggests, single posts and whole threads, an account's latest and media posts, and the replies under a post. (Threads：按关键词搜热门帖子和搜索联想词、单条帖子和整串帖子、账号最新帖子和图片视频帖，以及帖子下的回复。)
 
-13 endpoints, $0.0025–$0.005 a call. Nothing here needs a Threads account, cookie or QR login.
+16 endpoints, $0.0025–$0.005 a call. Nothing here needs a Threads account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -27,6 +27,9 @@ license: MIT
 | Threads recommended posts (Threads 推荐帖子): The posts Threads recommends to a visitor who is not signed in, 10 a page: text, pictures, time posted, likes, replies, reposts, shares, quotes (ext.quotes) and the account. | `threads.list.recommended_posts` | nothing | $0.0025 per call · about 10 posts per page |
 | Threads account reposts (Threads 账号转发): The posts an account has reposted, 10 a page: each post under its own author, with its text, time and counts, and when it was reposted (ext.reposted_at). | `threads.list.user_reposts` | `username` | $0.0025 per call · about 10 posts per page |
 | Threads account replies (Threads 账号回复): An account's replies to other posts, newest first, 10 a page: text, time, likes and replies, and the ID of the post each answers (ext.reply_to), which threads.get.post takes. | `threads.list.user_replies` | `username` | $0.0025 per call · about 10 posts per page |
+| Threads account media posts (Threads 账号图片和视频帖): An account's posts with photos or videos (its Media tab), newest first, 10 a page: text, pictures, video link, time, likes, replies, reposts, quotes and shares. | `threads.list.user_media` | `username` | $0.0025 per call · about 10 posts per page |
+| Threads thread (Threads 串帖): The whole thread a post belongs to, as its author wrote it: every post of the author's chain in order, each with text, pictures, time and counts. Any post of the thread will do. | `threads.list.thread_posts` | `id` or `url` | $0.0025 per call · about 20 posts per page |
+| Threads search suggestions (Threads 搜索联想词): The searches the Threads search box suggests as someone types, in its order, each with its Threads search link. Words only: the accounts it also suggests are not given. | `threads.list.search_suggestions` | `query` | $0.0025 per call · about 10 board entries per page |
 
 ## How to call it
 
@@ -46,7 +49,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`threads.se
   "name": "call",
   "arguments": {
     "capability": "threads.search.posts",
-    "query": "bitcoin"
+    "query": "coffee"
   }
 }
 ```
@@ -56,7 +59,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`threads.se
 ```bash
 curl -G "https://api.okdata.online/v1/threads/search/posts" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'query=bitcoin'
+  --data-urlencode 'query=coffee'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -84,4 +87,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Threads endpoint with its full contract: https://okdata.online/apis/threads/?src=skill-okdata-threads
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

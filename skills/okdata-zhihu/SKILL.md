@@ -1,6 +1,6 @@
 ---
 name: okdata-zhihu
-description: "Public Zhihu data through okdata: posts, questions, answers, comment replies, articles, columns, pins, trending board, accounts, topics, keywords, collections, ai answers. 27 endpoints, $0.0025–$0.06 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、评论回复、文章、columns、pins、热榜、账号、topics、keywords、collections、ai answers。27 个接口，每次 $0.0025–$0.06。"
+description: "Public Zhihu data through okdata: posts, questions, answers, comment replies, articles, columns, pins, trending board, accounts, topics, keywords, collections, ai answers, videos, papers, ebooks, paid stories, search discoveries, home, hot searches. 36 endpoints, $0.0025–$0.06 a call. Use when a task needs Zhihu data. 通过 okdata 取知乎公开数据：帖子、questions、answers、评论回复、文章、columns、pins、热榜、账号、topics、keywords、collections、ai answers、视频、papers、ebooks、paid stories、search discoveries、home、hot searches。36 个接口，每次 $0.0025–$0.06。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Questions and answers, articles, columns, people and the hot list. (知乎：问题和回答、文章、专栏、用户和热榜。)
 
-27 endpoints, $0.0025–$0.06 a call. Nothing here needs a Zhihu account, cookie or QR login.
+36 endpoints, $0.0025–$0.06 a call. Nothing here needs a Zhihu account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -41,6 +41,15 @@ license: MIT
 | Zhihu question comments (知乎问题评论): The comments on a Zhihu question itself (not on its answers), by the question's ID, a page at a time: text, commenter, likes, reply count and time posted. The answers are zhihu.list.question_answers. | `zhihu.list.question_comments` | `id` | $0.0025 per call · about 10 comments per page |
 | Zhihu article comments (知乎文章评论): The comments on a Zhihu column article, by the article's ID: the first comments in Zhihu's default order, with text, commenter, likes, reply count and time posted. One page per article. | `zhihu.list.article_comments` | `id` | $0.0025 per call · about 20 comments per page |
 | Zhihu AI answer (知乎直答 AI 回答): Zhihu's AI answer (知乎直答) to a question or keyword: the written answer in Markdown (ai_overview), drawn from Zhihu and the web; the sources it cites, when it cites any (organic, with titles, links and snippets; [n] in the answer is organic result n); and the follow-up questions it suggests (related_searches). | `zhihu.get.ai_answer` | `query` | $0.012 per call |
+| Zhihu video search (知乎视频搜索): Zhihu's video search by keyword, 20 a page, in Zhihu's order: each video post's text, link, author, likes, comments, plays, publish time, length and cover. Answers and articles are zhihu.search.posts. | `zhihu.search.videos` | `query` | $0.0025 per call · about 20 videos per page |
+| Zhihu paper search (知乎论文搜索): Academic papers in Zhihu's paper library by keyword, up to 20 a page: title, abstract, link, authors (the first as author.name, all under ext.authors), keywords as hashtags, and the journal, year, volume and issue under ext. Papers carry no publish time, only the year. | `zhihu.search.papers` | `query` | $0.0025 per call · about 20 posts per page |
+| Zhihu e-book search (知乎电子书搜索): E-books in Zhihu's bookstore by keyword, 20 a page, whole books and matching chapters mixed: title, description, link, author, cover and when it went up. ext.kind says book (publication) or chapter (publication_chapter), and a chapter's book is ext.book. | `zhihu.search.ebooks` | `query` | $0.0025 per call · about 20 posts per page |
+| Zhihu paid story search (盐选) (知乎盐选内容搜索): Chapters of Zhihu's paid stories (盐选) by keyword, 20 a page: chapter title, opening lines, link, pen name, cover, genre labels as hashtags and when it went up; ext has the story's name and whether it is finished. The full text needs a Zhihu membership. | `zhihu.search.paid_stories` | `query` | $0.0025 per call · about 20 posts per page |
+| Articles Zhihu recommends next to an article (知乎文章的推荐阅读): The articles Zhihu recommends under one column article, by its ID or link, 12 a page: title, excerpt, link, author, likes, publish time and cover. The article itself is zhihu.get.article. | `zhihu.related.articles` | `id` or `url` | $0.0025 per call · about 12 articles per page |
+| Zhihu search discoveries (知乎搜索发现): What Zhihu suggests under its search box (搜索发现), about 12 searches in its order, each with its rank and a link to the search. No heat here: the full list of 30 with their heat is zhihu.list.hot_searches; the hot list of questions is zhihu.list.trends. | `zhihu.list.search_discoveries` | nothing | $0.0025 per call · about 12 board entries per page |
+| A Zhihu account's included articles (知乎用户被收录的文章): The articles of one Zhihu account that Zhihu has included (收录) in its editorial picks, by handle, 20 a page: title, text, link, likes, comments and publish time. All of the account's articles are zhihu.list.user_articles. | `zhihu.list.user_included_articles` | `username` | $0.0025 per call · about 20 posts per page |
+| Zhihu home feed (知乎首页推荐): What Zhihu's home page recommends to a visitor who is not signed in, about 6 answers and articles a page: question or title, text, link, author, views, likes, comments, favorites and publish time. Zhihu picks what goes in, more with the cursor. | `zhihu.list.home_posts` | nothing | $0.0025 per call · about 6 posts per page |
+| Zhihu hot searches with heat (知乎热搜（带热度）): Zhihu's hot search list (知乎热搜) right now, 30 searches in rank order, each with the heat value Zhihu shows for it (445 万 is 4,450,000) and a link to the search. About 12 of these searches, without heat, are zhihu.list.search_discoveries; the hot list of questions is zhihu.list.trends. | `zhihu.list.hot_searches` | nothing | $0.022 per call · about 30 board entries per page |
 
 ## How to call it
 
@@ -98,4 +107,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Zhihu endpoint with its full contract: https://okdata.online/apis/zhihu/?src=skill-okdata-zhihu
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

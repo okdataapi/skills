@@ -61,4 +61,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Eastmoney Guba (东方财富股吧) endpoint with its full contract: https://okdata.online/apis/guba/?src=skill-okdata-guba
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

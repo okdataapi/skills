@@ -1,6 +1,6 @@
 ---
 name: okdata-instagram
-description: "Public Instagram data through okdata: accounts, posts, comment replies, hashtags, reels, locations, music, highlights, cities, explore. 28 endpoints, $0.0025–$0.022 a call. Use when a task needs Instagram data. 通过 okdata 取Instagram公开数据：账号、帖子、评论回复、话题、reels、locations、music、highlights、cities、explore。28 个接口，每次 $0.0025–$0.022。"
+description: "Public Instagram data through okdata: accounts, posts, comment replies, hashtags, reels, locations, music, highlights, cities, explore. 29 endpoints, $0.0025–$0.022 a call. Use when a task needs Instagram data. 通过 okdata 取Instagram公开数据：账号、帖子、评论回复、话题、reels、locations、music、highlights、cities、explore。29 个接口，每次 $0.0025–$0.022。"
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 > Profiles, posts and reels, comments, hashtags and what a reel says. (Instagram：账号、帖子和 Reels、评论、话题，以及 Reel 里说了什么。)
 
-28 endpoints, $0.0025–$0.022 a call. Nothing here needs an Instagram account, cookie or QR login.
+29 endpoints, $0.0025–$0.022 a call. Nothing here needs an Instagram account, cookie or QR login.
 
 ## Which endpoint answers which question
 
@@ -42,6 +42,7 @@ license: MIT
 | Instagram music search (Instagram 音乐搜索): Tracks in Instagram's music library by keyword, about 10 in one page: title, artist, length, cover and a link to the audio file (it expires), with explicit and lyrics flags under ext. instagram.list.audio_reels takes the ID. | `instagram.search.music` | `query` | $0.005 per call · about 10 results per page |
 | Instagram Explore posts (Instagram 探索页内容): What Instagram's Explore page shows, 12 posts a page: caption, author, likes, comments, views, pictures or video and when it was posted. | `instagram.list.explore_posts` | nothing | $0.0025 per call · about 12 posts per page |
 | Instagram account engagement (Instagram 账号互动数据): How a public Instagram account's latest posts perform, by handle: its name, followers and badge, and under ext the posts counted and the span they cover, posts a week, average and median likes, average comments and views, average interactions per post, the engagement rate (interactions as a percent of followers), the mix of reels, photos and carousels, when it posts (by UTC hour and weekday) and its top posts. | `instagram.metrics.user` | `username` | $0.0025 per call |
+| Instagram post search (Instagram 帖子搜索): Instagram posts matching a keyword, photos, carousels and Reels alike, 10 on the first page and 20 on the next ones: caption and hashtags, publish time, plays, likes, comments and shares, every picture of a carousel, the place a post is tagged at (ext.location, by name) and the account with its follower count and badge. Reels alone: instagram.search.reels. | `instagram.search.posts` | `query` | $0.022 per call · about 20 posts per page |
 
 ## How to call it
 
@@ -90,6 +91,7 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 - `okdata-comment-analysis`: What are people praising and complaining about under this post?
 - `okdata-competitor-monitoring`: What did competitors post lately, and which post took off?
+- `okdata-brand-mentions`: What are people saying about this brand or keyword on each platform?
 - `okdata-account-audit`: How is this account doing?
 - `okdata-viral-post-breakdown`: Why did this post take off?
 - `okdata-influencer-search`: Which accounts should we work with in this category?
@@ -99,4 +101,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 Every Instagram endpoint with its full contract: https://okdata.online/apis/instagram/?src=skill-okdata-instagram
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.

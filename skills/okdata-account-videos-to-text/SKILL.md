@@ -80,7 +80,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`douyin.lis
   "name": "call",
   "arguments": {
     "capability": "douyin.list.user_videos",
-    "id": "MS4wLjABAAAA..."
+    "id": "MS4wLjABAAAA8U_l6rBzmy7bcy6xOJel4v0RzoR_wfAubGPeJimN__4"
   }
 }
 ```
@@ -90,7 +90,7 @@ Use `describe` when unsure of a parameter. A `call` looks like this (`douyin.lis
 ```bash
 curl -G "https://api.okdata.online/v1/douyin/list/user_videos" \
   -H "Authorization: Bearer $OKDATA_API_KEY" \
-  --data-urlencode 'id=MS4wLjABAAAA...'
+  --data-urlencode 'id=MS4wLjABAAAA8U_l6rBzmy7bcy6xOJel4v0RzoR_wfAubGPeJimN__4'
 ```
 
 Not connected yet? Follow https://okdata.online/agents.md.
@@ -107,4 +107,4 @@ Not connected yet? Follow https://okdata.online/agents.md.
 
 More: https://okdata.online/skills/account-videos-to-text/?src=skill-okdata-account-videos-to-text · 中文：https://okdata.online/zh/skills/account-videos-to-text/?src=skill-okdata-account-videos-to-text
 
-Generated from okdata catalog 6311e58fc702b2d6, price book f6ec566496f6121a.
+Generated from okdata catalog e29664c3bcb4cf28, price book d43a02810b4f5b67.
